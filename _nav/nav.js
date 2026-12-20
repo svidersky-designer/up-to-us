@@ -1,0 +1,82 @@
+/*
+ * Навігатор репо: бокове меню зліва, будується з _nav/tree.js.
+ *
+ * Підключення на сторінці (data-root — шлях від сторінки до кореня репо):
+ *   <link rel="stylesheet" href="../_nav/nav.css">
+ *   <script src="../_nav/nav.js" data-root="../" defer></script>
+ *
+ * Працює і з диска (file://), і на GitHub Pages: дерево підвантажується тегом <script>, без fetch.
+ */
+(function () {
+  var me = document.currentScript;
+  var root = (me && me.getAttribute("data-root")) || "./";
+  if (root.slice(-1) !== "/") root += "/";
+
+  function normalize(href) {
+    var u = new URL(href, location.href);
+    var p = u.pathname;
+    if (p.slice(-1) === "/") p += "index.html";
+    return u.protocol + "//" + u.host + decodeURIComponent(p);
+  }
+
+  var here = normalize(location.href);
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  }
+
+  function pageItem(page, depth) {
+    var li = el("li", "upnav__item");
+    var a = el("a", "upnav__link", page.title);
+    a.href = root + page.path;
+    a.style.setProperty("--depth", depth);
+    if (normalize(a.href) === here) {
+      a.classList.add("is-current");
+      a.setAttribute("aria-current", "page");
+    }
+    li.appendChild(a);
+    if (page.children && page.children.length) {
+      var ul = el("ul", "upnav__list");
+      page.children.forEach(function (c) { ul.appendChild(pageItem(c, depth + 1)); });
+      li.appendChild(ul);
+    }
+    return li;
+  }
+
+  function build() {
+    var tree = window.NAV_TREE || [];
+    var nav = el("nav", "upnav");
+    nav.setAttribute("aria-label", "Навігатор репо");
+    nav.appendChild(el("div", "upnav__title", "Up to Us · репо"));
+
+    var list = el("ul", "upnav__list");
+    tree.forEach(function (node) {
+      if (node.branch) {
+        var li = el("li", "upnav__branch");
+        li.appendChild(el("div", "upnav__branch-title", node.branch));
+        var ul = el("ul", "upnav__list");
+        (node.pages || []).forEach(function (p) { ul.appendChild(pageItem(p, 1)); });
+        li.appendChild(ul);
+        list.appendChild(li);
+      } else {
+        list.appendChild(pageItem(node, 0));
+      }
+    });
+    nav.appendChild(list);
+
+    document.body.insertBefore(nav, document.body.firstChild);
+    document.body.classList.add("has-upnav");
+  }
+
+  var s = document.createElement("script");
+  s.src = root + "_nav/tree.js";
+  s.onload = function () {
+    if (document.body) build();
+    else document.addEventListener("DOMContentLoaded", build);
+  };
+  s.onerror = function () { console.error("Навігатор: не знайдено " + s.src + " — перевір data-root"); };
+  document.head.appendChild(s);
+})();
