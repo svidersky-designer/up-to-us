@@ -30,3 +30,7 @@ iOS-застосунок для пар на відстані: допомагає
 | Бриф продукту і правила для Claude | [CLAUDE.md](CLAUDE.md) | — |
 | Навігатор: дерево сторінок | [_nav/tree.js](_nav/tree.js) | — |
 | Research: конкуренти (ХАРД / СОФТ / АСПІРАЦІЙНІ) | [research/notes/03-competitors.md](research/notes/03-competitors.md) | — |
+| Research: матриця 5 конкурентів | [research/notes/04-matrix.md](research/notes/04-matrix.md) | — |
+| Research: бенчмарк виміру «часові пояси» | [research/notes/05-benchmark.md](research/notes/05-benchmark.md) | — |
+| Research: 5 UX-патернів для ключової задачі | [research/notes/06-patterns.md](research/notes/06-patterns.md) | — |
+| Research: скрини публічних сторінок | [research/screens/](research/screens/) | — |
