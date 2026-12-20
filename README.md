@@ -29,4 +29,4 @@ iOS-застосунок для пар на відстані: допомагає
 | Стартова сторінка | [index.html](index.html) | [відкрити](https://svidersky-designer.github.io/up-to-us/) |
 | Бриф продукту і правила для Claude | [CLAUDE.md](CLAUDE.md) | — |
 | Навігатор: дерево сторінок | [_nav/tree.js](_nav/tree.js) | — |
-| Research (поки порожньо) | [research/](research/) | — |
+| Research: конкуренти (ХАРД / СОФТ / АСПІРАЦІЙНІ) | [research/notes/03-competitors.md](research/notes/03-competitors.md) | — |
