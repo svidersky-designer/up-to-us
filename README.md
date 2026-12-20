@@ -33,4 +33,6 @@ iOS-застосунок для пар на відстані: допомагає
 | Research: матриця 5 конкурентів | [research/notes/04-matrix.md](research/notes/04-matrix.md) | — |
 | Research: бенчмарк виміру «часові пояси» | [research/notes/05-benchmark.md](research/notes/05-benchmark.md) | — |
 | Research: 5 UX-патернів для ключової задачі | [research/notes/06-patterns.md](research/notes/06-patterns.md) | — |
+| **Research: підсумок** (конкуренти, бенчмарк, патерни, висновки) | [research/research.md](research/research.md) | — |
+| **Research: сторінка-підсумок** | [research/research.html](research/research.html) | [відкрити](https://svidersky-designer.github.io/up-to-us/research/research.html) |
 | Research: скрини публічних сторінок | [research/screens/](research/screens/) | — |

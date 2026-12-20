@@ -8,5 +8,8 @@
  *   { branch, pages: [ … ] }             — гілка; додається разом зі своєю першою сторінкою
  */
 window.NAV_TREE = [
-  { title: "Up to Us — старт", path: "index.html" }
+  { title: "Up to Us — старт", path: "index.html" },
+  { branch: "Ресерч", pages: [
+    { title: "Ресерч: підсумок", path: "research/research.html" }
+  ] }
 ];

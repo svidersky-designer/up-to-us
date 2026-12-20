@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ресерч · Up to Us</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <script src="../_nav/nav.js" data-root="../" defer></script>
+  <style>
+    :root {
+      --bg: #0e0f11;
+      --surface: #16171a;
+      --surface-2: #1d1e22;
+      --line: #2a2b30;
+      --text: #e8e8ea;
+      --muted: #9b9ba3;
+      --faint: #6d6d75;
+      --accent: #e6b27e;
+      --yes: #8fcf9f;
+      --part: #e6c46e;
+      --no: #e48a8a;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: 1120px; margin: 0 auto; padding: 56px 40px 96px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header.hero { margin-bottom: 40px; }
+    .eyebrow { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); margin: 0 0 12px; }
+    h1 { font-size: 40px; line-height: 1.15; letter-spacing: -.02em; margin: 0 0 16px; font-weight: 650; }
+    h2 { font-size: 26px; letter-spacing: -.01em; margin: 0 0 8px; font-weight: 650; }
+    h3 { font-size: 17px; margin: 32px 0 12px; font-weight: 600; }
+    p { margin: 0 0 12px; }
+    .lead { font-size: 18px; color: var(--muted); max-width: 760px; }
+    .muted { color: var(--muted); }
+    .small { font-size: 13px; }
+
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; padding: 0; list-style: none; }
+    .toc a { display: block; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); font-size: 14px; }
+    .toc a:hover { border-color: var(--accent); text-decoration: none; }
+
+    section { padding: 48px 0; border-top: 1px solid var(--line); }
+    .num { color: var(--accent); font-variant-numeric: tabular-nums; margin-right: 10px; }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+    .card h4 { margin: 0 0 8px; font-size: 15px; font-weight: 600; }
+    .card p, .card ul { margin: 0; color: var(--muted); font-size: 14px; }
+    .card ul { padding-left: 18px; }
+    .card.accent { border-color: #4a3a2a; background: linear-gradient(180deg, #1d1a16, var(--surface)); }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); margin: 16px 0; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; }
+    th, td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    tr:last-child td { border-bottom: 0; }
+    thead th { background: var(--surface-2); font-weight: 600; font-size: 13px; color: var(--muted); white-space: nowrap; }
+    tbody th { background: var(--surface); font-weight: 600; width: 180px; }
+    td { color: #cfcfd4; }
+    .matrix td { min-width: 180px; }
+
+    .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 6px; margin-right: 4px; }
+    .tag.no { background: #3a1f22; color: var(--no); }
+    .tag.part { background: #3a3220; color: var(--part); }
+    .tag.yes { background: #1e3326; color: var(--yes); }
+    .tag.src-public { background: #1f2630; color: #9fc0e6; }
+    .tag.src-mobbin { background: #2b2236; color: #c6a6e6; }
+    .tag.src-own { background: #2a2a2a; color: var(--faint); }
+    .unconfirmed { color: var(--part); font-style: italic; }
+
+    a.src { font-size: 11px; font-weight: 600; color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; margin-left: 2px; white-space: nowrap; }
+    a.src:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
+
+    .score { display: flex; align-items: center; gap: 10px; }
+    .bar { flex: 1; height: 6px; background: var(--surface-2); border-radius: 3px; overflow: hidden; min-width: 80px; }
+    .bar i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+    .score b { font-variant-numeric: tabular-nums; width: 46px; }
+
+    ol.steps { padding-left: 20px; margin: 0; }
+    ol.steps li { margin-bottom: 14px; }
+    ol.steps li strong { color: var(--text); }
+
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin-top: 16px; }
+    figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    figure a { display: block; }
+    figure img { display: block; width: 100%; aspect-ratio: 1280 / 900; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); }
+    figcaption { padding: 10px 12px; font-size: 13px; color: var(--muted); }
+    figcaption b { color: var(--text); font-weight: 600; }
+
+    .note { border-left: 3px solid var(--accent); padding: 4px 0 4px 16px; color: var(--muted); margin: 16px 0; }
+
+    footer { color: var(--faint); font-size: 13px; padding-top: 32px; border-top: 1px solid var(--line); }
+
+    @media (max-width: 720px) {
+      main { padding: 32px 18px 64px; }
+      h1 { font-size: 30px; }
+      tbody th { width: auto; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header class="hero">
+    <p class="eyebrow">Up to Us · етап Research · 20 грудня 2026</p>
+    <h1>Ресерч: конкуренти, бенчмарк, патерни, висновки</h1>
+    <p class="lead">Ключова задача (бриф, розділ 3): <strong>краще розуміти партнера і вчасно приділяти увагу</strong>. Сторінку зібрано з <a href="https://github.com/svidersky-designer/up-to-us/blob/main/research/research.md">research.md</a> — підсумку кроків 03–06.</p>
+    <ul class="toc">
+      <li><a href="#competitors">1 · Конкуренти</a></li>
+      <li><a href="#benchmark">2 · Бенчмарк</a></li>
+      <li><a href="#patterns">3 · Патерни</a></li>
+      <li><a href="#conclusions">4 · Висновки</a></li>
+      <li><a href="#screens">Скрини</a></li>
+      <li><a href="#sources">Джерела</a></li>
+    </ul>
+
+    <div class="cards">
+      <div class="card">
+        <h4><span class="tag src-public">публічні сторінки</span></h4>
+        <p>Сайти, App Store, help-центри, блоги — без логіну. Майже всі факти.</p>
+      </div>
+      <div class="card">
+        <h4><span class="tag src-mobbin">Mobbin</span></h4>
+        <p>Екрани How We Feel і Flo for Partners зі сторонньої бібліотеки (акаунт Mobbin, не продукту) — M1, M2.</p>
+      </div>
+      <div class="card">
+        <h4><span class="tag src-own">мій власний акаунт</span></h4>
+        <p><strong>Нічого.</strong> Теки <code>research/screens/own/</code> немає — скринів власного акаунта в ресерчі нема.</p>
+      </div>
+    </div>
+    <p class="small muted">Екрани всередині застосунків, закриті логіном, — <em>доступ обмежений</em>. Де факт не знайдено на офіційній сторінці — <span class="unconfirmed">дані не підтверджені</span>.</p>
+  </header>
+
+  <!-- 1. КОНКУРЕНТИ -->
+  <section id="competitors">
+    <h2><span class="num">01</span>Конкуренти</h2>
+    <p class="muted">П'ять продуктів із трьох груп: Paired, Lovewick, PillowTalk (ХАРД), How We Feel (СОФТ), Flo for Partners (АСПІРАЦІЙНІ). Amorly з кроку 03 не взяли: amorly.app — планувальник весіль, у App Store не знайдено <a class="src" href="#A1">A1</a>.</p>
+
+    <h3>Матриця</h3>
+    <div class="table-wrap">
+      <table class="matrix">
+        <thead>
+          <tr><th>Вісь</th><th>Paired</th><th>Lovewick</th><th>PillowTalk</th><th>How We Feel</th><th>Flo for Partners</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>1. Перший екран</th>
+            <td>«Feel closer as a couple», «Try for free» <a class="src" href="#P1">P1</a>; App Store: «#1 Couples App» <a class="src" href="#P3">P3</a></td>
+            <td>«Make Time Together», «22 days until our Anniversary trip!» <a class="src" href="#L1">L1</a></td>
+            <td>«Get closer starting today», маскоти <a class="src" href="#T1">T1</a>. Сайт — <span class="unconfirmed">дані не підтверджені</span></td>
+            <td>«A journal for your wellbeing» <a class="src" href="#H1">H1</a>; у застосунку — чотири кольорові квадранти <a class="src" href="#M1">M1</a></td>
+            <td>«How to share the Flo app with your partner» <a class="src" href="#F1">F1</a>; «Share your pairing code» <a class="src" href="#M2">M2</a></td>
+          </tr>
+          <tr>
+            <th>2. Ключова задача — як проходить</th>
+            <td>Щоденне питання: «Answer it to unlock your partner's response.» <a class="src" href="#P2">P2</a></td>
+            <td>Картки-питання; партнер може відповідати без зв'язки; Forget-me-nots — що любить партнер <a class="src" href="#L2">L2</a></td>
+            <td>«One reads, the other answers»; «Question of the Day» однакове для всіх <a class="src" href="#T1">T1</a></td>
+            <td>Квадрант → емоція → теги → «Complete check-in» <a class="src" href="#M1">M1</a>; ділитися «in real time» <a class="src" href="#H2">H2</a></td>
+            <td>Партнер бачить «view-only» календар і щоденні підказки <a class="src" href="#F3">F3</a>; «pay attention to how she's feeling» <a class="src" href="#F4">F4</a></td>
+          </tr>
+          <tr>
+            <th>3. Різні часові пояси — видно одразу?</th>
+            <td><span class="tag no">Ні</span> лише маркетинг: «Stay close, even when you're miles apart» <a class="src" href="#P4">P4</a></td>
+            <td><span class="tag part">Частково</span> «refresh your timezone» у налаштуваннях <a class="src" href="#L2">L2</a>; відлік — до річниці <a class="src" href="#L1">L1</a></td>
+            <td><span class="tag no">Ні</span> <a class="src" href="#T1">T1</a></td>
+            <td><span class="tag no">Ні</span> <a class="src" href="#H2">H2</a> <a class="src" href="#M1">M1</a></td>
+            <td><span class="tag no">Ні</span> <a class="src" href="#F3">F1–F4</a></td>
+          </tr>
+          <tr>
+            <th>4. Як задача завершується</th>
+            <td>Відповідь партнера «to start a discussion» <a class="src" href="#P3">P3</a>. Обговорення в застосунку — <span class="unconfirmed">дані не підтверджені</span></td>
+            <td>«Mark as played»; відгук: «I no longer feel inclined to put them into our nightly routine» <a class="src" href="#L2">L2</a></td>
+            <td>Картку змахують — наступна; завершення немає <a class="src" href="#T1">T1</a></td>
+            <td>Картка-підсумок <a class="src" href="#M1">M1</a>; друзі реагують <a class="src" href="#H2">H2</a></td>
+            <td>Потік підказок; «Stop sharing» будь-коли <a class="src" href="#F3">F3</a></td>
+          </tr>
+          <tr>
+            <th>5. Мова інтерфейсу</th>
+            <td>EN, FR, DE — <span class="tag no">без UK</span> <a class="src" href="#P3">P3</a></td>
+            <td>Тільки EN <span class="tag no">без UK</span> <a class="src" href="#L2">L2</a></td>
+            <td>EN, PL, ES, <span class="tag yes">UK</span> <a class="src" href="#T1">T1</a></td>
+            <td>EN, ES — <span class="tag no">без UK</span> <a class="src" href="#H2">H2</a></td>
+            <td>EN + 20, <span class="tag yes">UK</span>; тексти гендеровані <a class="src" href="#F1">F1</a> <a class="src" href="#F4">F4</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Три спільні патерни ринку</h3>
+    <div class="cards">
+      <div class="card"><h4>1. Маленька щоденна дія для двох</h4><p>Одне питання чи чек-ін на день <a class="src" href="#P2">P2</a> <a class="src" href="#T1">T1</a> <a class="src" href="#M1">M1</a> <a class="src" href="#F3">F3</a>; безкоштовний рівень обмежують кількістю на день <a class="src" href="#L2">L2</a></p></div>
+      <div class="card"><h4>2. Друга людина має бути в застосунку</h4><p>Зв'язка кодом чи запрошенням <a class="src" href="#P4">P4</a> <a class="src" href="#F2">F2</a> <a class="src" href="#H2">H2</a>. Виняток — Lovewick <a class="src" href="#L2">L2</a></p></div>
+      <div class="card"><h4>3. Відстань — маркетинг, не механіка</h4><p>Сторінки про відстань є <a class="src" href="#P4">P4</a> <a class="src" href="#L2">L2</a>, але часу партнера на першому екрані немає ні в кого з п'яти</p></div>
+    </div>
+
+    <h3>Три відмінності</h3>
+    <div class="cards">
+      <div class="card"><h4>1. Що доходить до партнера</h4><p>Paired — уся відповідь після твоєї <a class="src" href="#P2">P2</a>; How We Feel — весь чек-ін <a class="src" href="#H2">H2</a>; Flo — дозований зріз: «They won't see any symptoms that you have personally logged» <a class="src" href="#F3">F3</a></p></div>
+      <div class="card"><h4>2. Синхронно чи асинхронно</h4><p>PillowTalk і Lovewick — розмова поруч чи по відео <a class="src" href="#T1">T1</a> <a class="src" href="#L2">L2</a>; Paired і How We Feel — асинхронно <a class="src" href="#P2">P2</a> <a class="src" href="#H2">H2</a></p></div>
+      <div class="card"><h4>3. Мова і тон</h4><p>Українська — лише в PillowTalk (ігровий тон) <a class="src" href="#T1">T1</a> і Flo (гендеровані тексти) <a class="src" href="#F4">F4</a>. Спокійного нейтрального варіанта немає</p></div>
+    </div>
+  </section>
+
+  <!-- 2. БЕНЧМАРК -->
+  <section id="benchmark">
+    <h2><span class="num">02</span>Бенчмарк</h2>
+    <p class="muted">Вимір <strong>«Різні часові пояси — типовий випадок, а не виняток»</strong> (бриф, розділ 4) — найслабша вісь матриці: чотири «Ні» і одне «Частково».</p>
+    <p class="note">Людина не бачить, котра година в партнера, скільки годин між ними і чи партнер зараз спить, працює чи вільний — тож не знає, коли доречно написати чи подзвонити.</p>
+
+    <h3>Хто робить це найкраще · 8 критеріїв × 5 балів</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Продукт</th><th>Ніша</th><th style="width:30%">Разом з 40</th><th>Сильне місце</th></tr></thead>
+        <tbody>
+          <tr><th>World Clock Time Zone Widget</th><td>світовий годинник</td><td><div class="score"><b>31</b><span class="bar"><i style="width:77.5%"></i></span></div></td><td>«Every clock shows whether it's day or night for the person on the other end. So you know before you text.»; віджети на екрані блокування, StandBy, Watch <a class="src" href="#W1">W1</a></td></tr>
+          <tr><th>World Time Buddy</th><td>планувальник поясів</td><td><div class="score"><b>30</b><span class="bar"><i style="width:75%"></i></span></div></td><td>Різниця на кожному рядку; «DST warnings appear a week before the change» <a class="src" href="#WTB1">WTB1</a></td></tr>
+          <tr><th>Teams + Viva Insights</th><td>робочий месенджер</td><td><div class="score"><b>25</b><span class="bar"><i style="width:62.5%"></i></span></div></td><td>Місцевий час на картці <a class="src" href="#MS2">MS2</a>; «suggestion to send the message later» <a class="src" href="#MS3">MS3</a></td></tr>
+          <tr><th>Google Calendar</th><td>календар</td><td><div class="score"><b>22</b><span class="bar"><i style="width:55%"></i></span></div></td><td>Робочі години «automatically adjust to the local time» <a class="src" href="#G1">G1</a></td></tr>
+          <tr><th>Slack</th><td>робочий месенджер</td><td><div class="score"><b>20</b><span class="bar"><i style="width:50%"></i></span></div></td><td>Розклад тиші, обхід для термінового <a class="src" href="#S2">S2</a> <a class="src" href="#S3">S3</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small"><span class="unconfirmed">Дані не підтверджені:</span> <span class="muted">місцевий час у профілі Slack <a class="src" href="#S4">S4</a>; підпис різниці та перехід на літній час у World Clock <a class="src" href="#W1">W1</a>; затінення робочих годин у World Time Buddy <a class="src" href="#WTB1">WTB1</a>; Teams у мобільному клієнті <a class="src" href="#MS2">MS2</a>. Усі критерії і бали — у <a href="https://github.com/svidersky-designer/up-to-us/blob/main/research/notes/05-benchmark.md">05-benchmark.md</a>.</span></p>
+
+    <h3>Топ-3 механізми для MVP</h3>
+    <div class="cards">
+      <div class="card accent"><h4>1. Час партнера з контекстом доби</h4><p>«У Соломії 01:10 · спить · між вами 7 годин» — на головному екрані і у віджеті <a class="src" href="#W1">W1</a> <a class="src" href="#WTB1">WTB1</a>. Закриває прогалину, якої немає ні в кого з конкурентів. Місто необов'язкове, геолокації немає.</p></div>
+      <div class="card accent"><h4>2. «У партнера ніч — доставити зранку?»</h4><p>Листи, запрошення на ритуал і м'які сигнали — о 8:00 за часом отримувача <a class="src" href="#MS3">MS3</a> <a class="src" href="#S2">S2</a>. Показує відправнику правило з принципу 6: вночі не надсилаємо.</p></div>
+      <div class="card accent"><h4>3. Вікна «сон / робота» і спільне вікно дня</h4><p>Плюс попередження за тиждень до переходу на літній час <a class="src" href="#W1">W1</a> <a class="src" href="#WTB1">WTB1</a> <a class="src" href="#G1">G1</a>. США і Європа переходять у різні дати — пара Марко / Соломія це відчує.</p></div>
+    </div>
+
+    <h3>Що не спрацює</h3>
+    <div class="card">
+      <h4>Статус доступності, який бачить партнер</h4>
+      <p>Значок паузи «Other people will see a snooze icon next to your name» <a class="src" href="#S2">S2</a>, місце роботи на картці <a class="src" href="#MS1">MS1</a> <a class="src" href="#G1">G1</a>. У парі «вимкнув сповіщення» читається як «мене ігнорують», а місце небезпечне для пар військових. Суперечить принципу 5 «Жодного контролю» і списку «Свідомо НЕ робимо».</p>
+    </div>
+  </section>
+
+  <!-- 3. ПАТЕРНИ -->
+  <section id="patterns">
+    <h2><span class="num">03</span>Патерни</h2>
+    <p class="muted">П'ять принципово різних патернів для ключової задачі — повний опис у <a href="https://github.com/svidersky-designer/up-to-us/blob/main/research/notes/06-patterns.md">06-patterns.md</a>.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Патерн</th><th>Хто починає</th><th>Коли</th><th>Звідки розуміння</th><th>Рішення</th></tr></thead>
+        <tbody>
+          <tr><th>Фонова присутність</th><td>ніхто, транслюється</td><td>постійно</td><td>з автоматичних даних</td><td><span class="tag no">не підходить</span></td></tr>
+          <tr><th>Питання дня з розкриттям</th><td>система</td><td>щодня</td><td>з відповідей</td><td><span class="tag part">підтримувальний шар</span></td></tr>
+          <tr><th>Чек-ін стану і потреб</th><td>людина про себе</td><td>коли їй потрібно</td><td>з прямих слів</td><td><span class="tag yes">обраний</span></td></tr>
+          <tr><th>Проактивні підказки</th><td>система</td><td>коли є привід</td><td>з висновків системи</td><td><span class="tag part">другий, за умови</span></td></tr>
+          <tr><th>Ритуали за розкладом</th><td>пара</td><td>за розкладом</td><td>зі спільного досвіду</td><td><span class="tag part">підтримувальний шар</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Обраний: чек-ін стану і потреб</h3>
+    <p class="muted">Людина сама позначає настрій і потребу («мені зараз потрібно…») і вирішує, чи бачить це партнер. Так уже роблять How We Feel <a class="src" href="#M1">M1</a> <a class="src" href="#H2">H2</a> і Flo <a class="src" href="#F3">F3</a>.</p>
+    <ol class="steps">
+      <li><strong>Прямо відповідає ключовій задачі і принципу прямоти.</strong> Партнер отримує саму потребу, а не дані, з яких треба здогадуватися (принципи 2, 7). Ринок дає питання, однакові для всіх: «the same one for couples everywhere» <a class="src" href="#T1">T1</a>.</li>
+      <li><strong>Асинхронний і без обов'язку.</strong> Запис чекає партнера за будь-якої різниці поясів і при нерегулярному зв'язку пар військових; серій немає (принцип 6).</li>
+      <li><strong>Приватність під контролем автора і робота соло.</strong> «Показати партнеру» і приватна нотатка — як дозований обмін Flo <a class="src" href="#F3">F3</a>. Працює без партнера в застосунку і живить підказки та м'який сигнал.</li>
+    </ol>
+    <p class="small muted"><strong>Другий, за умови</strong> — проактивні підказки: коли є дані (fun facts, кілька тижнів чек-інів), ≤ 3 сповіщення на день, тиша вночі. <strong>Не підходить</strong> — фонова присутність: статуси й місце = контроль і ризик для військових.</p>
+  </section>
+
+  <!-- 4. ВИСНОВКИ -->
+  <section id="conclusions">
+    <h2><span class="num">04</span>Висновки</h2>
+    <p class="muted">Кожна гіпотеза — до перевірки на інтерв'ю. Даних від користувачів поки немає — <span class="unconfirmed">дані не підтверджені</span>.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Прогалина</th><th>Гіпотеза</th><th>Звідки</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Ніхто не показує час партнера і різницю в годинах</td><td>Якщо на головному екрані видно час партнера, день/ніч і «між вами N годин», пари рідше пишуть у незручний момент і менше тривожаться через мовчання</td><td><a href="#competitors">01</a> вісь 3, патерн 3 · <a href="#benchmark">02</a> механізм 1</td></tr>
+          <tr><td>2</td><td>Застосунки для пар не зважають на час отримувача</td><td>Доставка зранку за часом партнера знижує очікування й докори в відправника і не будить отримувача</td><td><a href="#benchmark">02</a> механізм 2</td></tr>
+          <tr><td>3</td><td>Ритуали плануються без поясів і літнього часу</td><td>Спільне вікно дня і попередження про перехід на літній час збільшують частку ритуалів, що відбулися (бриф, розділ 9)</td><td><a href="#benchmark">02</a> механізм 3</td></tr>
+          <tr><td>4</td><td>Питання дня однакові для всіх; синхронні формати не працюють на відстані</td><td>Асинхронний чек-ін «мені зараз потрібно…» дає більше «так» на «Чи стали ви краще розуміти одне одного?», ніж одне лише питання дня</td><td><a href="#competitors">01</a> вісь 2, відмінність 2 · <a href="#patterns">03</a></td></tr>
+          <tr><td>5</td><td>Без другої людини продукти майже порожні</td><td>Якщо застосунок корисний соло, людина залишиться і згодом запросить партнера</td><td><a href="#competitors">01</a> патерн 2 · <a href="#patterns">03</a> причина 3</td></tr>
+          <tr><td>6</td><td>Обмін або повний, або ніякий; лише Flo дозує</td><td>Якщо видно, що саме побачить партнер, а нотатка приватна, «Показати партнеру» вмикають частіше</td><td><a href="#competitors">01</a> відмінність 1 · <a href="#patterns">03</a> причина 3</td></tr>
+          <tr><td>7</td><td>Немає спокійного нейтрального застосунку українською</td><td>Українськомовні пари, зокрема одностатеві, оберуть нейтральні формулювання замість гендерованих чи ігрових</td><td><a href="#competitors">01</a> вісь 5, відмінність 3</td></tr>
+          <tr><td>8</td><td>Ринок тримає щоденною дією і лімітами</td><td>Пари військових краще приймуть лічильники, що не згорають, ніж серії <span class="unconfirmed">— дані не підтверджені, перевірити на інтерв'ю</span></td><td><a href="#competitors">01</a> патерн 1 · <a class="src" href="#L2">L2</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- СКРИНИ -->
+  <section id="screens">
+    <h2><span class="num">—</span>Скрини</h2>
+    <p class="muted">Перший екран публічних сторінок, 1280×900, знято 20.12.2026. Усі — <span class="tag src-public">публічні сторінки</span>; скринів власного акаунта немає. Натисни, щоб відкрити в повному розмірі.</p>
+    <div class="gallery">
+      <figure><a href="screens/04-paired-home.png"><img src="screens/04-paired-home.png" alt="Сайт Paired, перший екран" loading="lazy"></a><figcaption><b>Paired</b> · сайт <a class="src" href="#P1">P1</a></figcaption></figure>
+      <figure><a href="screens/04-paired-long-distance.png"><img src="screens/04-paired-long-distance.png" alt="Paired, сторінка для пар на відстані" loading="lazy"></a><figcaption><b>Paired</b> · пари на відстані <a class="src" href="#P4">P4</a></figcaption></figure>
+      <figure><a href="screens/04-paired-appstore.png"><img src="screens/04-paired-appstore.png" alt="Paired в App Store" loading="lazy"></a><figcaption><b>Paired</b> · App Store <a class="src" href="#P3">P3</a></figcaption></figure>
+      <figure><a href="screens/04-lovewick-home.png"><img src="screens/04-lovewick-home.png" alt="Сайт Lovewick, перший екран" loading="lazy"></a><figcaption><b>Lovewick</b> · сайт <a class="src" href="#L1">L1</a></figcaption></figure>
+      <figure><a href="screens/04-lovewick-appstore.png"><img src="screens/04-lovewick-appstore.png" alt="Lovewick в App Store" loading="lazy"></a><figcaption><b>Lovewick</b> · App Store <a class="src" href="#L2">L2</a></figcaption></figure>
+      <figure><a href="screens/04-pillowtalk-appstore.png"><img src="screens/04-pillowtalk-appstore.png" alt="PillowTalk в App Store" loading="lazy"></a><figcaption><b>PillowTalk</b> · App Store <a class="src" href="#T1">T1</a></figcaption></figure>
+      <figure><a href="screens/04-howwefeel-home.png"><img src="screens/04-howwefeel-home.png" alt="Сайт How We Feel, перший екран" loading="lazy"></a><figcaption><b>How We Feel</b> · сайт <a class="src" href="#H1">H1</a></figcaption></figure>
+      <figure><a href="screens/04-howwefeel-appstore.png"><img src="screens/04-howwefeel-appstore.png" alt="How We Feel в App Store" loading="lazy"></a><figcaption><b>How We Feel</b> · App Store <a class="src" href="#H2">H2</a></figcaption></figure>
+      <figure><a href="screens/04-flo-partners-tour.png"><img src="screens/04-flo-partners-tour.png" alt="Flo for Partners, product tour" loading="lazy"></a><figcaption><b>Flo for Partners</b> · тур <a class="src" href="#F1">F1</a></figcaption></figure>
+      <figure><a href="screens/04-flo-partners-help-shared-data.png"><img src="screens/04-flo-partners-help-shared-data.png" alt="Flo, що бачить партнер" loading="lazy"></a><figcaption><b>Flo for Partners</b> · що бачить партнер <a class="src" href="#F3">F3</a></figcaption></figure>
+      <figure><a href="screens/04-flo-appstore.png"><img src="screens/04-flo-appstore.png" alt="Flo в App Store" loading="lazy"></a><figcaption><b>Flo</b> · App Store <a class="src" href="#F4">F4</a></figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ДЖЕРЕЛА -->
+  <section id="sources">
+    <h2><span class="num">—</span>Джерела</h2>
+    <p class="muted small">Цитати дослівні, станом на 20.12.2026. Рейтинги, ціни й мови змінюються — перед презентацією звірити.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Код</th><th>Тип</th><th>Джерело</th></tr></thead>
+        <tbody>
+          <tr id="P1"><td>P1</td><td><span class="tag src-public">публічна</span></td><td><a href="https://www.paired.com/">paired.com</a></td></tr>
+          <tr id="P2"><td>P2</td><td><span class="tag src-public">публічна</span></td><td><a href="https://www.paired.com/improve-communication">paired.com/improve-communication</a></td></tr>
+          <tr id="P3"><td>P3</td><td><span class="tag src-public">публічна</span></td><td><a href="https://apps.apple.com/us/app/paired-couples-relationship/id1469609343">Paired · App Store</a></td></tr>
+          <tr id="P4"><td>P4</td><td><span class="tag src-public">публічна</span></td><td><a href="https://www.paired.com/make-long-distance-work">paired.com/make-long-distance-work</a></td></tr>
+          <tr id="L1"><td>L1</td><td><span class="tag src-public">публічна</span></td><td><a href="https://www.lovewick.com/">lovewick.com</a></td></tr>
+          <tr id="L2"><td>L2</td><td><span class="tag src-public">публічна</span></td><td><a href="https://apps.apple.com/us/app/id1516199115">Lovewick · App Store</a></td></tr>
+          <tr id="T1"><td>T1</td><td><span class="tag src-public">публічна</span></td><td><a href="https://apps.apple.com/ua/app/id6740539774">PillowTalk · App Store</a></td></tr>
+          <tr id="H1"><td>H1</td><td><span class="tag src-public">публічна</span></td><td><a href="https://howwefeel.org/">howwefeel.org</a></td></tr>
+          <tr id="H2"><td>H2</td><td><span class="tag src-public">публічна</span></td><td><a href="https://apps.apple.com/us/app/how-we-feel/id1562706384">How We Feel · App Store</a></td></tr>
+          <tr id="F1"><td>F1</td><td><span class="tag src-public">публічна</span></td><td><a href="https://flo.health/product-tour/flo-for-partners">flo.health · Flo for Partners</a></td></tr>
+          <tr id="F2"><td>F2</td><td><span class="tag src-public">публічна</span></td><td><a href="https://help.flo.health/hc/en-us/articles/19871976024596-How-do-I-set-up-Flo-for-Partners">Flo Help · налаштування</a></td></tr>
+          <tr id="F3"><td>F3</td><td><span class="tag src-public">публічна</span></td><td><a href="https://help.flo.health/hc/en-us/articles/19872048333972-What-data-will-be-shared-with-my-partner">Flo Help · що бачить партнер</a></td></tr>
+          <tr id="F4"><td>F4</td><td><span class="tag src-public">публічна</span></td><td><a href="https://apps.apple.com/us/app/flo-period-pregnancy-tracker/id1038369065">Flo · App Store</a></td></tr>
+          <tr id="M1"><td>M1</td><td><span class="tag src-mobbin">Mobbin</span></td><td>Mobbin, екрани How We Feel (iOS)</td></tr>
+          <tr id="M2"><td>M2</td><td><span class="tag src-mobbin">Mobbin</span></td><td>Mobbin, екрани Flo for Partners (iOS)</td></tr>
+          <tr id="A1"><td>A1</td><td><span class="tag src-public">публічна</span></td><td><a href="https://amorly.app/">amorly.app</a>; пошук в App Store — 404</td></tr>
+          <tr id="W1"><td>W1</td><td><span class="tag src-public">публічна</span></td><td><a href="https://apps.apple.com/us/app/world-clock-time-zone-widget/id912698955">World Clock Time Zone Widget · App Store</a></td></tr>
+          <tr id="WTB1"><td>WTB1</td><td><span class="tag src-public">публічна</span></td><td><a href="https://www.worldtimebuddy.com/features">World Time Buddy · Features</a></td></tr>
+          <tr id="MS1"><td>MS1</td><td><span class="tag src-public">публічна</span></td><td><a href="https://support.microsoft.com/en-us/topic/c861198d-f82e-41d7-88ec-c2e716be5ede">Microsoft Support · картка профілю</a></td></tr>
+          <tr id="MS2"><td>MS2</td><td><span class="tag src-public">публічна</span></td><td><a href="https://office365itpros.com/2022/02/21/teams-time-zone-profile-cards/">Office 365 for IT Pros · Teams time zone</a></td></tr>
+          <tr id="MS3"><td>MS3</td><td><span class="tag src-public">публічна</span></td><td><a href="https://support.microsoft.com/en-US/viva/insights/schedule-send-suggestions-in-teams-chat">Viva Insights · schedule send</a></td></tr>
+          <tr id="G1"><td>G1</td><td><span class="tag src-public">публічна</span></td><td><a href="https://support.google.com/calendar/answer/7638168">Google Calendar · робочі години</a></td></tr>
+          <tr id="G2"><td>G2</td><td><span class="tag src-public">публічна</span></td><td><a href="https://support.google.com/calendar/answer/37064">Google Calendar · часові пояси</a></td></tr>
+          <tr id="S1"><td>S1</td><td><span class="tag src-public">публічна</span></td><td><a href="https://slack.com/help/articles/219889247">Slack Help · часовий пояс</a></td></tr>
+          <tr id="S2"><td>S2</td><td><span class="tag src-public">публічна</span></td><td><a href="https://slack.com/help/articles/214908388">Slack Help · розклад сповіщень</a></td></tr>
+          <tr id="S3"><td>S3</td><td><span class="tag src-public">публічна</span></td><td><a href="https://slack.com/help/articles/204092246">Slack Help · сповіщення</a></td></tr>
+          <tr id="S4"><td>S4</td><td><span class="tag src-public">публічна</span></td><td><a href="https://slack.com/blog/collaboration/working-with-international-teams-in-slack">Slack Blog · international teams</a></td></tr>
+          <tr id="S5"><td>S5</td><td><span class="tag src-public">публічна</span></td><td><a href="https://slack.com/marketplace/ANPGHD2F8-gator">Slack Marketplace · Gator</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    Up to Us · Distance is physical. Closeness is a choice. · Текстова версія: <a href="https://github.com/svidersky-designer/up-to-us/blob/main/research/research.md">research.md</a> · Нотатки кроків: <a href="https://github.com/svidersky-designer/up-to-us/tree/main/research/notes">research/notes/</a>
+  </footer>
+</main>
+</body>
+</html>
