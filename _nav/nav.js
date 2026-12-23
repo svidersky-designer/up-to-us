@@ -94,7 +94,7 @@
   }
 
   var s = document.createElement("script");
-  s.src = root + "_nav/tree.js";
+  s.src = root + "_nav/tree.js?v=" + Date.now(); // свіже дерево без кешу браузера
   s.onload = function () {
     if (document.body) build();
     else document.addEventListener("DOMContentLoaded", build);
