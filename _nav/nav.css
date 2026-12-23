@@ -61,6 +61,11 @@ body.has-upnav {
   background: #e4e4e7;
 }
 
+.upnav__link.is-parent-of-current {
+  font-weight: 600;
+  color: #18181b;
+}
+
 .upnav__link.is-current {
   background: #18181b;
   color: #fafafa;

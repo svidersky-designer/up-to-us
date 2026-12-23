@@ -20,6 +20,23 @@
   }
 
   var here = normalize(location.href);
+  var anchorLinks = [];
+
+  // Підвкладка з якорем активна, коли збігається #id; сторінка без якоря — коли збігається шлях.
+  function markAnchors() {
+    var h = decodeURIComponent(location.hash);
+    var anyAnchor = false;
+    anchorLinks.forEach(function (a) {
+      var on = normalize(a.href) === here && a.hash && decodeURIComponent(a.hash) === h;
+      if (on) anyAnchor = true;
+      a.classList.toggle("is-current", !!on);
+      if (on) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
+    });
+    document.querySelectorAll(".upnav__link[data-page]").forEach(function (a) {
+      a.classList.toggle("is-parent-of-current", anyAnchor);
+      a.classList.toggle("is-current", !anyAnchor);
+    });
+  }
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -33,7 +50,10 @@
     var a = el("a", "upnav__link", page.title);
     a.href = root + page.path;
     a.style.setProperty("--depth", depth);
-    if (normalize(a.href) === here) {
+    if (a.hash) {
+      anchorLinks.push(a);
+    } else if (normalize(a.href) === here) {
+      a.setAttribute("data-page", "");
       a.classList.add("is-current");
       a.setAttribute("aria-current", "page");
     }
@@ -69,6 +89,8 @@
 
     document.body.insertBefore(nav, document.body.firstChild);
     document.body.classList.add("has-upnav");
+    markAnchors();
+    window.addEventListener("hashchange", markAnchors);
   }
 
   var s = document.createElement("script");
