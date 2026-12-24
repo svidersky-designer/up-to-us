@@ -25,7 +25,8 @@ window.NAV_TREE = [
     { title: "Люди: що знаємо", path: "research/people.html", children: [
       { title: "Як читати", path: "research/people.html#how-to-read" },
       { title: "Спостереження", path: "research/people.html#observations" },
-      { title: "Припущення", path: "research/people.html#unknowns" }
+      { title: "Припущення", path: "research/people.html#unknowns" },
+      { title: "Відгуки App Store", path: "research/people.html#appstore" }
     ] }
   ] }
 ];
