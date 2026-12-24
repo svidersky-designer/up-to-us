@@ -34,6 +34,6 @@ iOS-застосунок для пар на відстані: допомагає
 | Research: бенчмарк виміру «часові пояси» | [research/notes/05-benchmark.md](research/notes/05-benchmark.md) | — |
 | Research: 5 UX-патернів для ключової задачі | [research/notes/06-patterns.md](research/notes/06-patterns.md) | — |
 | **Research: підсумок** (конкуренти, бенчмарк, патерни, висновки) | [research/research.md](research/research.md) | — |
-| Персони: що ми знаємо і не знаємо про людей | [research/notes/people.md](research/notes/people.md) | — |
+| Персони: що ми знаємо і не знаємо про людей | [research/notes/people.md](research/notes/people.md) · [research/people.html](research/people.html) | [відкрити](https://svidersky-designer.github.io/up-to-us/research/people.html) |
 | **Research: сторінка-підсумок** | [research/research.html](research/research.html) | [відкрити](https://svidersky-designer.github.io/up-to-us/research/research.html) |
 | Research: скрини публічних сторінок | [research/screens/](research/screens/) | — |

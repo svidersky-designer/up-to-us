@@ -22,6 +22,10 @@ window.NAV_TREE = [
     ] }
   ] },
   { branch: "Персони і JTBD", pages: [
-    { title: "Люди: що знаємо", url: "https://github.com/svidersky-designer/up-to-us/blob/main/research/notes/people.md" }
+    { title: "Люди: що знаємо", path: "research/people.html", children: [
+      { title: "Як читати", path: "research/people.html#how-to-read" },
+      { title: "Спостереження", path: "research/people.html#observations" },
+      { title: "Чого не знаємо", path: "research/people.html#unknowns" }
+    ] }
   ] }
 ];
