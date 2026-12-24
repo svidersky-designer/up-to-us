@@ -27,6 +27,7 @@ window.NAV_TREE = [
       { title: "Спостереження", path: "research/people.html#observations" },
       { title: "Припущення", path: "research/people.html#unknowns" },
       { title: "Відгуки App Store", path: "research/people.html#appstore" }
-    ] }
+    ] },
+    { title: "Персони (personas.md)", url: "https://github.com/svidersky-designer/up-to-us/blob/main/personas.md" }
   ] }
 ];

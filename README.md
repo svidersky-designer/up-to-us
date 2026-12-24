@@ -35,5 +35,6 @@ iOS-застосунок для пар на відстані: допомагає
 | Research: 5 UX-патернів для ключової задачі | [research/notes/06-patterns.md](research/notes/06-patterns.md) | — |
 | **Research: підсумок** (конкуренти, бенчмарк, патерни, висновки) | [research/research.md](research/research.md) | — |
 | Персони: що ми знаємо і не знаємо про людей | [research/notes/people.md](research/notes/people.md) · [research/notes/appstore.md](research/notes/appstore.md) · [research/people.html](research/people.html) | [відкрити](https://svidersky-designer.github.io/up-to-us/research/people.html) |
+| **Персони: П1–П4** (реєстр, primary — П1) | [personas.md](personas.md) | — |
 | **Research: сторінка-підсумок** | [research/research.html](research/research.html) | [відкрити](https://svidersky-designer.github.io/up-to-us/research/research.html) |
 | Research: скрини публічних сторінок | [research/screens/](research/screens/) | — |
