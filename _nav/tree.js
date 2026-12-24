@@ -28,6 +28,12 @@ window.NAV_TREE = [
       { title: "Припущення", path: "research/people.html#unknowns" },
       { title: "Відгуки App Store", path: "research/people.html#appstore" }
     ] },
-    { title: "Персони (personas.md)", url: "https://github.com/svidersky-designer/up-to-us/blob/main/personas.md" }
+    { title: "Персони", path: "personas.html", children: [
+      { title: "П1 Катя · primary", path: "personas.html#p1" },
+      { title: "П2 Оксана", path: "personas.html#p2" },
+      { title: "П3 Марко", path: "personas.html#p3" },
+      { title: "П4 Андрій", path: "personas.html#p4" },
+      { title: "Чому primary — Катя", path: "personas.html#why-primary" }
+    ] }
   ] }
 ];
