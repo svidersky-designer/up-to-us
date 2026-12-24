@@ -48,9 +48,14 @@
   function pageItem(page, depth) {
     var li = el("li", "upnav__item");
     var a = el("a", "upnav__link", page.title);
-    a.href = root + page.path;
+    a.href = page.url || root + page.path;
     a.style.setProperty("--depth", depth);
-    if (a.hash) {
+    if (page.url) {
+      // Зовнішнє посилання (напр. .md на GitHub): Pages не рендерить Markdown.
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.appendChild(el("span", "upnav__ext", " ↗"));
+    } else if (a.hash) {
       anchorLinks.push(a);
     } else if (normalize(a.href) === here) {
       a.setAttribute("data-page", "");
@@ -75,11 +80,22 @@
     var list = el("ul", "upnav__list");
     tree.forEach(function (node) {
       if (node.branch) {
+        // Гілка — дропдаун. Відкрита, якщо в ній поточна сторінка або її відкрили вручну.
         var li = el("li", "upnav__branch");
-        li.appendChild(el("div", "upnav__branch-title", node.branch));
+        var det = el("details", "upnav__group");
+        det.appendChild(el("summary", "upnav__branch-title", node.branch));
         var ul = el("ul", "upnav__list");
         (node.pages || []).forEach(function (p) { ul.appendChild(pageItem(p, 1)); });
-        li.appendChild(ul);
+        det.appendChild(ul);
+        var key = "upnav:" + node.branch;
+        var saved = null;
+        try { saved = localStorage.getItem(key); } catch (e) {}
+        det.open = saved ? saved === "1" : !!ul.querySelector("[data-page]");
+        // Запам'ятовуємо лише клік людини (toggle спрацьовує й від det.open вище).
+        det.firstChild.addEventListener("click", function () {
+          try { localStorage.setItem(key, det.open ? "0" : "1"); } catch (e) {}
+        });
+        li.appendChild(det);
         list.appendChild(li);
       } else {
         list.appendChild(pageItem(node, 0));

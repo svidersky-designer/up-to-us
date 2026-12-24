@@ -47,6 +47,40 @@ body.has-upnav {
   font-weight: 600;
   color: #71717a;
   padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  user-select: none;
+}
+
+.upnav__branch-title::-webkit-details-marker {
+  display: none;
+}
+
+.upnav__branch-title::before {
+  content: "";
+  width: 0;
+  height: 0;
+  border-left: 4px solid currentColor;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  transition: transform 0.15s;
+}
+
+.upnav__group[open] > .upnav__branch-title::before {
+  transform: rotate(90deg);
+}
+
+.upnav__branch-title:hover {
+  background: #e4e4e7;
+  color: #3f3f46;
+}
+
+.upnav__ext {
+  color: #a1a1aa;
 }
 
 .upnav__link {

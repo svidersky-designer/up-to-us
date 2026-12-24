@@ -6,7 +6,8 @@
  *   { title, path }                      — сторінка (path — від кореня репо)
  *   { title, path, children: [ … ] }     — сторінка з вкладеними (наприклад, стани екрана)
  *   { title, path: "….html#id" }          — підвкладка: розділ сторінки за якорем
- *   { branch, pages: [ … ] }             — гілка; додається разом зі своєю першою сторінкою
+ *   { title, url }                       — зовнішнє посилання (напр. .md на GitHub), відкривається в новій вкладці
+ *   { branch, pages: [ … ] }             — гілка-дропдаун; додається разом зі своєю першою сторінкою
  */
 window.NAV_TREE = [
   { title: "Up to Us — старт", path: "index.html" },
@@ -19,5 +20,8 @@ window.NAV_TREE = [
       { title: "Скрини", path: "research/research.html#screens" },
       { title: "Джерела", path: "research/research.html#sources" }
     ] }
+  ] },
+  { branch: "Персони і JTBD", pages: [
+    { title: "Люди: що знаємо", url: "https://github.com/svidersky-designer/up-to-us/blob/main/research/notes/people.md" }
   ] }
 ];
