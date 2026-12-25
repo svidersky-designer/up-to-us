@@ -34,6 +34,14 @@ window.NAV_TREE = [
       { title: "П3 Марко", path: "personas.html#p3" },
       { title: "П4 Андрій", path: "personas.html#p4" },
       { title: "Чому primary — Катя", path: "personas.html#why-primary" }
+    ] },
+    { title: "Jobs to be Done", path: "jtbd.html", children: [
+      { title: "Main job", path: "jtbd.html#main" },
+      { title: "Related jobs", path: "jtbd.html#related" },
+      { title: "Emotional jobs", path: "jtbd.html#emotional" },
+      { title: "Social jobs", path: "jtbd.html#social" },
+      { title: "Гіпотези", path: "jtbd.html#hypotheses" },
+      { title: "Перевірка формулювань", path: "jtbd.html#check" }
     ] }
   ] }
 ];

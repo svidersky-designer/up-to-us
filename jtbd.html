@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jobs to be Done · Up to Us</title>
+  <link rel="stylesheet" href="_nav/nav.css?v=3">
+  <script src="_nav/nav.js?v=3" data-root="./" defer></script>
+  <style>
+    :root {
+      --bg: #0e0f11;
+      --surface: #16171a;
+      --surface-2: #1d1e22;
+      --line: #2a2b30;
+      --text: #e8e8ea;
+      --muted: #9b9ba3;
+      --faint: #6d6d75;
+      --accent: #e6b27e;
+      --yes: #8fcf9f;
+      --part: #e6c46e;
+      --no: #e48a8a;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: 1120px; margin: 0 auto; padding: 56px 40px 96px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header.hero { margin-bottom: 40px; }
+    .eyebrow { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); margin: 0 0 12px; }
+    h1 { font-size: 40px; line-height: 1.15; letter-spacing: -.02em; margin: 0 0 16px; font-weight: 650; }
+    h2 { font-size: 26px; letter-spacing: -.01em; margin: 0 0 8px; font-weight: 650; }
+    h3 { font-size: 17px; margin: 32px 0 12px; font-weight: 600; }
+    p { margin: 0 0 12px; }
+    .lead { font-size: 18px; color: var(--muted); max-width: 760px; }
+    .muted { color: var(--muted); }
+    .small { font-size: 13px; }
+
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; padding: 0; list-style: none; }
+    .toc a { display: block; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); font-size: 14px; }
+    .toc a:hover { border-color: var(--accent); text-decoration: none; }
+
+    section { padding: 48px 0; border-top: 1px solid var(--line); }
+    .num { color: var(--accent); font-variant-numeric: tabular-nums; margin-right: 10px; }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+    .card h4 { margin: 0 0 8px; font-size: 15px; font-weight: 600; }
+    .card p, .card ul { margin: 0; color: var(--muted); font-size: 14px; }
+    .card ul { padding-left: 18px; }
+    .card.accent { border-color: #4a3a2a; background: linear-gradient(180deg, #1d1a16, var(--surface)); }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); margin: 16px 0; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; }
+    th, td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    tr:last-child td { border-bottom: 0; }
+    thead th { background: var(--surface-2); font-weight: 600; font-size: 13px; color: var(--muted); white-space: nowrap; }
+    tbody th { background: var(--surface); font-weight: 600; width: 180px; }
+    td { color: #cfcfd4; }
+    .matrix td { min-width: 180px; }
+
+    .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 6px; margin-right: 4px; }
+    .tag.no { background: #3a1f22; color: var(--no); }
+    .tag.part { background: #3a3220; color: var(--part); }
+    .tag.yes { background: #1e3326; color: var(--yes); }
+    .tag.src-public { background: #1f2630; color: #9fc0e6; }
+    .tag.src-mobbin { background: #2b2236; color: #c6a6e6; }
+    .tag.src-own { background: #2a2a2a; color: var(--faint); }
+    .unconfirmed { color: var(--part); font-style: italic; }
+
+    a.src { font-size: 11px; font-weight: 600; color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; margin-left: 2px; white-space: nowrap; }
+    a.src:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
+
+    .score { display: flex; align-items: center; gap: 10px; }
+    .bar { flex: 1; height: 6px; background: var(--surface-2); border-radius: 3px; overflow: hidden; min-width: 80px; }
+    .bar i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+    .score b { font-variant-numeric: tabular-nums; width: 46px; }
+
+    ol.steps { padding-left: 20px; margin: 0; }
+    ol.steps li { margin-bottom: 14px; }
+    ol.steps li strong { color: var(--text); }
+
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin-top: 16px; }
+    figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    figure a { display: block; }
+    figure img { display: block; width: 100%; aspect-ratio: 1280 / 900; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); }
+    figcaption { padding: 10px 12px; font-size: 13px; color: var(--muted); }
+    figcaption b { color: var(--text); font-weight: 600; }
+
+    .note { border-left: 3px solid var(--accent); padding: 4px 0 4px 16px; color: var(--muted); margin: 16px 0; }
+
+    footer { color: var(--faint); font-size: 13px; padding-top: 32px; border-top: 1px solid var(--line); }
+
+    @media (max-width: 720px) {
+      main { padding: 32px 18px 64px; }
+      h1 { font-size: 30px; }
+      tbody th { width: auto; }
+    }
+
+    .obs { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; margin: 12px 0; }
+    .obs h4 { margin: 0 0 12px; font-size: 16px; font-weight: 600; line-height: 1.4; }
+    .obs h4 .id { color: var(--accent); margin-right: 8px; font-variant-numeric: tabular-nums; }
+    .obs ul { margin: 0; padding-left: 0; list-style: none; }
+    .obs li { padding: 8px 0; border-top: 1px solid var(--line); color: #cfcfd4; font-size: 14px; }
+    .obs li:first-child { border-top: 0; padding-top: 0; }
+    .ev { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 5px; margin-left: 6px; white-space: nowrap; }
+    .ev.review { background: #1e3326; color: var(--yes); }
+    .ev.page { background: #1f2630; color: #9fc0e6; }
+    .ev.shot { background: #2b2236; color: #c6a6e6; }
+    .unk { display: inline-block; font-weight: 700; color: var(--part); background: #3a3220; border-radius: 5px; padding: 0 6px; font-size: 12px; }
+    li.q-unknown { color: var(--muted); }
+    h3.cat { margin-top: 36px; color: var(--muted); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+    .unknown-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-top: 16px; }
+    .unknown-grid .card ul { list-style: none; padding: 0; }
+    .unknown-grid .card li { padding: 6px 0; border-top: 1px solid var(--line); }
+    .unknown-grid .card li:first-child { border-top: 0; }
+    .stat { font-size: 32px; font-weight: 650; color: var(--text); line-height: 1; margin-bottom: 6px; }
+    .kind { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 5px; white-space: nowrap; }
+    .kind.decision { background: #1e3326; color: var(--yes); }
+    .kind.assume { background: #3a3220; color: var(--part); }
+    .kind.collect { background: #1f2630; color: #9fc0e6; }
+    .assume-table td:nth-child(2) { min-width: 180px; }
+    .assume-table td:nth-child(3) { min-width: 280px; }
+  
+    .persona { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 28px 12px; margin: 24px 0; }
+    .persona.primary { border-color: #4a3a2a; background: linear-gradient(180deg, #1d1a16, var(--surface) 240px); }
+    .persona h2 { font-size: 32px; margin-bottom: 2px; }
+    .persona .behav { color: var(--muted); font-size: 17px; margin-bottom: 8px; }
+    .role { font-weight: 700; }
+    .role.primary { color: var(--accent); }
+    h3.block { color: var(--muted); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; margin: 24px 0 8px; }
+    section ul, section ol { padding-left: 20px; margin: 0 0 12px; color: #cfcfd4; }
+    section li { margin: 4px 0; }
+    blockquote { margin: 8px 0; padding: 10px 16px; border-left: 3px solid var(--accent); background: var(--surface-2); border-radius: 0 8px 8px 0; color: var(--text); font-style: italic; }
+    .who { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 24px 0 0; }
+    .who a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; color: var(--text); }
+    .who a:hover { border-color: var(--accent); text-decoration: none; }
+    .who b { font-size: 22px; display: block; }
+    .who span { color: var(--muted); font-size: 14px; }
+
+    .job { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px 8px; margin: 16px 0; }
+    .job.main { border-color: #4a3a2a; background: linear-gradient(180deg, #1d1a16, var(--surface) 200px); }
+    .job h3 { margin: 0 0 10px; }
+    p.stmt { font-size: 18px; line-height: 1.5; color: var(--text); }
+    .job.main p.stmt { font-size: 21px; }
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="eyebrow">Up to Us · персони і JTBD · 25 грудня 2026</p>
+    <h1>Jobs to be Done · Up to Us</h1>
+    <p class="lead">Етап: Персони і JTBD. Дата: 25 грудня 2026.</p><p class="lead">Зібрано з <a href="personas.html">personas.md</a> і <a href="research/research.html">research/research.md</a>. Коди [<a class="src" href="research/research.html#paired-1">Paired #1</a>], [<a class="src" href="research/research.html#lovewick-2">Lovewick #2</a>]… ведуть до таблиці <a href="research/research.html#sources">«Джерела»</a>. Код R… — номер рядка в <a href="https://github.com/svidersky-designer/up-to-us/blob/main/research/notes/appstore-negative-reviews.csv">appstore-negative-reviews.csv</a>, ці відгуки вже цитує personas.md.</p>
+    <p class="small muted">Джерело сторінки — <a href="https://github.com/svidersky-designer/up-to-us/blob/main/jtbd.md">jtbd.md</a>.</p>
+    <ul class="toc"><li><a href="#how-to-read">Як читати</a></li><li><a href="#main">Main job</a></li><li><a href="#related">Related jobs</a></li><li><a href="#emotional">Emotional jobs</a></li><li><a href="#social">Social jobs</a></li><li><a href="#hypotheses">Гіпотези</a></li><li><a href="#check">Перевірка формулювань</a></li><li><a href="#gaps">Чого не вистачає</a></li></ul>
+  </header>
+<section id="how-to-read"><h2>Як читати</h2>
+<ul>
+<li><b>Формат:</b> «Коли [ситуація], я хочу [мотивація], щоб [результат]».</li>
+<li><b>Ієрархія:</b> один main job продукту; related jobs — кроки на шляху до нього; emotional jobs — як людина хоче почуватися; social jobs — як вона хоче виглядати в очах партнера та інших.</li>
+<li><b>Що вважаємо джерелом.</b> Job потрапляє в основний список, лише якщо в research.md або personas.md є факт, з якого він виріс. Факти двох видів:</li>
+<ul>
+<li><b>слова людей</b> — відгуки App Store (Lovewick #2, R…);</li>
+<li><b>як ринок бачить людей</b> — сторінки конкурентів і сусідніх продуктів. Це слабше: продукт показує, що він вважає потребою, а не що люди справді цього хочуть.</li>
+</ul>
+<li><b>Інтерв'ю не було</b> (бриф, розділ 13; людей описуємо припущеннями). Тому навіть jobs з джерелом — <b>дані не підтверджені</b> на людях, їх треба перевірити.</li>
+<li>Jobs без джерела — у секції <a href="#hypotheses">«Гіпотези»</a>, не в основному списку.</li>
+<li><b>Формулювання — без назв функцій</b>, тільки прогрес людини. Перевірку — див. <a href="#check">в кінці</a>.</li>
+</ul>
+</section>
+<section id="main"><h2>Main job</h2>
+<div class="job main">
+<p class="stmt"><b>Коли ми з партнером живемо в різних містах чи країнах, я хочу розуміти, як партнер насправді живе й почувається, і вчасно бути поруч, щоб фізична відстань не ставала відстанню між нами.</b></p>
+<ul>
+<li><b>Персони:</b> усі; найсильніше — П1 Катя (primary), бо саме вона першою шукає, як не віддалитися.</li>
+<li><b>З чого виріс:</b></li>
+<ul>
+<li>слова людей: пара на відстані про спільний застосунок — «We're long distance so it's been nice» (R15, personas.md, П1);</li>
+<li>як ринок бачить людей: відстань — головна тема маркетингу, «Stay close, even when you're miles apart» [<a class="src" href="research/research.html#paired-4">Paired #4</a>], скрін <a href="https://github.com/svidersky-designer/up-to-us/blob/main/research/screens/04-paired-long-distance.png">04-paired-long-distance.png</a>; research.md, патерн 3;</li>
+<li>прогалина: ринок обіцяє близькість, але не має механіки для відстані — research.md, вісь 3 (чотири «Ні» і одне «Частково»).</li>
+</ul>
+<li>Ключова задача брифу (розділ 3) — «краще розуміти партнера і вчасно приділяти увагу» — це той самий job, сказаний мовою продукту.</li>
+</ul>
+</div>
+</section>
+<section id="related"><h2>Related jobs</h2>
+<p>Кроки, з яких складається main job.</p>
+<div class="job" id="r1"><h3><span class="num">R1</span>Зрозуміти, як партнер сьогодні</h3>
+<p class="stmt"><b>Коли я не бачу партнера щодня, я хочу знати, як партнер сьогодні почувається і чого йому зараз бракує, щоб підтримати саме тим, що потрібно, а не здогадуватися.</b></p>
+<ul>
+<li><b>Персони:</b> П1 Катя (job 1), П2 Оксана (job 2, гіпотеза), П4 Андрій (job 3).</li>
+<li><b>З чого виріс:</b></li>
+<ul>
+<li>як ринок бачить людей: люди позначають, як почуваються, і діляться цим з довіреними — How We Feel [<a class="src" href="research/research.html#mobbin-1">Mobbin #1</a>, <a class="src" href="research/research.html#howfeel-2">HowFeel #2</a>]; партнер отримує «tailored daily insights» — Flo [<a class="src" href="research/research.html#flo-3">Flo #3</a>];</li>
+<li>прогалина: питання, однакове для всіх, не знає, що з людиною сьогодні — «Question of the Day — the same one for couples everywhere» [<a class="src" href="research/research.html#pillow-1">Pillow #1</a>]; research.md, розділ 3, причина 1; висновок 4.</li>
+</ul>
+<li>Слів людей про це немає — <b>дані не підтверджені</b>.</li>
+</ul>
+</div>
+<div class="job" id="r2"><h3><span class="num">R2</span>Звертатися в слушний момент</h3>
+<p class="stmt"><b>Коли між нами кілька годин різниці, я хочу ще до того, як написати чи подзвонити, знати, чи партнер зараз спить, працює чи вільний, щоб звертатися вчасно і не будити.</b></p>
+<ul>
+<li><b>Персони:</b> П3 Марко (jobs 1 і 2).</li>
+<li><b>З чого виріс:</b></li>
+<ul>
+<li>як ринок бачить людей: «Every clock shows whether it's day or night for the person on the other end. So you know before you text.», «would wake somebody up» [<a class="src" href="research/research.html#wclock-1">WClock #1</a>]; «you might get a suggestion to send the message later» [<a class="src" href="research/research.html#teams-3">Teams #3</a>];</li>
+<li>прогалина: застосунки для пар не показують ні час партнера, ні різницю в годинах — research.md, вісь 3, висновки 1 і 2; у Lovewick довелося додати «refresh your timezone» [<a class="src" href="research/research.html#lovewick-2">Lovewick #2</a>].</li>
+</ul>
+<li>Це сторінки світового годинника і робочих інструментів, а не застосунків для пар. Слів пар на відстані про часові пояси немає ні в research.md, ні в 307 дозібраних відгуках — <b>дані не підтверджені</b>.</li>
+</ul>
+</div>
+<div class="job" id="r3"><h3><span class="num">R3</span>Знайти спільний час і чекати зустрічі</h3>
+<p class="stmt"><b>Коли ми хочемо побути разом на відстані, я хочу знайти час, який справді підходить обом, і бачити, скільки лишилося до зустрічі, щоб спільне не відкладалося і було чого чекати.</b></p>
+<ul>
+<li><b>Персони:</b> П1 Катя (job 4), П3 Марко (job 3).</li>
+<li><b>З чого виріс:</b></li>
+<ul>
+<li>як ринок бачить людей: «Make Time Together», «22 days until our Anniversary trip!» [<a class="src" href="research/research.html#lovewick-1">Lovewick #1</a>], скрін <a href="https://github.com/svidersky-designer/up-to-us/blob/main/research/screens/04-lovewick-home.png">04-lovewick-home.png</a>; «DST warnings appear a week before the change» [<a class="src" href="research/research.html#wtbuddy-1">WTBuddy #1</a>];</li>
+<li>прогалина: спільний час планують без урахування поясів і переходу на літній час — research.md, механізм 3, висновок 3.</li>
+</ul>
+<li>Слів людей немає — <b>дані не підтверджені</b>.</li>
+</ul>
+</div>
+<div class="job" id="r4"><h3><span class="num">R4</span>Пам'ятати, що партнерові приємно</h3>
+<p class="stmt"><b>Коли я дізнаюся про маленьке, що партнер любить, я хочу не загубити це і згадати в потрібний момент, щоб показувати увагу ділом, навіть коли ми далеко.</b></p>
+<ul>
+<li><b>Персони:</b> П1 Катя (job 2).</li>
+<li><b>З чого виріс:</b></li>
+<ul>
+<li>як ринок бачить людей: Lovewick тримає список «що любить партнер» (Forget-me-nots) [<a class="src" href="research/research.html#lovewick-2">Lovewick #2</a>], скрін <a href="https://github.com/svidersky-designer/up-to-us/blob/main/research/screens/04-lovewick-appstore.png">04-lovewick-appstore.png</a>.</li>
+</ul>
+<li>Джерело одне, і це сторінка продукту. Слів людей немає — <b>дані не підтверджені</b>.</li>
+</ul>
+</div>
+<div class="job" id="r5"><h3><span class="num">R5</span>Почати, не чекаючи партнера</h3>
+<p class="stmt"><b>Коли партнер ще не готовий долучитися, я хочу вже почати дбати про нас самостійно, щоб наше спільне не стояло на паузі через те, що інша людина не встигає.</b></p>
+<ul>
+<li><b>Персони:</b> П1 Катя (job 3).</li>
+<li><b>З чого виріс:</b></li>
+<ul>
+<li>слова людей: участь у парі на відстані нерівна — «he stopped being consistent and not answering things in a meaningful way» (R15);</li>
+<li>як ринок бачить людей: Lovewick — партнер «doesn't have to be paired with you on the app» [<a class="src" href="research/research.html#lovewick-2">Lovewick #2</a>];</li>
+<li>прогалина: без другої людини продукти майже порожні — research.md, патерн 2 [<a class="src" href="research/research.html#paired-4">Paired #4</a>, <a class="src" href="research/research.html#flo-2">Flo #2</a>, <a class="src" href="research/research.html#howfeel-2">HowFeel #2</a>], висновок 5.</li>
+</ul>
+</ul>
+</div>
+</section>
+<section id="emotional"><h2>Emotional jobs</h2>
+<p>Як людина хоче почуватися.</p>
+<div class="job" id="e1"><h3><span class="num">E1</span>Брати участь без почуття обов'язку</h3>
+<p class="stmt"><b>Коли я долучаюся до спільного заради партнера, я хочу брати участь у власному ритмі, щоб турбота не ставала обов'язком і приводом для провини.</b></p>
+<ul>
+<li><b>Персони:</b> П4 Андрій (job 1).</li>
+<li><b>З чого виріс</b> — слова людей:</li>
+<ul>
+<li>«I no longer feel inclined to put them into our nightly routine» [<a class="src" href="research/research.html#lovewick-2">Lovewick #2</a>];</li>
+<li>«So my fiancé found the app so I added it… I add it for her not myself!» (R54);</li>
+<li>research.md, вісь 4 і розділ 3, причина 2.</li>
+</ul>
+</ul>
+</div>
+<div class="job" id="e2"><h3><span class="num">E2</span>Відкриватися і почуватися в безпеці</h3>
+<p class="stmt"><b>Коли я ділюся, як почуваюся, я хочу самостійно вирішувати, що саме побачить партнер, щоб бути відвертими без відчуття, що мене видно наскрізь.</b></p>
+<ul>
+<li><b>Персони:</b> П1 Катя (тригери довіри), П4 Андрій (job 2).</li>
+<li><b>З чого виріс:</b></li>
+<ul>
+<li>слова людей: інтимний текст у сповіщенні на екрані блокування — небажаний (R49, personas.md, П4);</li>
+<li>як ринок бачить людей: дозований обмін — «They won't see any symptoms that you have personally logged», «Stop sharing» будь-коли [<a class="src" href="research/research.html#flo-3">Flo #3</a>], скрін <a href="https://github.com/svidersky-designer/up-to-us/blob/main/research/screens/04-flo-partners-help-shared-data.png">04-flo-partners-help-shared-data.png</a>;</li>
+<li>прогалина: обмін «все або нічого» — research.md, відмінність 1 [<a class="src" href="research/research.html#paired-2">Paired #2</a>, <a class="src" href="research/research.html#howfeel-2">HowFeel #2</a>], висновок 6.</li>
+</ul>
+</ul>
+</div>
+<div class="job" id="e3"><h3><span class="num">E3</span>Не тягнути стосунки самотужки</h3>
+<p class="stmt"><b>Коли я вкладаюся в стосунки більше, ніж бачу у відповідь, я хочу відчувати, що ми робимо це разом, щоб у мені не накопичувалася образа.</b></p>
+<ul>
+<li><b>Персони:</b> П1 Катя (контекст, цитата).</li>
+<li><b>З чого виріс</b> — слова людей:</li>
+<ul>
+<li>«My boyfriend surprised me with this app and initiated it… Then he stopped being consistent… I have a 115 day streak and he has a 4 day streak.» (R15).</li>
+</ul>
+<li>Один відгук — замало, щоб говорити про частоту. Але це єдиний голос пари на відстані в зібраних даних.</li>
+</ul>
+</div>
+</section>
+<section id="social"><h2>Social jobs</h2>
+<p>Як людина хоче виглядати в очах партнера та інших.</p>
+<div class="job" id="s1"><h3><span class="num">S1</span>Не бути «тим, хто відстає»</h3>
+<p class="stmt"><b>Коли ми з партнером вкладаємося по-різному, я хочу, щоб наш внесок не перетворювався на рахунок, щоб в очах партнера не виглядати тим, хто відстає.</b></p>
+<ul>
+<li><b>Персони:</b> П4 Андрій (тригери довіри); дзеркало E3 — та сама ситуація з іншого боку.</li>
+<li><b>З чого виріс</b> — слова людей:</li>
+<ul>
+<li>порівняння у парі: «I have a 115 day streak and he has a 4 day streak» (R15);</li>
+<li>research.md, висновок 8 — серії тиснуть (<b>дані не підтверджені</b>, треба перевірити на інтерв'ю).</li>
+</ul>
+</ul>
+</div>
+<div class="job" id="s2"><h3><span class="num">S2</span>Тримати наше між нами</h3>
+<p class="stmt"><b>Коли щось особисте стосується лише нас двох, я хочу, щоб воно лишалося між нами, щоб не пояснюватися перед сторонніми і не втягувати їх.</b></p>
+<ul>
+<li><b>Персони:</b> П1 Катя (тригери довіри).</li>
+<li><b>З чого виріс</b> — слова людей:</li>
+<ul>
+<li>примус запрошувати сторонніх людей — 31 відгук на Agapé, тема Т2 (personas.md, П1);</li>
+<li>інтимний текст на екрані блокування, який можуть побачити інші (R49).</li>
+</ul>
+</ul>
+</div>
+<div class="job" id="s3"><h3><span class="num">S3</span>Кликати партнера як турботу, а не вимогу</h3>
+<p class="stmt"><b>Коли я кличу партнера до чогось спільного, я хочу, щоб це звучало як запрошення, а не як ще одне завдання, щоб партнер долучався з власного бажання.</b></p>
+<ul>
+<li><b>Персони:</b> П1 Катя (кличе), П4 Андрій (приєднується на запрошення).</li>
+<li><b>З чого виріс</b> — слова людей:</li>
+<ul>
+<li>«My boyfriend surprised me with this app and initiated it» (R15);</li>
+<li>«I add it for her not myself!» — і рахунок за підписку, яку людина не обирала (R54);</li>
+<li>недовіра до «спільної підписки» (R10, personas.md, П1).</li>
+</ul>
+</ul>
+</div>
+</section>
+<section id="hypotheses"><h2>Гіпотези</h2>
+<p>Jobs, для яких у research.md і personas.md немає жодного факту. В основний список не входять, перевірити на інтерв'ю, коли вони стануть можливими.</p>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Job</th><th>Персона</th><th>Чому гіпотеза</th></tr></thead><tbody><tr><td>Г1</td><td>Коли партнер надовго зникає зі зв'язку, я хочу залишити знак уваги, який дочекається, щоб партнер, повернувшись, відчув, що про нього думали.</td><td>П2 Оксана</td><td>Уся П2 — гіпотеза: у research.md і 307 відгуках про пари військових нічого немає (personas.md, П2). Опора — лише бриф, розділ 4</td></tr><tr><td>Г2</td><td>Коли зв'язку немає кілька днів, я хочу, щоб нічого спільного не пропало, щоб пауза не стала приводом для докору.</td><td>П2 Оксана</td><td>research.md, висновок 8 — «дані не підтверджені». R15 — про серію в парі на відстані, але не про пари військових</td></tr><tr><td>Г3</td><td>Коли партнер мовчить довше, ніж зазвичай, я хочу спокійно це перечекати, щоб не накручувати себе. (emotional)</td><td>П2 Оксана, П3 Марко</td><td>research.md, висновок 1 — гіпотеза без даних. Як люди сьогодні справляються з мовчанням — [?] (personas.md, П2)</td></tr><tr><td>Г4</td><td>Коли мені непросто, я хочу прямо сказати, що мені зараз потрібно, щоб партнер не мусив здогадуватися.</td><td>П1 Катя</td><td>Спирається на принцип брифу (прямота, ННС) і аргумент research.md, розділ 3, причина 1. How We Feel ділиться станом із друзями [<a class="src" href="research/research.html#howfeel-2">HowFeel #2</a>], а не з партнером. Слів людей немає</td></tr><tr><td>Г5</td><td>Коли я сплю чи працюю і не відповідаю, я хочу, щоб партнер не сприйняв це як ігнор, щоб не виправдовуватися потім. (social)</td><td>П3 Марко</td><td>Механізм є лише в робочому інструменті [<a class="src" href="research/research.html#slack-2">Slack #2</a>]. Що в парі це «читається як "мене ігнорують"» — тлумачення research.md, без даних</td></tr><tr><td>Г6</td><td>Коли важливе губиться між побутовими повідомленнями, я хочу мати місце, де воно не загубиться, щоб повертатися до нього.</td><td>П1 Катя</td><td>personas.md, П1 — гіпотеза: research.md месенджери не досліджував</td></tr><tr><td>Г7</td><td>Коли до нас звертаються так, ніби кожна пара — «він і вона», я хочу нейтральних слів, щоб почуватися своїми. (social)</td><td>усі</td><td>Є лише факт, що тексти конкурентів гендеровані [<a class="src" href="research/research.html#flo-1">Flo #1</a>, <a class="src" href="research/research.html#flo-4">Flo #4</a>]. Що людям потрібні нейтральні — research.md, висновок 7, гіпотеза. Дозібрано протилежне: двом людям заважає «they» замість імені (appstore.md, Т11)</td></tr></tbody></table></div>
+</section>
+<section id="check"><h2>Перевірка формулювань</h2>
+<p>Шукали в текстах jobs назви функцій із брифу (розділ 6) і research.md:</p>
+<div class="table-wrap"><table><thead><tr><th>Назва функції</th><th>У jobs</th><th>Чим замінили</th></tr></thead><tbody><tr><td>чек-ін, настрій і потреби</td><td>немає</td><td>«знати, як партнер сьогодні почувається і чого бракує» (R1)</td></tr><tr><td>питання дня</td><td>немає</td><td>—</td></tr><tr><td>час партнера, різниця в годинах, віджет</td><td>немає</td><td>«знати, чи партнер зараз спить, працює чи вільний» (R2)</td></tr><tr><td>зворотний відлік</td><td>немає</td><td>«бачити, скільки лишилося до зустрічі» (R3)</td></tr><tr><td>ритуали</td><td>немає</td><td>«знайти час, який підходить обом» (R3)</td></tr><tr><td>fun facts, вподобання</td><td>немає</td><td>«не загубити, що партнер любить» (R4)</td></tr><tr><td>соло-режим, запрошення, зв'язка</td><td>немає</td><td>«почати дбати про нас самостійно» (R5)</td></tr><tr><td>«Показати партнеру», приватний простір, PIN / Face ID</td><td>немає</td><td>«самостійно вирішувати, що побачить партнер» (E2)</td></tr><tr><td>серії, лічильники</td><td>немає</td><td>«щоб внесок не перетворювався на рахунок» (S1)</td></tr><tr><td>листи «Відкрий, коли…», альбом, сповіщення, застосунок</td><td>немає</td><td>—</td></tr></tbody></table></div>
+<p>Слово «сповіщення» лишилося тільки в описі джерел (R49), не в самих jobs.</p>
+</section>
+<section id="gaps"><h2>Чого не вистачає</h2>
+<ul>
+<li><b>Слів людей</b> для R1–R4: усі вони виросли зі сторінок продуктів. Це головний ризик ієрархії: related jobs описують, як ринок уявляє потреби, а не як їх формулюють пари.</li>
+<li><b>Пар військових</b> — нічого, тому всі jobs П2 у гіпотезах.</li>
+<li><b>Як пари роблять це зараз</b> (месенджер, дзвінки) — research.md цього не досліджував.</li>
+</ul>
+</section>
+</main>
+</body>
+</html>
