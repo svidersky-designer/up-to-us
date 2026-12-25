@@ -1,6 +1,6 @@
 # Research · Up to Us
 
-> Підсумок етапу Research. Зведено з кроків 03–06: [03-competitors](notes/03-competitors.md), [04-matrix](notes/04-matrix.md), [05-benchmark](notes/05-benchmark.md), [06-patterns](notes/06-patterns.md). Дата: 20 грудня 2026.
+> Підсумок етапу Research. Зведено з кроків 03–07: [03-competitors](notes/03-competitors.md), [04-matrix](notes/04-matrix.md), [05-benchmark](notes/05-benchmark.md), [06-patterns](notes/06-patterns.md), [07-social-listening](notes/07-social-listening.md). Дата: 20 грудня 2026, розділ 5 — 25 грудня 2026.
 > Ключова задача (бриф, розділ 3): **краще розуміти партнера і вчасно приділяти увагу**.
 
 ## Звідки дані
@@ -9,6 +9,7 @@
 |---|---|---|
 | **Публічні сторінки** | сайти продуктів, сторінки App Store (опис, скрини, мови, історія версій, відгуки), help-центри, блоги. Без логіну | код джерела без позначки, напр. [Paired #3] |
 | **Mobbin** | екрани застосунків зі сторонньої бібліотеки. Потрібен акаунт Mobbin, не акаунт продукту | [Mobbin #1], [Mobbin #2] з поміткою «Mobbin» |
+| **Голоси пар** | розповіді пар від першої особи: 4 медіа-добірки (~25 пар), текст постів X з видачі пошуку, видача пошуку Threads українською (з дозволу, під акаунтом автора; треди не відкривали). Reddit — не відкривається інструментом. Деталі — [07-social-listening](notes/07-social-listening.md) | посилання на пост чи статтю, напр. [Bustle](https://www.bustle.com/p/15-successful-long-distance-relationship-couples-on-what-made-them-work-8312997) |
 | **Мій власний акаунт** | **нічого.** Теки `research/screens/own/` немає, екранів із мого акаунта в цьому дослідженні немає | — |
 
 Екрани всередині застосунків, закриті логіном, — **доступ обмежений**, туди не заходили [04-matrix, «Обмеження збору»](notes/04-matrix.md#обмеження-збору).
@@ -159,6 +160,55 @@ Amorly з 03 не взяли. amorly.app виявився застосунком
 | 6 | Обмін або повний, або ніякий; лише Flo дає дозований зріз | Якщо людина бачить, що саме побачить партнер, а нотатка лишається приватною, вона частіше вмикає «Показати партнеру» | 1 · Конкуренти — відмінність 1; 3 · Патерни, причина 3 |
 | 7 | Немає спокійного, гендерно нейтрального застосунку українською | Українськомовні пари, зокрема одностатеві, оберуть застосунок із нейтральними формулюваннями замість гендерованих чи ігрових | 1 · Конкуренти — вісь 5, відмінність 3 |
 | 8 | Ринок тримає людей щоденною дією і лімітами на день | Пари військових краще приймуть лічильники, що не згорають, ніж серії. Окремо перевірити, чи потрібна людям видима регулярність (бриф, розділ 13) | 1 · Конкуренти — патерн 1; відгук [Lovewick #2]. Дані не підтверджені — перевірити на інтерв'ю |
+
+---
+
+## 5. ГОЛОСИ ПАР
+
+Розділи 1–4 описують, як **ринок** бачить людей. Цей розділ — що кажуть **самі пари** на відстані: що їм допомогло протриматися роками і що шкодило. Повна нотатка з усіма цитатами — [07-social-listening](notes/07-social-listening.md).
+
+**Обмеження.** Медіа розпитують пари, які встояли; майже всі — США і Велика Британія. У Threads українською — переважно питання, а відповіді всередині тредів ми не читали. Тому це слова людей, але **не репрезентативна вибірка**.
+
+### Вісім закономірностей
+
+| # | Що допомагає | Скільки голосів | Приклад |
+|---|---|---|---|
+| З1 | Знати дату наступної зустрічі й кінця розлуки | 7 пар + X | «knowing when we'll next be together eases the sting of the goodbye» — [Bustle](https://www.bustle.com/p/15-successful-long-distance-relationship-couples-on-what-made-them-work-8312997) |
+| З2 | Маленькі знаки уваги протягом дня | 5 пар + X + Threads | «quick connection points throughout the day» — [Refinery29](https://www.refinery29.com/en-gb/2022/02/10857108/long-distance-relationship-real-stories) |
+| З3 | Свій ритм дзвінків, обраний парою | 6 пар + X | «changed our respective schedules… despite the time difference» — [Bustle](https://www.bustle.com/p/15-successful-long-distance-relationship-couples-on-what-made-them-work-8312997) |
+| З4 | Довіра, чесність, прямота | 5 пар | «When I couldn't rely on all the non-verbals, I had to be much more direct» — [Refinery29](https://www.refinery29.com/en-gb/2022/02/10857108/long-distance-relationship-real-stories) |
+| З5 | Власне життя кожного | 3 пари + Threads | «I have also developed my own life and interests outside of him» — сім'я військового, [Bustle](https://www.bustle.com/p/15-successful-long-distance-relationship-couples-on-what-made-them-work-8312997) |
+| З6 | Щось відчутне: листи, посилки | 2 пари + Threads | «the 3D version of a really amazing love letter» — [Refinery29](https://www.refinery29.com/en-gb/2022/02/10857108/long-distance-relationship-real-stories) |
+| З7 | Бути разом, нічого не роблячи | 2 пари + X | «FaceTime without talking while we each do our work» — [Refinery29](https://www.refinery29.com/en-gb/2022/02/10857108/long-distance-relationship-real-stories) |
+| З8 | Рівний внесок | 1 пара | «Splitting the trips 50/50» — [Romper](https://www.romper.com/p/9-habits-of-successful-long-distance-couples-because-miles-dont-have-to-mean-misery-6295) |
+
+**Що шкодило:** перевірки й ревнощі, тривога без новин, невідома дата кінця, 16 годин різниці, прощання. Деталі — [07-social-listening, «Що шкодило»](notes/07-social-listening.md#hurt).
+
+### Україна: що видно в Threads
+
+- Найбільші треди — про **пари військових**: «Чоловіка мобілізували… Що порадите?» — 461 відповідь ([threads.com](https://www.threads.com/@iryna.nakonechna_/post/DgXPXSeDFfx)). Аудиторія П2 — не ніша, а найактивніша частина.
+- Загальне питання «приречені чи можна дати шанс?» — 147 і 175 відповідей ([threads.com](https://www.threads.com/@lolynazarenko/post/DGImd67tPMC), [threads.com](https://www.threads.com/@sunsweee/post/DH0c1R0AaLX)): людям потрібне підтвердження, що це можливо.
+- Перші слова П2 від першої особи: «менше дзвонить, пише… мені страшно» ([threads.com](https://www.threads.com/@p_a_1125/post/DYwILEhDCHV)); дружини військових «роками живе в стані хронічного стресу, тривожності, самотності» ([threads.com](https://www.threads.com/@mdwmnd/post/Dg4kYnmiHOW)).
+- **Що саме допомагає** українським парам — дані не підтверджені: відповіді в тредах не читали.
+
+### Що змінилося у висновках розділу 4
+
+| # | Висновок | Статус після голосів пар | Чим |
+|---|---|---|---|
+| 1 | Час партнера і різниця в годинах | **Частково підтримано** — біль є, механізм не перевірено | Пари підлаштовують розклад під різницю (З3); 16 годин — тягар ([Refinery29](https://www.refinery29.com/en-gb/2022/02/10857108/long-distance-relationship-real-stories)); тривога, коли партнер рідше на зв'язку ([threads.com](https://www.threads.com/@p_a_1125/post/DYwILEhDCHV)) |
+| 2 | Доставка за часом отримувача | Без змін — даних немає | — |
+| 3 | Спільне вікно дня для ритуалів | **Частково підтримано** | Регулярні дзвінки в обраний час допомагають (З3) |
+| 4 | Асинхронний чек-ін замість одного питання дня | **Частково підтримано** | Короткі сигнали протягом дня важать більше за довгі розмови (З2) |
+| 5 | Користь соло | Без змін — даних немає | — |
+| 6 | Видно, що побачить партнер | Без змін — даних немає | Близьке: пара свідомо обирала, чим ділитися з іншими ([xoNecole](https://www.xonecole.com/make-long-distance-relationships-work-tips/what-would-you-say-has-helped-the-most-in-terms-of-staying-connected-and-maintaining-the-relationship-despite-the-distance)) — це про сторонніх, не про партнера |
+| 7 | Нейтральний застосунок українською | **Українська частина підтримана, нейтральна — ні** | Українські пари на відстані активно шукають відповідей у Threads. Але самі вони пишуть гендеровано («з хлопцем», «дружина військового») — потреби в нейтральних словах із цих текстів не видно |
+| 8 | Лічильники замість серій для пар військових | Без змін — для військових даних немає | Пари на відстані тримають щоденний ритм, але **обраний самими** («We never skipped a day», З3) — це не заперечує висновок, але й не підтверджує |
+
+### Новий висновок
+
+| # | Прогалина | Гіпотеза | Звідки |
+|---|---|---|---|
+| 9 | Найсильніший рецепт пар — відома дата зустрічі (З1), але парам, розділеним війною, і парам військових її часто неможливо знати | Якщо застосунок дає опору для чекання без дати (спільні маленькі цілі, лічильник того, що вже зроблено разом), а не лише відлік до зустрічі, П2 менше тривожиться. Що саме замінює дату — **дані не підтверджені** | З1; «not knowing when it was going to end» — [Romper](https://www.romper.com/p/9-habits-of-successful-long-distance-couples-because-miles-dont-have-to-mean-misery-6295); питання партнерок військових у Threads |
 
 ---
 

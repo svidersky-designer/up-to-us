@@ -17,6 +17,7 @@ window.NAV_TREE = [
       { title: "Бенчмарк", path: "research/research.html#benchmark" },
       { title: "Патерни", path: "research/research.html#patterns" },
       { title: "Висновки", path: "research/research.html#conclusions" },
+      { title: "Голоси пар", path: "research/research.html#voices" },
       { title: "Скрини", path: "research/research.html#screens" },
       { title: "Джерела", path: "research/research.html#sources" }
     ] }
@@ -49,6 +50,7 @@ window.NAV_TREE = [
       { title: "Emotional jobs", path: "jtbd.html#emotional" },
       { title: "Social jobs", path: "jtbd.html#social" },
       { title: "Гіпотези", path: "jtbd.html#hypotheses" },
+      { title: "Валідація", path: "jtbd.html#validation" },
       { title: "Перевірка формулювань", path: "jtbd.html#check" }
     ] }
   ] }
