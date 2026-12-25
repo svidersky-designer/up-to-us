@@ -31,6 +31,7 @@ window.NAV_TREE = [
     { title: "Що допомагає парам на відстані", path: "research/social.html", children: [
       { title: "Звідки дані", path: "research/social.html#sources" },
       { title: "Закономірності", path: "research/social.html#patterns" },
+      { title: "Threads українською", path: "research/social.html#threads" },
       { title: "Що шкодило", path: "research/social.html#hurt" },
       { title: "Що це означає для Up to Us", path: "research/social.html#implications" },
       { title: "Чого не вистачає", path: "research/social.html#gaps" }
