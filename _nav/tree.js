@@ -51,6 +51,7 @@ window.NAV_TREE = [
       { title: "Social jobs", path: "jtbd.html#social" },
       { title: "Гіпотези", path: "jtbd.html#hypotheses" },
       { title: "Валідація", path: "jtbd.html#validation" },
+      { title: "Матриця", path: "jtbd.html#matrix" },
       { title: "Перевірка формулювань", path: "jtbd.html#check" }
     ] }
   ] }
