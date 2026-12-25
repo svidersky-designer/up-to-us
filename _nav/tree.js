@@ -28,6 +28,13 @@ window.NAV_TREE = [
       { title: "Припущення", path: "research/people.html#unknowns" },
       { title: "Відгуки App Store", path: "research/people.html#appstore" }
     ] },
+    { title: "Що допомагає парам на відстані", path: "research/social.html", children: [
+      { title: "Звідки дані", path: "research/social.html#sources" },
+      { title: "Закономірності", path: "research/social.html#patterns" },
+      { title: "Що шкодило", path: "research/social.html#hurt" },
+      { title: "Що це означає для Up to Us", path: "research/social.html#implications" },
+      { title: "Чого не вистачає", path: "research/social.html#gaps" }
+    ] },
     { title: "Персони", path: "personas.html", children: [
       { title: "П1 Катя · primary", path: "personas.html#p1" },
       { title: "П2 Оксана", path: "personas.html#p2" },

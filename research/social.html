@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Що допомагає парам на відстані · Up to Us</title>
+  <link rel="stylesheet" href="../_nav/nav.css?v=3">
+  <script src="../_nav/nav.js?v=3" data-root="../" defer></script>
+  <style>
+    :root {
+      --bg: #0e0f11;
+      --surface: #16171a;
+      --surface-2: #1d1e22;
+      --line: #2a2b30;
+      --text: #e8e8ea;
+      --muted: #9b9ba3;
+      --faint: #6d6d75;
+      --accent: #e6b27e;
+      --yes: #8fcf9f;
+      --part: #e6c46e;
+      --no: #e48a8a;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: 1120px; margin: 0 auto; padding: 56px 40px 96px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header.hero { margin-bottom: 40px; }
+    .eyebrow { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); margin: 0 0 12px; }
+    h1 { font-size: 40px; line-height: 1.15; letter-spacing: -.02em; margin: 0 0 16px; font-weight: 650; }
+    h2 { font-size: 26px; letter-spacing: -.01em; margin: 0 0 8px; font-weight: 650; }
+    h3 { font-size: 17px; margin: 32px 0 12px; font-weight: 600; }
+    p { margin: 0 0 12px; }
+    .lead { font-size: 18px; color: var(--muted); max-width: 760px; }
+    .muted { color: var(--muted); }
+    .small { font-size: 13px; }
+
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; padding: 0; list-style: none; }
+    .toc a { display: block; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); font-size: 14px; }
+    .toc a:hover { border-color: var(--accent); text-decoration: none; }
+
+    section { padding: 48px 0; border-top: 1px solid var(--line); }
+    .num { color: var(--accent); font-variant-numeric: tabular-nums; margin-right: 10px; }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+    .card h4 { margin: 0 0 8px; font-size: 15px; font-weight: 600; }
+    .card p, .card ul { margin: 0; color: var(--muted); font-size: 14px; }
+    .card ul { padding-left: 18px; }
+    .card.accent { border-color: #4a3a2a; background: linear-gradient(180deg, #1d1a16, var(--surface)); }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); margin: 16px 0; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; }
+    th, td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    tr:last-child td { border-bottom: 0; }
+    thead th { background: var(--surface-2); font-weight: 600; font-size: 13px; color: var(--muted); white-space: nowrap; }
+    tbody th { background: var(--surface); font-weight: 600; width: 180px; }
+    td { color: #cfcfd4; }
+    .matrix td { min-width: 180px; }
+
+    .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 6px; margin-right: 4px; }
+    .tag.no { background: #3a1f22; color: var(--no); }
+    .tag.part { background: #3a3220; color: var(--part); }
+    .tag.yes { background: #1e3326; color: var(--yes); }
+    .tag.src-public { background: #1f2630; color: #9fc0e6; }
+    .tag.src-mobbin { background: #2b2236; color: #c6a6e6; }
+    .tag.src-own { background: #2a2a2a; color: var(--faint); }
+    .unconfirmed { color: var(--part); font-style: italic; }
+
+    a.src { font-size: 11px; font-weight: 600; color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; margin-left: 2px; white-space: nowrap; }
+    a.src:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
+
+    .score { display: flex; align-items: center; gap: 10px; }
+    .bar { flex: 1; height: 6px; background: var(--surface-2); border-radius: 3px; overflow: hidden; min-width: 80px; }
+    .bar i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+    .score b { font-variant-numeric: tabular-nums; width: 46px; }
+
+    ol.steps { padding-left: 20px; margin: 0; }
+    ol.steps li { margin-bottom: 14px; }
+    ol.steps li strong { color: var(--text); }
+
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin-top: 16px; }
+    figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    figure a { display: block; }
+    figure img { display: block; width: 100%; aspect-ratio: 1280 / 900; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); }
+    figcaption { padding: 10px 12px; font-size: 13px; color: var(--muted); }
+    figcaption b { color: var(--text); font-weight: 600; }
+
+    .note { border-left: 3px solid var(--accent); padding: 4px 0 4px 16px; color: var(--muted); margin: 16px 0; }
+
+    footer { color: var(--faint); font-size: 13px; padding-top: 32px; border-top: 1px solid var(--line); }
+
+    @media (max-width: 720px) {
+      main { padding: 32px 18px 64px; }
+      h1 { font-size: 30px; }
+      tbody th { width: auto; }
+    }
+
+    .obs { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; margin: 12px 0; }
+    .obs h4 { margin: 0 0 12px; font-size: 16px; font-weight: 600; line-height: 1.4; }
+    .obs h4 .id { color: var(--accent); margin-right: 8px; font-variant-numeric: tabular-nums; }
+    .obs ul { margin: 0; padding-left: 0; list-style: none; }
+    .obs li { padding: 8px 0; border-top: 1px solid var(--line); color: #cfcfd4; font-size: 14px; }
+    .obs li:first-child { border-top: 0; padding-top: 0; }
+    .ev { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 5px; margin-left: 6px; white-space: nowrap; }
+    .ev.review { background: #1e3326; color: var(--yes); }
+    .ev.page { background: #1f2630; color: #9fc0e6; }
+    .ev.shot { background: #2b2236; color: #c6a6e6; }
+    .unk { display: inline-block; font-weight: 700; color: var(--part); background: #3a3220; border-radius: 5px; padding: 0 6px; font-size: 12px; }
+    li.q-unknown { color: var(--muted); }
+    h3.cat { margin-top: 36px; color: var(--muted); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+    .unknown-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-top: 16px; }
+    .unknown-grid .card ul { list-style: none; padding: 0; }
+    .unknown-grid .card li { padding: 6px 0; border-top: 1px solid var(--line); }
+    .unknown-grid .card li:first-child { border-top: 0; }
+    .stat { font-size: 32px; font-weight: 650; color: var(--text); line-height: 1; margin-bottom: 6px; }
+    .kind { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 5px; white-space: nowrap; }
+    .kind.decision { background: #1e3326; color: var(--yes); }
+    .kind.assume { background: #3a3220; color: var(--part); }
+    .kind.collect { background: #1f2630; color: #9fc0e6; }
+    .assume-table td:nth-child(2) { min-width: 180px; }
+    .assume-table td:nth-child(3) { min-width: 280px; }
+  
+    .persona { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 28px 12px; margin: 24px 0; }
+    .persona.primary { border-color: #4a3a2a; background: linear-gradient(180deg, #1d1a16, var(--surface) 240px); }
+    .persona h2 { font-size: 32px; margin-bottom: 2px; }
+    .persona .behav { color: var(--muted); font-size: 17px; margin-bottom: 8px; }
+    .role { font-weight: 700; }
+    .role.primary { color: var(--accent); }
+    h3.block { color: var(--muted); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; margin: 24px 0 8px; }
+    section ul, section ol { padding-left: 20px; margin: 0 0 12px; color: #cfcfd4; }
+    section li { margin: 4px 0; }
+    blockquote { margin: 8px 0; padding: 10px 16px; border-left: 3px solid var(--accent); background: var(--surface-2); border-radius: 0 8px 8px 0; color: var(--text); font-style: italic; }
+    .who { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 24px 0 0; }
+    .who a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; color: var(--text); }
+    .who a:hover { border-color: var(--accent); text-decoration: none; }
+    .who b { font-size: 22px; display: block; }
+    .who span { color: var(--muted); font-size: 14px; }
+
+    .job { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px 8px; margin: 16px 0; }
+    .job h3 { margin: 0 0 10px; }
+    .job li { margin: 6px 0; }
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="eyebrow">Up to Us · персони і JTBD · соцмережі й медіа · 25 грудня 2026</p>
+    <h1>Що допомагає парам на відстані триматися роками</h1>
+    <p class="lead">Етап: Персони і JTBD. Дата збору: <b>25.12.2026</b>.</p><p class="lead">Питання: що, за словами самих пар, допомогло їм довго жити на відстані і не віддалитися. Мета — знайти закономірності і звірити їх з <a href="../jtbd.html">jtbd.md</a>.</p><p class="lead">Інтерв'ю неможливі, тому це замінник: слова людей, які вони вже написали публічно.</p>
+    <p class="small muted">Джерело сторінки — <a href="https://github.com/svidersky-designer/up-to-us/blob/main/research/notes/07-social-listening.md">research/notes/07-social-listening.md</a>.</p>
+    <ul class="toc"><li><a href="#sources">Звідки дані і чого немає</a></li><li><a href="#patterns">Закономірності</a></li><li><a href="#hurt">Що шкодило</a></li><li><a href="#implications">Що це означає для Up to Us</a></li><li><a href="#gaps">Чого не вистачає</a></li></ul>
+  </header>
+<section id="sources"><h2>Звідки дані і чого немає</h2>
+<div class="table-wrap"><table><thead><tr><th>Майданчик</th><th>Що вийшло</th></tr></thead><tbody><tr><td><b>Reddit</b> (r/LongDistance)</td><td><b>Не відкривається нашим інструментом.</b> Пошук і сторінки Reddit блокують автоматичний доступ — і <code>www</code>, і <code>old.reddit.com</code>. Обхідних шляхів не шукали. Жодного треду з Reddit тут немає</td></tr><tr><td><b>Threads</b></td><td><b>Доступ обмежений</b>: пошук показує «No results» і просить увійти в акаунт. Жодного посту з Threads тут немає</td></tr><tr><td><b>X (Twitter)</b></td><td>Пости не відкриваються (сторінка відповідає 402). Є лише текст постів, який видно в результатах пошуку. Цитуємо тільки цей текст, дослівно, з посиланням</td></tr><tr><td><b>Медіа з історіями пар</b></td><td>Відкрилися 4 добірки, де пари розповідають від першої особи: Bustle (2018), xoNecole (2020), Refinery29 (2022), Romper (2016). Разом ~25 пар</td></tr><tr><td><b>Українські джерела</b></td><td>Дві статті Української правди не відкрилися (403). Пошук українською знаходить переважно матеріали про <b>розлучення</b> пар, яких розділила війна, а не про те, що їм допомогло. Українських історій «що допомогло» від першої особи — <b>не знайдено</b></td></tr></tbody></table></div>
+<p><b>Обмеження, які треба тримати в голові:</b></p>
+<ul>
+<li><b>Упередження вцілілих.</b> Медіа розпитують пари, які <b>встояли</b> або вже з'їхалися. Тих, кого відстань розвела, тут майже немає.</li>
+<li><b>Контекст інший.</b> Майже всі пари — США і Велика Британія, 2016–2022, розлука через навчання чи роботу. Є одна пара військових (Bustle, Susan &amp; Scott). Пар, розділених війною, і українців — немає.</li>
+<li><b>Опитування брендів</b> (KIIROO, OnePoll, блоги застосунків) з цифрами на кшталт «58% пар встояли» <b>не беремо як факт</b>: методика не розкрита. Згадуємо лише там, де вони збігаються зі словами людей, і з позначкою «дані не підтверджені».</li>
+<li>Слова експертів (психологів, коучів) відокремлено від слів пар і в закономірності не зараховано.</li>
+</ul>
+</section>
+<section id="patterns"><h2>Закономірності</h2>
+<p>Порядок — за тим, скільки пар про це говорять. «Пари» — це окремі пари в різних джерелах, а не частка всіх пар на відстані.</p>
+<div class="job" id="z1"><h3><span class="num">З1</span>Знати, коли наступна зустріч і коли розлука закінчиться</h3>
+<p><b>Найсильніша закономірність: 7 пар у 4 джерелах + пост в X.</b> Людям легше не тоді, коли зустрічі часті, а тоді, коли дата <b>відома</b>.</p>
+<ul>
+<li>«knowing when we'll next be together eases the sting of the goodbye» — Kelly &amp; Marcus, 4 роки, Велика Британія — США (<a href="https://www.bustle.com/p/15-successful-long-distance-relationship-couples-on-what-made-them-work-8312997">Bustle</a>)</li>
+<li>«set a date to close the distance by» — Caroline &amp; Mike, 4 роки (<a href="https://www.bustle.com/p/15-successful-long-distance-relationship-couples-on-what-made-them-work-8312997">Bustle</a>)</li>
+<li>«We made a commitment to never let more than six weeks go by without an in-person visit» — Melinda &amp; Mark, майже 4 роки (<a href="https://www.bustle.com/p/15-successful-long-distance-relationship-couples-on-what-made-them-work-8312997">Bustle</a>)</li>
+<li>«knowing that you have a goal and something to look forward to really makes the experience much more bearable» — Brianna &amp; Bradley (<a href="https://www.xonecole.com/make-long-distance-relationships-work-tips/what-would-you-say-has-helped-the-most-in-terms-of-staying-connected-and-maintaining-the-relationship-despite-the-distance">xoNecole</a>)</li>
+<li>«I don't know if I'd be able to do this, not knowing when it was going to end» — Ted, контракт на 3 роки (<a href="https://www.romper.com/p/9-habits-of-successful-long-distance-couples-because-miles-dont-have-to-mean-misery-6295">Romper</a>)</li>
+<li>«every single weekend one of us would fly to visit the other» — Charlotte (<a href="https://www.refinery29.com/en-gb/2022/02/10857108/long-distance-relationship-real-stories">Refinery29</a>)</li>
+<li>«…and planning the next time you'll see each other» — пост в X (<a href="https://x.com/dexbonus/status/886714769675132928">@dexbonus</a>)</li>
+</ul>
+<p><b>Зворотний бік:</b> коли пауза між зустрічами затягується, починаються сварки — «little disagreements began to pop up and insecurities» після понад шести тижнів (Melinda &amp; Mark, <a href="https://www.bustle.com/p/15-successful-long-distance-relationship-couples-on-what-made-them-work-8312997">Bustle</a>).</p>
+<p><b>Для нашої аудиторії — тривожний висновок.</b> У пар, розділених війною, і пар військових дату зустрічі часто <b>неможливо знати</b>: виїзд з України, відпустки зі служби. Найсильніший «рецепт» ринку для них не працює. Що замінює їм відому дату — <b>дані не підтверджені</b>, українських історій не знайдено.</p>
+</div>
+<div class="job" id="z2"><h3><span class="num">З2</span>Маленькі знаки уваги протягом дня</h3>
+<p><b>5 пар у 4 джерелах + пост в X.</b> Не довга розмова, а короткі сигнали «думаю про тебе» серед дня.</p>
+<ul>
+<li>«sent each other random, affectionate texts, and that offered a lot of comfort and reassurance» — Rachael &amp; Adam (<a href="https://www.bustle.com/p/15-successful-long-distance-relationship-couples-on-what-made-them-work-8312997">Bustle</a>)</li>
+<li>«We used quick emails, texts, photos, and videos to make quick connection points throughout the day» — Julie, ~3 роки на відстані (<a href="https://www.refinery29.com/en-gb/2022/02/10857108/long-distance-relationship-real-stories">Refinery29</a>)</li>
+<li>«we made sure to check in throughout the day» — Brianna &amp; Bradley (<a href="https://www.xonecole.com/make-long-distance-relationships-work-tips/what-would-you-say-has-helped-the-most-in-terms-of-staying-connected-and-maintaining-the-relationship-despite-the-distance">xoNecole</a>)</li>
+<li>«little messages to show you're thinking of them» — пост в X (<a href="https://x.com/dexbonus/status/886714769675132928">@dexbonus</a>)</li>
+<li>Дослідження Holtzman et al. (2021, 647 молодих дорослих): у пар на відстані з задоволенням стосунками пов'язані часті <b>письмові</b> повідомлення та уважні відповіді, а відеодзвінки — ні. Ми бачили лише переказ на сторонньому сайті (<a href="http://stayclose.live/blog/how-to-keep-long-distance-relationship-strong/">stayclose.live</a>), оригінал не відкривали — <b>дані не підтверджені</b>.</li>
+</ul>
+</div>
+<div class="job" id="z3"><h3><span class="num">З3</span>Свій ритм дзвінків, який обрала пара</h3>
+<p><b>6 пар у 4 джерелах + пост в X.</b> Регулярність допомагає, але кожна пара обирає свою — від «щоранку і щовечора» до «побачення в FaceTime за домовленістю».</p>
+<ul>
+<li>«We called each other every morning and night to check-in and connect» — Nancy, 11 років між узбережжями США (<a href="https://www.refinery29.com/en-gb/2022/02/10857108/long-distance-relationship-real-stories">Refinery29</a>)</li>
+<li>«setting FaceTime or even phone call dates is a good idea» — Tia &amp; Josh, 2 роки (<a href="https://www.bustle.com/p/15-successful-long-distance-relationship-couples-on-what-made-them-work-8312997">Bustle</a>)</li>
+<li>«We changed our respective schedules to accommodate daily FaceTime dates, despite the time difference» — Margaux &amp; Yoel (<a href="https://www.bustle.com/p/15-successful-long-distance-relationship-couples-on-what-made-them-work-8312997">Bustle</a>); Margaux — ще й консультантка сервісу знайомств</li>
+<li>«We never skipped a day» — Thornton &amp; Deandra, 6000+ миль (<a href="https://www.xonecole.com/make-long-distance-relationships-work-tips/what-would-you-say-has-helped-the-most-in-terms-of-staying-connected-and-maintaining-the-relationship-despite-the-distance">xoNecole</a>)</li>
+<li>«Learning to talk on the phone on a regular basis was my sacrifice» — Ruby &amp; Ted (<a href="https://www.romper.com/p/9-habits-of-successful-long-distance-couples-because-miles-dont-have-to-mean-misery-6295">Romper</a>)</li>
+<li>«we have been talking pretty much every day for all that time» — пара, яка 10 років знайома на відстані (<a href="https://x.com/WLWHOBl/status/2128583129241706623">X, @WLWHOBl</a>)</li>
+</ul>
+<p><b>Нюанс для принципу «без серій».</b> «We never skipped a day» звучить як серія. Але це ритм, який пара <b>обрала сама</b>, а не норма, яку задав застосунок. Це збігається з брифом (принцип 6: «ритуали за розкладом, який обрала пара»).</p>
+</div>
+<div class="job" id="z4"><h3><span class="num">З4</span>Довіра, чесність і прямота</h3>
+<p><b>5 пар у 3 джерелах.</b> Про довіру говорять майже всі; важливіше, що кілька пар називають <b>прямоту</b> — бо на відстані немає міміки і жестів.</p>
+<ul>
+<li>«Communication and trust are absolutes if a long-distance relationship is going to work» — Melinda &amp; Mark (<a href="https://www.bustle.com/p/15-successful-long-distance-relationship-couples-on-what-made-them-work-8312997">Bustle</a>)</li>
+<li>«never lie, not even a white lie, because rebuilding trust in this type of relationship is exceedingly hard» — Caroline &amp; Mike (<a href="https://www.bustle.com/p/15-successful-long-distance-relationship-couples-on-what-made-them-work-8312997">Bustle</a>)</li>
+<li>«trust is the number one key to having a successful long distance relationship» — Dave &amp; Elise, 4 з 6 років на відстані (<a href="https://www.romper.com/p/9-habits-of-successful-long-distance-couples-because-miles-dont-have-to-mean-misery-6295">Romper</a>)</li>
+<li>«When I couldn't rely on all the non-verbals, I had to be much more direct» — Julie (<a href="https://www.refinery29.com/en-gb/2022/02/10857108/long-distance-relationship-real-stories">Refinery29</a>)</li>
+<li>«Ultimately, it's about effort, communication, and trust» — Manning &amp; Katelyn, 2 роки (<a href="https://www.xonecole.com/make-long-distance-relationships-work-tips/what-would-you-say-has-helped-the-most-in-terms-of-staying-connected-and-maintaining-the-relationship-despite-the-distance">xoNecole</a>)</li>
+</ul>
+</div>
+<div class="job" id="z5"><h3><span class="num">З5</span>Власне життя кожного</h3>
+<p><b>3 пари в 2 джерелах</b>, серед них єдина пара військових.</p>
+<ul>
+<li>«I have also developed my own life and interests outside of him» — Susan &amp; Scott, 13 років у шлюбі, сім'я військового (<a href="https://www.bustle.com/p/15-successful-long-distance-relationship-couples-on-what-made-them-work-8312997">Bustle</a>)</li>
+<li>«the distance is less of a strain when we both have lives outside of each other» — Ruby &amp; Ted (<a href="https://www.romper.com/p/9-habits-of-successful-long-distance-couples-because-miles-dont-have-to-mean-misery-6295">Romper</a>)</li>
+<li>«Don't lose yourself, waiting up for a Skype call» — Sarah &amp; Courtney (<a href="https://www.romper.com/p/9-habits-of-successful-long-distance-couples-because-miles-dont-have-to-mean-misery-6295">Romper</a>)</li>
+</ul>
+</div>
+<div class="job" id="z6"><h3><span class="num">З6</span>Щось відчутне: листи і посилки</h3>
+<p><b>2 пари в 2 джерелах.</b></p>
+<ul>
+<li>care packages — «the 3D version of a really amazing love letter» — Julie (<a href="https://www.refinery29.com/en-gb/2022/02/10857108/long-distance-relationship-real-stories">Refinery29</a>)</li>
+<li>«So Dave will send me handwritten letters, and that's super romantic for me» — Elise (<a href="https://www.romper.com/p/9-habits-of-successful-long-distance-couples-because-miles-dont-have-to-mean-misery-6295">Romper</a>)</li>
+<li>Опитування 2025 у Британії «61% назвали паперовий лист від партнера одним із найважливіших моментів» — лише у переказі блогу (<a href="http://stayclose.live/blog/how-to-keep-long-distance-relationship-strong/">stayclose.live</a>), <b>дані не підтверджені</b>.</li>
+</ul>
+</div>
+<div class="job" id="z7"><h3><span class="num">З7</span>Бути разом, нічого не роблячи</h3>
+<p><b>2 пари в 2 джерелах + пост в X.</b> Не розмова, а спільна присутність або спільна справа.</p>
+<ul>
+<li>«Sometimes we FaceTime without talking while we each do our work so that we feel close to each other» — Genesis (<a href="https://www.refinery29.com/en-gb/2022/02/10857108/long-distance-relationship-real-stories">Refinery29</a>)</li>
+<li>«skype dates» — пост в X (<a href="https://x.com/dexbonus/status/886714769675132928">@dexbonus</a>)</li>
+<li>«Meeting somewhere that neither of us call home was a way for us to compromise» — Nick &amp; Brad, зустріч на «нейтральній» території (<a href="https://www.romper.com/p/9-habits-of-successful-long-distance-couples-because-miles-dont-have-to-mean-misery-6295">Romper</a>)</li>
+</ul>
+</div>
+<div class="job" id="z8"><h3><span class="num">З8</span>Рівний внесок</h3>
+<p><b>1 пара, але з обох боків.</b></p>
+<ul>
+<li>«Splitting the trips 50/50 is the best thing for us» — Dave &amp; Elise (<a href="https://www.romper.com/p/9-habits-of-successful-long-distance-couples-because-miles-dont-have-to-mean-misery-6295">Romper</a>)</li>
+<li>Коли їздить лише один: «it can start feeling like we're just a temporary fixture in the other person's life» — Brad (<a href="https://www.romper.com/p/9-habits-of-successful-long-distance-couples-because-miles-dont-have-to-mean-misery-6295">Romper</a>)</li>
+<li>Перегукується з відгуком R15 про нерівну участь у застосунку (<a href="https://github.com/svidersky-designer/up-to-us/blob/main/research/notes/appstore.md">appstore.md</a>).</li>
+</ul>
+</div>
+</section>
+<section id="hurt"><h2>Що шкодило</h2>
+<p>Пари самі називають, що руйнувало або заважало:</p>
+<div class="table-wrap"><table><thead><tr><th>Що</th><th>Цитата</th><th>Джерело</th></tr></thead><tbody><tr><td><b>Перевірки і ревнощі</b></td><td>«it became one of those things where I was constantly checking» — Gracie, про перевірку друзів партнера в Snapchat</td><td><a href="https://www.refinery29.com/en-gb/2022/02/10857108/long-distance-relationship-real-stories">Refinery29</a></td></tr><tr><td></td><td>«it's like the doubt-monster gets in your head» — Elise, про пости партнера в соцмережах</td><td><a href="https://www.romper.com/p/9-habits-of-successful-long-distance-couples-because-miles-dont-have-to-mean-misery-6295">Romper</a></td></tr><tr><td></td><td>«If you are the jealous, insecure type, forget it» — Lisa &amp; Norm</td><td><a href="https://www.bustle.com/p/15-successful-long-distance-relationship-couples-on-what-made-them-work-8312997">Bustle</a></td></tr><tr><td><b>Тривога без новин</b></td><td>«I drove myself insane with worry» — Charlotte</td><td><a href="https://www.refinery29.com/en-gb/2022/02/10857108/long-distance-relationship-real-stories">Refinery29</a></td></tr><tr><td><b>Невідома дата кінця</b></td><td>«not knowing when it was going to end» — Ted</td><td><a href="https://www.romper.com/p/9-habits-of-successful-long-distance-couples-because-miles-dont-have-to-mean-misery-6295">Romper</a></td></tr><tr><td><b>Велика різниця в часі</b></td><td>Lauren називає 16 годин різниці одним із тягарів; стосунки закінчилися через зраду</td><td><a href="https://www.refinery29.com/en-gb/2022/02/10857108/long-distance-relationship-real-stories">Refinery29</a></td></tr><tr><td><b>Прощання після зустрічі</b></td><td>goodbyes — «bittersweet every time» — Thornton &amp; Deandra</td><td><a href="https://www.xonecole.com/make-long-distance-relationships-work-tips/what-would-you-say-has-helped-the-most-in-terms-of-staying-connected-and-maintaining-the-relationship-despite-the-distance">xoNecole</a></td></tr><tr><td><b>Те, що не можна сказати</b></td><td>«Скільки всього як дівчина/дружина військового ви не можете сказати. Ні публічно, ні коханому.» — єдиний знайдений український пост від першої особи</td><td><a href="https://x.com/banderowoman/status/1919369926071980176">X, @banderowoman</a></td></tr></tbody></table></div>
+</section>
+<section id="implications"><h2>Що це означає для Up to Us</h2>
+<p>Кожен висновок звірено з принципами брифу (розділ 7) і списком «Свідомо НЕ робимо».</p>
+<div class="table-wrap"><table><thead><tr><th>Закономірність</th><th>Що підтверджує або змінює</th><th>Зв'язок з <a href="../jtbd.html">jtbd.md</a></th></tr></thead><tbody><tr><td>З1 Відома дата зустрічі</td><td>Підтверджує відлік до зустрічі (бриф, розділ 6). <b>Нове:</b> для пар, де дату знати неможливо (війна, служба), потрібна інша опора — дані не підтверджені, що саме</td><td>R3 тепер має <b>слова людей</b>, а не лише сторінку Lovewick</td></tr><tr><td>З2 Маленькі знаки серед дня</td><td>Підтверджує, що короткий асинхронний сигнал цінніший за довгий формат. Сам знак — у месенджері; наш внесок — нагадати і підказати, що зробити (бриф: «доповнює месенджер, а не замінює»)</td><td>Частково підтверджує Г1 (знак уваги, що дочекається), але пари військових серед джерел відсутні</td></tr><tr><td>З3 Свій ритм</td><td>Підтверджує «ритуали за розкладом, який обрала пара» (принцип 6); норму не задаємо</td><td>R3</td></tr><tr><td>З4 Прямота</td><td>Підтверджує принцип 2 «Прямота замість маніпуляцій»</td><td>Г4 («прямо сказати, що мені потрібно») — є <b>непряма</b> опора: Julie</td></tr><tr><td>З5 Власне життя</td><td>Підтверджує принцип 6 «Спокій, а не залежність»: застосунок не має вимагати постійної присутності</td><td>E1</td></tr><tr><td>З6 Відчутне</td><td>Підтверджує «Листи "Відкрий, коли…"» і доставку подарунків після MVP</td><td>R4</td></tr><tr><td>З7 Тиха присутність</td><td><b>Обережно:</b> фонова присутність відхилена в research.md (статуси, контроль). Тиха присутність у парі — це спільний дзвінок за домовленістю, а не статус «онлайн»</td><td>—</td></tr><tr><td>З8 Рівний внесок</td><td>Підтверджує, що нерівність болить</td><td>E3, S1</td></tr><tr><td>Шкодило: перевірки і ревнощі</td><td>Підтверджує «Свідомо НЕ робимо»: жодних статусів, геолокації, «прочитано»</td><td>Принцип 5</td></tr></tbody></table></div>
+</section>
+<section id="gaps"><h2>Чого не вистачає</h2>
+<ul>
+<li><b>Reddit і Threads</b> — найживіші майданчики, а саме їх ми не змогли прочитати. Якщо ти відкриєш треди сам і скинеш тексти чи скриншоти — додамо.</li>
+<li><b>Українські пари</b>, розділені війною, і <b>пари військових</b> — від першої особи майже нічого, лише один пост в X. Медіа пишуть про них переважно в контексті розлучень.</li>
+<li><b>Що замінює відому дату зустрічі</b>, коли її знати неможливо, — головне відкрите питання для П2 Оксани.</li>
+</ul>
+</section>
+</main>
+</body>
+</html>
