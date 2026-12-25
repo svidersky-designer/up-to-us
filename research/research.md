@@ -7,8 +7,8 @@
 
 | Тип | Що це | Позначка у тексті |
 |---|---|---|
-| **Публічні сторінки** | сайти продуктів, сторінки App Store (опис, скрини, мови, історія версій, відгуки), help-центри, блоги. Без логіну | код джерела без позначки, напр. [P3] |
-| **Mobbin** | екрани застосунків зі сторонньої бібліотеки. Потрібен акаунт Mobbin, не акаунт продукту | [M1], [M2] з поміткою «Mobbin» |
+| **Публічні сторінки** | сайти продуктів, сторінки App Store (опис, скрини, мови, історія версій, відгуки), help-центри, блоги. Без логіну | код джерела без позначки, напр. [Paired #3] |
+| **Mobbin** | екрани застосунків зі сторонньої бібліотеки. Потрібен акаунт Mobbin, не акаунт продукту | [Mobbin #1], [Mobbin #2] з поміткою «Mobbin» |
 | **Мій власний акаунт** | **нічого.** Теки `research/screens/own/` немає, екранів із мого акаунта в цьому дослідженні немає | — |
 
 Екрани всередині застосунків, закриті логіном, — **доступ обмежений**, туди не заходили [04-matrix, «Обмеження збору»](notes/04-matrix.md#обмеження-збору).
@@ -24,44 +24,44 @@
 - **How We Feel** — СОФТ;
 - **Flo for Partners** — АСПІРАЦІЙНІ.
 
-Amorly з 03 не взяли. amorly.app виявився застосунком для планування весілля, а сторінку в App Store не знайдено [A1]. Застосунок, описаний у 03, — **дані не підтверджені**.
+Amorly з 03 не взяли. amorly.app виявився застосунком для планування весілля, а сторінку в App Store не знайдено [Amorly #1]. Застосунок, описаний у 03, — **дані не підтверджені**.
 
 ### Матриця
 
 | Вісь | Paired | Lovewick | PillowTalk | How We Feel | Flo for Partners |
 |---|---|---|---|---|---|
-| **1. Перший екран** (до реєстрації) | «Feel closer as a couple», «Try for free» [P1]; App Store: «#1 Couples App» [P3]. У застосунку — доступ обмежений | «Make Time Together», на макеті «22 days until our Anniversary trip!» [L1]; App Store: «Where Couples Go To Grow» [L2]. У застосунку — доступ обмежений | App Store: «Get closer starting today», маскоти [T1]. Сайт — дані не підтверджені. У застосунку — доступ обмежений | «A journal for your wellbeing» [H1, H2]; у застосунку: «Tap the color that best describes how you feel right now» [M1, Mobbin] | «How to share the Flo app with your partner» [F1]; у застосунку: «Share your pairing code», «Only share it with a trusted, responsible partner.» [M2, Mobbin] |
-| **2. Ключова задача — як проходить** | Щодня питання: «Answer it to unlock your partner's response.» [P2, P3] | Картки-питання; партнер «doesn't have to be paired with you on the app» [L2]; Forget-me-nots — що любить партнер [L2] | «One reads, the other answers» [T1]; «Question of the Day» однакове для всіх [T1] | Чек-ін: квадрант → емоція → теги → «Complete check-in» [M1, Mobbin]; ділитися «in real time» з довіреними [H2] | Партнер бачить «a view-only version of your cycle calendar» і «tailored daily insights» [F3]; «pay attention to how she's feeling» [F4] |
-| **3. Різні часові пояси — видно одразу?** | **Ні.** Лише маркетинг: «Stay close, even when you're miles apart» [P4] | **Частково.** «refresh your timezone» у налаштуваннях, версія 1.74 [L2]; відлік — до річниці, не до зустрічі [L1] | **Ні** [T1] | **Ні** [H1, H2, M1] | **Ні** [F1–F4] |
-| **4. Як задача завершується** | Відкривається відповідь партнера «to start a discussion» [P3]. Обговорення всередині застосунку — дані не підтверджені (в App Store лише «Contains: Messaging and Chat» [P3]) | «Mark as played» [L2]; відгук: «I no longer feel inclined to put them into our nightly routine» [L2] | Картку змахують, з'являється наступна; завершення немає [T1] | Картка-підсумок з датою, тегами, фото [M1, Mobbin]; друзі можуть відреагувати [H2] | Не завершується — потік підказок; «Stop sharing» будь-коли [F3] |
-| **5. Мова інтерфейсу** | EN, FR, DE — **без української** [P3] | Тільки EN [L2] | EN, PL, ES, **UK** [T1] | EN, ES — **без української** [H2] | EN + 20, **зокрема UK**; тексти для партнера гендеровані: «videos just for him» [F1], «how she's feeling» [F4] |
+| **1. Перший екран** (до реєстрації) | «Feel closer as a couple», «Try for free» [Paired #1]; App Store: «#1 Couples App» [Paired #3]. У застосунку — доступ обмежений | «Make Time Together», на макеті «22 days until our Anniversary trip!» [Lovewick #1]; App Store: «Where Couples Go To Grow» [Lovewick #2]. У застосунку — доступ обмежений | App Store: «Get closer starting today», маскоти [Pillow #1]. Сайт — дані не підтверджені. У застосунку — доступ обмежений | «A journal for your wellbeing» [HowFeel #1, HowFeel #2]; у застосунку: «Tap the color that best describes how you feel right now» [Mobbin #1] | «How to share the Flo app with your partner» [Flo #1]; у застосунку: «Share your pairing code», «Only share it with a trusted, responsible partner.» [Mobbin #2] |
+| **2. Ключова задача — як проходить** | Щодня питання: «Answer it to unlock your partner's response.» [Paired #2, Paired #3] | Картки-питання; партнер «doesn't have to be paired with you on the app» [Lovewick #2]; Forget-me-nots — що любить партнер [Lovewick #2] | «One reads, the other answers» [Pillow #1]; «Question of the Day» однакове для всіх [Pillow #1] | Чек-ін: квадрант → емоція → теги → «Complete check-in» [Mobbin #1]; ділитися «in real time» з довіреними [HowFeel #2] | Партнер бачить «a view-only version of your cycle calendar» і «tailored daily insights» [Flo #3]; «pay attention to how she's feeling» [Flo #4] |
+| **3. Різні часові пояси — видно одразу?** | **Ні.** Лише маркетинг: «Stay close, even when you're miles apart» [Paired #4] | **Частково.** «refresh your timezone» у налаштуваннях, версія 1.74 [Lovewick #2]; відлік — до річниці, не до зустрічі [Lovewick #1] | **Ні** [Pillow #1] | **Ні** [HowFeel #1, HowFeel #2, Mobbin #1] | **Ні** [Flo #1–4] |
+| **4. Як задача завершується** | Відкривається відповідь партнера «to start a discussion» [Paired #3]. Обговорення всередині застосунку — дані не підтверджені (в App Store лише «Contains: Messaging and Chat» [Paired #3]) | «Mark as played» [Lovewick #2]; відгук: «I no longer feel inclined to put them into our nightly routine» [Lovewick #2] | Картку змахують, з'являється наступна; завершення немає [Pillow #1] | Картка-підсумок з датою, тегами, фото [Mobbin #1]; друзі можуть відреагувати [HowFeel #2] | Не завершується — потік підказок; «Stop sharing» будь-коли [Flo #3] |
+| **5. Мова інтерфейсу** | EN, FR, DE — **без української** [Paired #3] | Тільки EN [Lovewick #2] | EN, PL, ES, **UK** [Pillow #1] | EN, ES — **без української** [HowFeel #2] | EN + 20, **зокрема UK**; тексти для партнера гендеровані: «videos just for him» [Flo #1], «how she's feeling» [Flo #4] |
 
 Повні цитати — у [04-matrix](notes/04-matrix.md#матриця).
 
 ### Три спільні патерни ринку
 
 1. **Маленька щоденна дія для двох.**
-   - Одне питання чи чек-ін на день: Paired [P2], PillowTalk [T1], How We Feel [M1, Mobbin], щоденні підказки Flo [F3].
-   - Безкоштовний рівень обмежують кількістю на день [L2, T1].
+   - Одне питання чи чек-ін на день: Paired [Paired #2], PillowTalk [Pillow #1], How We Feel [Mobbin #1], щоденні підказки Flo [Flo #3].
+   - Безкоштовний рівень обмежують кількістю на день [Lovewick #2, Pillow #1].
 2. **Друга людина має бути в застосунку.**
-   - Зв'язка кодом чи запрошенням [P4, F2] або запит у друзі [H2].
-   - Виняток — Lovewick: партнер може відповідати без зв'язки [L2].
+   - Зв'язка кодом чи запрошенням [Paired #4, Flo #2] або запит у друзі [HowFeel #2].
+   - Виняток — Lovewick: партнер може відповідати без зв'язки [Lovewick #2].
 3. **Відстань — тема маркетингу, а не механіка.**
-   - Сторінки про пари на відстані є [P3, P4, L2].
-   - Часу партнера чи різниці в годинах на першому екрані немає ні в кого з п'яти [P1–P4, L1–L2, T1, H1–H2, F1–F4].
+   - Сторінки про пари на відстані є [Paired #3, Paired #4, Lovewick #2].
+   - Часу партнера чи різниці в годинах на першому екрані немає ні в кого з п'яти [Paired #1–4, Lovewick #1–2, Pillow #1, HowFeel #1–2, Flo #1–4].
 
 ### Три відмінності
 
 1. **Що доходить до партнера.**
-   - Paired відкриває всю відповідь, але після твоєї [P2].
-   - How We Feel надсилає весь чек-ін [H2].
-   - Flo — дозований зріз: «They won't see any symptoms that you have personally logged» [F3].
+   - Paired відкриває всю відповідь, але після твоєї [Paired #2].
+   - How We Feel надсилає весь чек-ін [HowFeel #2].
+   - Flo — дозований зріз: «They won't see any symptoms that you have personally logged» [Flo #3].
 2. **Синхронно чи асинхронно.**
-   - PillowTalk і Lovewick — розмова поруч чи по відео [T1, L2].
-   - Paired і How We Feel — асинхронно [P2, H2].
+   - PillowTalk і Lovewick — розмова поруч чи по відео [Pillow #1, Lovewick #2].
+   - Paired і How We Feel — асинхронно [Paired #2, HowFeel #2].
 3. **Мова і тон.**
-   - Українська є лише в PillowTalk, де тон ігровий, з маскотами [T1], і у Flo, де тексти гендеровані [F1, F4].
-   - Спокійного і нейтрального варіанта українською серед п'яти немає [P3, L2, H2].
+   - Українська є лише в PillowTalk, де тон ігровий, з маскотами [Pillow #1], і у Flo, де тексти гендеровані [Flo #1, Flo #4].
+   - Спокійного і нейтрального варіанта українською серед п'яти немає [Paired #3, Lovewick #2, HowFeel #2].
 
 ---
 
@@ -79,36 +79,36 @@ Amorly з 03 не взяли. amorly.app виявився застосунком
 
 | Продукт | Ніша | Разом | Сильне місце |
 |---|---|---|---|
-| World Clock Time Zone Widget | світовий годинник | **31** | «Every clock shows whether it's day or night for the person on the other end. So you know before you text.»; віджети на домашньому екрані, екрані блокування, StandBy, Watch [W1] |
-| World Time Buddy | планувальник поясів | **30** | різниця на кожному рядку; «DST warnings appear a week before the change» [WTB1] |
-| Microsoft Teams + Viva Insights | робочий месенджер | **25** | місцевий час на картці людини [MS2]; «you might get a suggestion to send the message later» [MS3] |
-| Google Calendar | календар | **22** | робочі години «automatically adjust to the local time in your working location» [G1] |
-| Slack | робочий месенджер | **20** | розклад тиші, обхід для термінового [S2, S3] |
+| World Clock Time Zone Widget | світовий годинник | **31** | «Every clock shows whether it's day or night for the person on the other end. So you know before you text.»; віджети на домашньому екрані, екрані блокування, StandBy, Watch [WClock #1] |
+| World Time Buddy | планувальник поясів | **30** | різниця на кожному рядку; «DST warnings appear a week before the change» [WTBuddy #1] |
+| Microsoft Teams + Viva Insights | робочий месенджер | **25** | місцевий час на картці людини [Teams #2]; «you might get a suggestion to send the message later» [Teams #3] |
+| Google Calendar | календар | **22** | робочі години «automatically adjust to the local time in your working location» [GCal #1] |
+| Slack | робочий месенджер | **20** | розклад тиші, обхід для термінового [Slack #2, Slack #3] |
 
 Що не підтвердилося:
-- місцевий час у профілі Slack — **дані не підтверджені** [S4];
-- підпис різниці в годинах і перехід на літній час у World Clock — **дані не підтверджені** [W1];
-- затінення робочих годин у World Time Buddy — **дані не підтверджені** [WTB1];
-- місцевий час Teams у мобільному клієнті — **дані не підтверджені**, є лише коментар читача під [MS2].
+- місцевий час у профілі Slack — **дані не підтверджені** [Slack #4];
+- підпис різниці в годинах і перехід на літній час у World Clock — **дані не підтверджені** [WClock #1];
+- затінення робочих годин у World Time Buddy — **дані не підтверджені** [WTBuddy #1];
+- місцевий час Teams у мобільному клієнті — **дані не підтверджені**, є лише коментар читача під [Teams #2].
 
 ### Топ-3 механізми для MVP
 
 1. **Час партнера з контекстом доби — на головному екрані і у віджеті.**
    - Приклад: «У Соломії 01:10 · спить · між вами 7 годин».
-   - **Звідки:** день/ніч і віджети на екрані блокування [W1], різниця на видноті [WTB1].
+   - **Звідки:** день/ніч і віджети на екрані блокування [WClock #1], різниця на видноті [WTBuddy #1].
    - **Чому:** це закриває прогалину, якої немає ні в кого з конкурентів (розділ 1, вісь 3). Відповідає брифу: «Час партнера», віджети. Місто необов'язкове, геолокації немає.
 2. **«У партнера зараз ніч — доставити зранку?»**
    - Для листів, запрошень на ритуал і м'яких сигналів доставка о 8:00 за часом отримувача.
-   - **Звідки:** підказка «send the message later» [MS3], розклад тиші [S2].
+   - **Звідки:** підказка «send the message later» [Teams #3], розклад тиші [Slack #2].
    - **Чому:** у брифі вже є правило «вночі за часовим поясом отримувача не надсилаємо» (принцип 6). Механізм показує його відправнику.
 3. **Свої вікна «сон / робота» і спільне вікно дня.**
    - Плюс м'яке попередження за тиждень до переходу на літній час.
-   - **Звідки:** «would wake somebody up», Time Overlap [W1]; попередження про літній час [WTB1]; автопідлаштування [G1].
+   - **Звідки:** «would wake somebody up», Time Overlap [WClock #1]; попередження про літній час [WTBuddy #1]; автопідлаштування [GCal #1].
    - **Чому:** ритуалам потрібен реальний спільний час. США і Європа переходять на літній час у різні дати, тож у пари Марко / Соломія різниця змінюється.
 
 ### Що не спрацює
 
-**Статус доступності, який бачить партнер.** Сюди належать значок паузи («Other people will see a snooze icon next to your name» [S2]) і місце роботи на картці [MS1, G1].
+**Статус доступності, який бачить партнер.** Сюди належать значок паузи («Other people will see a snooze icon next to your name» [Slack #2]) і місце роботи на картці [Teams #1, GCal #1].
 - У парі значок «вимкнув сповіщення» читається як «мене ігнорують».
 - Будь-яке місце небезпечне для пар військових.
 - Це суперечить брифу: принцип 5 «Жодного контролю», «Свідомо НЕ робимо» — статуси, геолокація.
@@ -124,18 +124,18 @@ Amorly з 03 не взяли. amorly.app виявився застосунком
 Людина сама, коли їй потрібно, позначає настрій і потребу («мені зараз потрібно…»). Вона ж вирішує, чи бачить це партнер.
 
 **Хто вже так робить:**
-- How We Feel — чек-ін [M1, Mobbin], обмін з довіреними [H2];
-- Flo — дозований обмін під контролем автора [F3].
+- How We Feel — чек-ін [Mobbin #1], обмін з довіреними [HowFeel #2];
+- Flo — дозований обмін під контролем автора [Flo #3].
 
 **Чому саме він під наш контекст:**
 1. **Прямо відповідає ключовій задачі і принципу прямоти.**
    - Партнер отримує саму потребу, а не дані, з яких треба здогадуватися (бриф, розділ 3; принцип 2; ННС — принцип 7).
-   - Ринок здебільшого дає питання про загальне, однакове для всіх: «Question of the Day — the same one for couples everywhere» [T1].
+   - Ринок здебільшого дає питання про загальне, однакове для всіх: «Question of the Day — the same one for couples everywhere» [Pillow #1].
 2. **Асинхронний і без обов'язку.**
    - Запис чекає партнера за будь-якої різниці поясів і при нерегулярному зв'язку пар військових. Синхронний формат цим умовам не підходить (розділ 1, відмінність 2).
    - Серій немає (принцип 6).
 3. **Приватність під контролем автора і робота соло.**
-   - Перемикач «Показати партнеру» і приватна нотатка (бриф, розділ 6) — той самий підхід, що в Flo [F3].
+   - Перемикач «Показати партнеру» і приватна нотатка (бриф, розділ 6) — той самий підхід, що в Flo [Flo #3].
    - Працює без партнера в застосунку — на відміну від спільного патерну ринку (розділ 1, патерн 2).
    - Записи чек-інів потім живлять підказки і м'який сигнал.
 
@@ -158,43 +158,43 @@ Amorly з 03 не взяли. amorly.app виявився застосунком
 | 5 | Без другої людини продукти майже порожні | Якщо застосунок корисний соло (щоденник, підготовка до розмови), людина, чий партнер ще не встановив застосунок, залишиться і згодом запросить партнера | 1 · Конкуренти — патерн 2; 3 · Патерни, причина 3 |
 | 6 | Обмін або повний, або ніякий; лише Flo дає дозований зріз | Якщо людина бачить, що саме побачить партнер, а нотатка лишається приватною, вона частіше вмикає «Показати партнеру» | 1 · Конкуренти — відмінність 1; 3 · Патерни, причина 3 |
 | 7 | Немає спокійного, гендерно нейтрального застосунку українською | Українськомовні пари, зокрема одностатеві, оберуть застосунок із нейтральними формулюваннями замість гендерованих чи ігрових | 1 · Конкуренти — вісь 5, відмінність 3 |
-| 8 | Ринок тримає людей щоденною дією і лімітами на день | Пари військових краще приймуть лічильники, що не згорають, ніж серії. Окремо перевірити, чи потрібна людям видима регулярність (бриф, розділ 13) | 1 · Конкуренти — патерн 1; відгук [L2]. Дані не підтверджені — перевірити на інтерв'ю |
+| 8 | Ринок тримає людей щоденною дією і лімітами на день | Пари військових краще приймуть лічильники, що не згорають, ніж серії. Окремо перевірити, чи потрібна людям видима регулярність (бриф, розділ 13) | 1 · Конкуренти — патерн 1; відгук [Lovewick #2]. Дані не підтверджені — перевірити на інтерв'ю |
 
 ---
 
 ## Джерела
 
-Усі джерела — **публічні сторінки**, крім M1–M2 (**Mobbin**). **З власного акаунта — нічого.** Скрини знято 20.12.2026.
+Усі джерела — **публічні сторінки**, крім Mobbin #1–2 (**Mobbin**). **З власного акаунта — нічого.** Скрини знято 20.12.2026.
 
 | Код | Тип | Джерело | Скрин |
 |---|---|---|---|
-| P1 | публічна | https://www.paired.com/ | [04-paired-home.png](screens/04-paired-home.png) |
-| P2 | публічна | https://www.paired.com/improve-communication | — |
-| P3 | публічна | https://apps.apple.com/us/app/paired-couples-relationship/id1469609343 | [04-paired-appstore.png](screens/04-paired-appstore.png) |
-| P4 | публічна | https://www.paired.com/make-long-distance-work | [04-paired-long-distance.png](screens/04-paired-long-distance.png) |
-| L1 | публічна | https://www.lovewick.com/ | [04-lovewick-home.png](screens/04-lovewick-home.png) |
-| L2 | публічна | https://apps.apple.com/us/app/id1516199115 | [04-lovewick-appstore.png](screens/04-lovewick-appstore.png) |
-| T1 | публічна | https://apps.apple.com/ua/app/id6740539774 | [04-pillowtalk-appstore.png](screens/04-pillowtalk-appstore.png) |
-| H1 | публічна | https://howwefeel.org/ | [04-howwefeel-home.png](screens/04-howwefeel-home.png) |
-| H2 | публічна | https://apps.apple.com/us/app/how-we-feel/id1562706384 | [04-howwefeel-appstore.png](screens/04-howwefeel-appstore.png) |
-| F1 | публічна | https://flo.health/product-tour/flo-for-partners | [04-flo-partners-tour.png](screens/04-flo-partners-tour.png) |
-| F2 | публічна | https://help.flo.health/hc/en-us/articles/19871976024596-How-do-I-set-up-Flo-for-Partners | — |
-| F3 | публічна | https://help.flo.health/hc/en-us/articles/19872048333972-What-data-will-be-shared-with-my-partner | [04-flo-partners-help-shared-data.png](screens/04-flo-partners-help-shared-data.png) |
-| F4 | публічна | https://apps.apple.com/us/app/flo-period-pregnancy-tracker/id1038369065 | [04-flo-appstore.png](screens/04-flo-appstore.png) |
-| M1 | Mobbin | Mobbin, екрани How We Feel (iOS) | — |
-| M2 | Mobbin | Mobbin, екрани Flo for Partners (iOS) | — |
-| A1 | публічна | https://amorly.app/; пошук «Amorly» в App Store — 404 | — |
-| W1 | публічна | https://apps.apple.com/us/app/world-clock-time-zone-widget/id912698955 | — |
-| WTB1 | публічна | https://www.worldtimebuddy.com/features | — |
-| MS1 | публічна | https://support.microsoft.com/en-us/topic/c861198d-f82e-41d7-88ec-c2e716be5ede | — |
-| MS2 | публічна | https://office365itpros.com/2022/02/21/teams-time-zone-profile-cards/ | — |
-| MS3 | публічна | https://support.microsoft.com/en-US/viva/insights/schedule-send-suggestions-in-teams-chat | — |
-| G1 | публічна | https://support.google.com/calendar/answer/7638168 | — |
-| G2 | публічна | https://support.google.com/calendar/answer/37064 | — |
-| S1 | публічна | https://slack.com/help/articles/219889247 | — |
-| S2 | публічна | https://slack.com/help/articles/214908388 | — |
-| S3 | публічна | https://slack.com/help/articles/204092246 | — |
-| S4 | публічна | https://slack.com/blog/collaboration/working-with-international-teams-in-slack | — |
-| S5 | публічна | https://slack.com/marketplace/ANPGHD2F8-gator | — |
+| Paired #1 | публічна | https://www.paired.com/ | [04-paired-home.png](screens/04-paired-home.png) |
+| Paired #2 | публічна | https://www.paired.com/improve-communication | — |
+| Paired #3 | публічна | https://apps.apple.com/us/app/paired-couples-relationship/id1469609343 | [04-paired-appstore.png](screens/04-paired-appstore.png) |
+| Paired #4 | публічна | https://www.paired.com/make-long-distance-work | [04-paired-long-distance.png](screens/04-paired-long-distance.png) |
+| Lovewick #1 | публічна | https://www.lovewick.com/ | [04-lovewick-home.png](screens/04-lovewick-home.png) |
+| Lovewick #2 | публічна | https://apps.apple.com/us/app/id1516199115 | [04-lovewick-appstore.png](screens/04-lovewick-appstore.png) |
+| Pillow #1 | публічна | https://apps.apple.com/ua/app/id6740539774 | [04-pillowtalk-appstore.png](screens/04-pillowtalk-appstore.png) |
+| HowFeel #1 | публічна | https://howwefeel.org/ | [04-howwefeel-home.png](screens/04-howwefeel-home.png) |
+| HowFeel #2 | публічна | https://apps.apple.com/us/app/how-we-feel/id1562706384 | [04-howwefeel-appstore.png](screens/04-howwefeel-appstore.png) |
+| Flo #1 | публічна | https://flo.health/product-tour/flo-for-partners | [04-flo-partners-tour.png](screens/04-flo-partners-tour.png) |
+| Flo #2 | публічна | https://help.flo.health/hc/en-us/articles/19871976024596-How-do-I-set-up-Flo-for-Partners | — |
+| Flo #3 | публічна | https://help.flo.health/hc/en-us/articles/19872048333972-What-data-will-be-shared-with-my-partner | [04-flo-partners-help-shared-data.png](screens/04-flo-partners-help-shared-data.png) |
+| Flo #4 | публічна | https://apps.apple.com/us/app/flo-period-pregnancy-tracker/id1038369065 | [04-flo-appstore.png](screens/04-flo-appstore.png) |
+| Mobbin #1 | Mobbin | Mobbin, екрани How We Feel (iOS) | — |
+| Mobbin #2 | Mobbin | Mobbin, екрани Flo for Partners (iOS) | — |
+| Amorly #1 | публічна | https://amorly.app/; пошук «Amorly» в App Store — 404 | — |
+| WClock #1 | публічна | https://apps.apple.com/us/app/world-clock-time-zone-widget/id912698955 | — |
+| WTBuddy #1 | публічна | https://www.worldtimebuddy.com/features | — |
+| Teams #1 | публічна | https://support.microsoft.com/en-us/topic/c861198d-f82e-41d7-88ec-c2e716be5ede | — |
+| Teams #2 | публічна | https://office365itpros.com/2022/02/21/teams-time-zone-profile-cards/ | — |
+| Teams #3 | публічна | https://support.microsoft.com/en-US/viva/insights/schedule-send-suggestions-in-teams-chat | — |
+| GCal #1 | публічна | https://support.google.com/calendar/answer/7638168 | — |
+| GCal #2 | публічна | https://support.google.com/calendar/answer/37064 | — |
+| Slack #1 | публічна | https://slack.com/help/articles/219889247 | — |
+| Slack #2 | публічна | https://slack.com/help/articles/214908388 | — |
+| Slack #3 | публічна | https://slack.com/help/articles/204092246 | — |
+| Slack #4 | публічна | https://slack.com/blog/collaboration/working-with-international-teams-in-slack | — |
+| Slack #5 | публічна | https://slack.com/marketplace/ANPGHD2F8-gator | — |
 
 Цитати дослівні, станом на 20.12.2026. Рейтинги, ціни й мови змінюються — перед презентацією звірити.

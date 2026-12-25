@@ -43,41 +43,41 @@
 
 ### Матеріал з джерелами
 
-**W · World Clock Time Zone Widget** [W1]
+**W · World Clock Time Zone Widget** [WClock #1]
 - «Every clock shows whether it's day or night for the person on the other end. So you know before you text.»
 - Віджети для домашнього екрана, екрана блокування, StandBy і Apple Watch; до 8 поясів.
 - **Make a Plan** (Pro, iOS 26) показує, чи час «works for everyone, runs outside someone's working hours, or would wake somebody up».
 - Віджет **Time Overlap** «lays the next 24 hours out city by city».
 - Оцінка 4.7 (31 тис. оцінок), англійська + 21 мова, безкоштовно з покупками.
 
-**MS · Microsoft Teams + Viva Insights** [MS1–MS3]
-- Картка профілю показує «the local time for the chosen person and the difference to your time». Щоб її побачити, треба навести курсор на фото людини в чаті [MS2].
-- Робочі години «are shown according to the viewer's time zone» [MS1].
-- Місце роботи на картці показується «only during the card holder's working hours» [MS1].
+**MS · Microsoft Teams + Viva Insights** [Teams #1–3]
+- Картка профілю показує «the local time for the chosen person and the difference to your time». Щоб її побачити, треба навести курсор на фото людини в чаті [Teams #2].
+- Робочі години «are shown according to the viewer's time zone» [Teams #1].
+- Місце роботи на картці показується «only during the card holder's working hours» [Teams #1].
 - Обмеження:
-  - час береться з календаря Outlook, і приховати його не можна: «The local time data comes from user calendars» [MS2];
-  - зміни з'являються із затримкою до 12 годин [MS1], а за даними блогу — до кількох днів [MS2];
-  - функція недоступна в чатах із зовнішніми та особистими акаунтами [MS2];
-  - у мобільному клієнті її, за коментарем на [MS2], немає (не перевірено).
-- Viva: «If you're messaging someone in a one-on-one chat, and they're outside their working hours, you might get a suggestion to send the message later». Підказка з'являється над полем введення. Термінових повідомлень і 30 хвилин перед початком робочого дня вона не стосується [MS3].
+  - час береться з календаря Outlook, і приховати його не можна: «The local time data comes from user calendars» [Teams #2];
+  - зміни з'являються із затримкою до 12 годин [Teams #1], а за даними блогу — до кількох днів [Teams #2];
+  - функція недоступна в чатах із зовнішніми та особистими акаунтами [Teams #2];
+  - у мобільному клієнті її, за коментарем на [Teams #2], немає (не перевірено).
+- Viva: «If you're messaging someone in a one-on-one chat, and they're outside their working hours, you might get a suggestion to send the message later». Підказка з'являється над полем введення. Термінових повідомлень і 30 хвилин перед початком робочого дня вона не стосується [Teams #3].
 
-**WTB · World Time Buddy** [WTB1]
+**WTB · World Time Buddy** [WTBuddy #1]
 - Головний вигляд — рядки годин для кожного міста. Час обирають, протягнувши курсором по годинах.
 - «Timezone details show up when hovering over offset from home».
 - «DST warnings appear a week before the change».
 - Можна накласти Google Calendar. Є віджети World Clock і Event.
 - Затінення робочих годин на офіційній сторінці **не згадано**; про нього пишуть лише сторонні джерела. Тому за К3 оцінка обережна.
 
-**G · Google Calendar** [G1, G2]
-- Робочі години видно іншим. Вони «automatically adjust to the local time in your working location» [G1].
-- Місце роботи необов'язкове, його можна вимкнути [G1]. Функція — тільки для робочих і навчальних акаунтів [G1].
-- Запрошення показуються в місцевому часі кожного запрошеного. Можна додати другий пояс у сітку календаря [G2].
+**G · Google Calendar** [GCal #1, GCal #2]
+- Робочі години видно іншим. Вони «automatically adjust to the local time in your working location» [GCal #1].
+- Місце роботи необов'язкове, його можна вимкнути [GCal #1]. Функція — тільки для робочих і навчальних акаунтів [GCal #1].
+- Запрошення показуються в місцевому часі кожного запрошеного. Можна додати другий пояс у сітку календаря [GCal #2].
 
-**S · Slack** [S1–S5]
-- Пояс — це поле профілю, є «Set time zone automatically» [S1].
-- Розклад сповіщень і пауза. «Other people will see a snooze icon next to your name». Відправник може раз на день обійти тишу для термінового [S2, S3].
-- Місцевий час у профілі і підказку «у людини зараз пізно» офіційні сторінки **не підтвердили**. Блог Slack лише радить: «consult their profile to see whether they'd actually be around» [S4].
-- Доставку о 9:00 за поясом отримувача дає сторонній застосунок Gator, а не сам Slack [S5].
+**S · Slack** [Slack #1–5]
+- Пояс — це поле профілю, є «Set time zone automatically» [Slack #1].
+- Розклад сповіщень і пауза. «Other people will see a snooze icon next to your name». Відправник може раз на день обійти тишу для термінового [Slack #2, Slack #3].
+- Місцевий час у профілі і підказку «у людини зараз пізно» офіційні сторінки **не підтвердили**. Блог Slack лише радить: «consult their profile to see whether they'd actually be around» [Slack #4].
+- Доставку о 9:00 за поясом отримувача дає сторонній застосунок Gator, а не сам Slack [Slack #5].
 
 ---
 
@@ -87,14 +87,14 @@
 
 | Критерій | W · World Clock Widget | MS · Teams + Viva | WTB · World Time Buddy | G · Google Calendar | S · Slack |
 |---|---|---|---|---|---|
-| К1 Видно одразу | **5** — віджет і головний екран [W1] | **3** — тільки коли навести курсор на фото [MS2] | **4** — рядки годин на головному [WTB1] | **2** — видно лише під час планування події [G2] | **2** — у профілі, н/п [S4] |
-| К2 Різниця в годинах | **3** — день/ніч є, підпису різниці в описі немає (н/п) [W1] | **4** — «difference to your time» [MS2] | **5** — різниця від «дому» на кожному рядку [WTB1] | **2** — тільки другий пояс у сітці [G2] | **1** — не підтверджено [S4] |
-| К3 Контекст доби | **5** — день/ніч, «would wake somebody up» [W1] | **4** — робочі години в поясі глядача [MS1] | **3** — робочі години офіційно не згадано [WTB1] | **4** — робочі години видно іншим [G1] | **4** — тиша і значок паузи [S2] |
-| К4 Коли зручно обом | **5** — Make a Plan, Time Overlap [W1] | **3** — видно робочі години, вікно не пропонує [MS1] | **5** — підбір годин протягуванням [WTB1] | **4** — запрошення в часі кожного [G2] | **1** — немає |
-| К5 Поза застосунком | **5** — домашній екран, екран блокування, StandBy, Watch [W1] | **1** — немає | **3** — два віджети [WTB1] | **1** — для часу іншої людини немає | **1** — немає |
-| К6 Приватність | **4** — міста додають вручну, чужого місця не знає [W1] | **2** — береться з календаря, приховати не можна; місце роботи на картці [MS1, MS2] | **4** — міста вручну [WTB1] | **3** — місце необов'язкове, але це місце [G1] | **3** — пояс можна вручну, значок паузи бачать усі [S1, S2] |
-| К7 Зважає на час отримувача | **1** — це не засіб зв'язку | **5** — «send the message later» [MS3] | **1** — немає | **1** — немає | **4** — розклад тиші і обхід для термінового; доставку зранку дає сторонній Gator [S2, S3, S5] |
-| К8 Автооновлення | **3** — очікувано, в описі явно немає (н/п) [W1] | **3** — оновлюється, але із затримкою до 12 год і більше [MS1, MS2] | **5** — попередження про літній час за тиждень [WTB1] | **5** — «automatically adjust» [G1] | **4** — «Set time zone automatically» [S1] |
+| К1 Видно одразу | **5** — віджет і головний екран [WClock #1] | **3** — тільки коли навести курсор на фото [Teams #2] | **4** — рядки годин на головному [WTBuddy #1] | **2** — видно лише під час планування події [GCal #2] | **2** — у профілі, н/п [Slack #4] |
+| К2 Різниця в годинах | **3** — день/ніч є, підпису різниці в описі немає (н/п) [WClock #1] | **4** — «difference to your time» [Teams #2] | **5** — різниця від «дому» на кожному рядку [WTBuddy #1] | **2** — тільки другий пояс у сітці [GCal #2] | **1** — не підтверджено [Slack #4] |
+| К3 Контекст доби | **5** — день/ніч, «would wake somebody up» [WClock #1] | **4** — робочі години в поясі глядача [Teams #1] | **3** — робочі години офіційно не згадано [WTBuddy #1] | **4** — робочі години видно іншим [GCal #1] | **4** — тиша і значок паузи [Slack #2] |
+| К4 Коли зручно обом | **5** — Make a Plan, Time Overlap [WClock #1] | **3** — видно робочі години, вікно не пропонує [Teams #1] | **5** — підбір годин протягуванням [WTBuddy #1] | **4** — запрошення в часі кожного [GCal #2] | **1** — немає |
+| К5 Поза застосунком | **5** — домашній екран, екран блокування, StandBy, Watch [WClock #1] | **1** — немає | **3** — два віджети [WTBuddy #1] | **1** — для часу іншої людини немає | **1** — немає |
+| К6 Приватність | **4** — міста додають вручну, чужого місця не знає [WClock #1] | **2** — береться з календаря, приховати не можна; місце роботи на картці [Teams #1, Teams #2] | **4** — міста вручну [WTBuddy #1] | **3** — місце необов'язкове, але це місце [GCal #1] | **3** — пояс можна вручну, значок паузи бачать усі [Slack #1, Slack #2] |
+| К7 Зважає на час отримувача | **1** — це не засіб зв'язку | **5** — «send the message later» [Teams #3] | **1** — немає | **1** — немає | **4** — розклад тиші і обхід для термінового; доставку зранку дає сторонній Gator [Slack #2, Slack #3, Slack #5] |
+| К8 Автооновлення | **3** — очікувано, в описі явно немає (н/п) [WClock #1] | **3** — оновлюється, але із затримкою до 12 год і більше [Teams #1, Teams #2] | **5** — попередження про літній час за тиждень [WTBuddy #1] | **5** — «automatically adjust» [GCal #1] | **4** — «Set time zone automatically» [Slack #1] |
 | **Разом (з 40)** | **31** | **25** | **30** | **22** | **20** |
 
 **Що видно з таблиці:**
@@ -145,15 +145,15 @@
 
 | Код | Джерело |
 |---|---|
-| W1 | World Clock Time Zone Widget, App Store — https://apps.apple.com/us/app/world-clock-time-zone-widget/id912698955 |
-| MS1 | Microsoft Support, «Show your hybrid-work location, availability to meet, work hours, and more» — https://support.microsoft.com/en-us/topic/c861198d-f82e-41d7-88ec-c2e716be5ede |
-| MS2 | Office 365 for IT Pros, «Teams time zone in profile cards» (02.2022) — https://office365itpros.com/2022/02/21/teams-time-zone-profile-cards/ |
-| MS3 | Microsoft Support, «Schedule send suggestions in Teams chat» (Viva Insights) — https://support.microsoft.com/en-US/viva/insights/schedule-send-suggestions-in-teams-chat |
-| WTB1 | World Time Buddy, Features — https://www.worldtimebuddy.com/features |
-| G1 | Google Calendar Help, робочі години й місце роботи — https://support.google.com/calendar/answer/7638168 |
-| G2 | Google Calendar Help, часові пояси — https://support.google.com/calendar/answer/37064 |
-| S1 | Slack Help, часовий пояс — https://slack.com/help/articles/219889247 |
-| S2 | Slack Help, розклад сповіщень / пауза — https://slack.com/help/articles/214908388 |
-| S3 | Slack Help, сповіщення — https://slack.com/help/articles/204092246 |
-| S4 | Slack Blog, «Working with international teams in Slack» (2018) — https://slack.com/blog/collaboration/working-with-international-teams-in-slack |
-| S5 | Slack Marketplace, Gator — https://slack.com/marketplace/ANPGHD2F8-gator |
+| WClock #1 | World Clock Time Zone Widget, App Store — https://apps.apple.com/us/app/world-clock-time-zone-widget/id912698955 |
+| Teams #1 | Microsoft Support, «Show your hybrid-work location, availability to meet, work hours, and more» — https://support.microsoft.com/en-us/topic/c861198d-f82e-41d7-88ec-c2e716be5ede |
+| Teams #2 | Office 365 for IT Pros, «Teams time zone in profile cards» (02.2022) — https://office365itpros.com/2022/02/21/teams-time-zone-profile-cards/ |
+| Teams #3 | Microsoft Support, «Schedule send suggestions in Teams chat» (Viva Insights) — https://support.microsoft.com/en-US/viva/insights/schedule-send-suggestions-in-teams-chat |
+| WTBuddy #1 | World Time Buddy, Features — https://www.worldtimebuddy.com/features |
+| GCal #1 | Google Calendar Help, робочі години й місце роботи — https://support.google.com/calendar/answer/7638168 |
+| GCal #2 | Google Calendar Help, часові пояси — https://support.google.com/calendar/answer/37064 |
+| Slack #1 | Slack Help, часовий пояс — https://slack.com/help/articles/219889247 |
+| Slack #2 | Slack Help, розклад сповіщень / пауза — https://slack.com/help/articles/214908388 |
+| Slack #3 | Slack Help, сповіщення — https://slack.com/help/articles/204092246 |
+| Slack #4 | Slack Blog, «Working with international teams in Slack» (2018) — https://slack.com/blog/collaboration/working-with-international-teams-in-slack |
+| Slack #5 | Slack Marketplace, Gator — https://slack.com/marketplace/ANPGHD2F8-gator |

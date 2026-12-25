@@ -1,12 +1,12 @@
 # Персони · Up to Us
 
 > Реєстр персон проєкту (див. CLAUDE.md, «Імена»). Дата: 24 грудня 2026.
-> Зібрано зі спостережень С1–С12 і припущень 1–25 у [research/notes/people.md](research/notes/people.md). Джерела блоків — з [research/research.md](research/research.md): коди [P1], [L2]… ведуть до таблиці [«Джерела»](research/research.md#джерела), скрини лежать у [research/screens/](research/screens/).
+> Зібрано зі спостережень С1–С12 і припущень 1–25 у [research/notes/people.md](research/notes/people.md). Джерела блоків — з [research/research.md](research/research.md): коди [Paired #1], [Lovewick #2]… ведуть до таблиці [«Джерела»](research/research.md#джерела), скрини лежать у [research/screens/](research/screens/).
 
 ## Як читати
 
 - **Людей ділимо за поведінкою, а не за віком.** Усі четверо — з однієї аудиторії брифу: українці 18–35, яких розвели вимушені обставини (people.md, п. 1). Одна людина може поводитися як дві персони одразу. Наприклад, Катя (П1) поводилася б і як Марко (П3), якби між нею і партнером було 7 годин.
-- **Інтерв'ю не було.** У research.md від користувачів є лише **один** відгук [L2]. Решта — сторінки конкурентів: вони показують, як **продукти уявляють** людей. Тому більшість блоків — **гіпотези**. Де даних у research.md немає, стоїть **[?]**.
+- **Інтерв'ю не було.** У research.md від користувачів є лише **один** відгук [Lovewick #2]. Решта — сторінки конкурентів: вони показують, як **продукти уявляють** людей. Тому більшість блоків — **гіпотези**. Де даних у research.md немає, стоїть **[?]**.
 - **Дозібране після research.md.** 24.12.2026 ми зібрали 307 негативних відгуків App Store: [research/notes/appstore.md](research/notes/appstore.md), повні тексти — у [appstore-negative-reviews.csv](research/notes/appstore-negative-reviews.csv), код R… — номер рядка. Їх позначено **«дозібрано»**, щоб не плутати з джерелами research.md.
 - **Тригери довіри.** Для всіх персон вони про одне головне з брифу. Ключова задача — **краще розуміти партнера і вчасно приділяти увагу** (бриф, розділ 3). Робити це треба **без контролю і без розкриття зайвого** (бриф, розділ 7, принципи 3 і 5). «Заспокоює» — що підтримує довіру до цього, «насторожує» — що її ламає.
 
@@ -25,44 +25,44 @@
 
 **Контекст.** Людина в парі, яка першою шукає, як не віддалитися на відстані. Вона знаходить застосунок, встановлює його, запрошує партнера і, найімовірніше, платить (people.md, п. 8: платить той, хто запросив). Перші дні або тижні партнера в застосунку ще немає. Буває, що участь лишається нерівною надовго. Звідки приходить: з месенджера і відеодзвінків, бо спокійного застосунку для пар українською немає.
 - Джерела:
-  - research.md, розділ 1, вісь 5 і відмінність 3: українською є лише PillowTalk з ігровим тоном [T1], скрін [04-pillowtalk-appstore.png](research/screens/04-pillowtalk-appstore.png), і Flo з гендерованими текстами [F1, F4];
-  - патерн 2 «Друга людина має бути в застосунку» [P4, F2, H2];
+  - research.md, розділ 1, вісь 5 і відмінність 3: українською є лише PillowTalk з ігровим тоном [Pillow #1], скрін [04-pillowtalk-appstore.png](research/screens/04-pillowtalk-appstore.png), і Flo з гендерованими текстами [Flo #1, Flo #4];
+  - патерн 2 «Друга людина має бути в застосунку» [Paired #4, Flo #2, HowFeel #2];
   - висновок 5.
 - Що людина ініціює і платить — **гіпотеза**, [?]: у research.md про це даних немає.
 - Дозібрано: нерівна участь у парі на відстані — R15.
 
 **Jobs.**
 1. Зрозуміти, як партнер насправді почувається сьогодні, не перепитуючи щоразу в чаті.
-   - Джерело: research.md, розділ 3, «Обраний: чек-ін стану і потреб» [M1, H2, F3].
+   - Джерело: research.md, розділ 3, «Обраний: чек-ін стану і потреб» [Mobbin #1, HowFeel #2, Flo #3].
 2. Не забути маленьке, що партнер любить, і вчасно про це згадати.
-   - Джерело: Forget-me-nots у Lovewick — «що любить партнер» [L2], скрін [04-lovewick-appstore.png](research/screens/04-lovewick-appstore.png).
+   - Джерело: Forget-me-nots у Lovewick — «що любить партнер» [Lovewick #2], скрін [04-lovewick-appstore.png](research/screens/04-lovewick-appstore.png).
 3. Почати самій або самому і не чекати, поки партнер встановить застосунок.
-   - Джерело: research.md, висновок 5; Lovewick: партнер «doesn't have to be paired with you on the app» [L2].
+   - Джерело: research.md, висновок 5; Lovewick: партнер «doesn't have to be paired with you on the app» [Lovewick #2].
 4. Тримати спільні ритуали і відлік до зустрічі.
-   - Джерело: Lovewick — «Make Time Together», «22 days until our Anniversary trip!» [L1], скрін [04-lovewick-home.png](research/screens/04-lovewick-home.png).
+   - Джерело: Lovewick — «Make Time Together», «22 days until our Anniversary trip!» [Lovewick #1], скрін [04-lovewick-home.png](research/screens/04-lovewick-home.png).
 
 **Болі в теперішніх способах.**
 - **Застосунки для пар порожні без другої людини.** Зв'язку роблять кодом чи запрошенням, поки партнера немає — користі майже немає.
-  - Джерело: research.md, патерн 2 [P4, F2, H2]; висновок 5.
+  - Джерело: research.md, патерн 2 [Paired #4, Flo #2, HowFeel #2]; висновок 5.
 - **Питання дня однакове для всіх** і не знає, що з людиною сьогодні: «Question of the Day — the same one for couples everywhere».
-  - Джерело: [T1]; research.md, розділ 3, причина 1.
+  - Джерело: [Pillow #1]; research.md, розділ 3, причина 1.
 - **Безкоштовно — лише ліміт на день.**
-  - Джерело: [L2, T1]; research.md, патерн 1.
+  - Джерело: [Lovewick #2, Pillow #1]; research.md, патерн 1.
 - **Українською — лише ігровий або гендерований варіант.**
-  - Джерело: research.md, відмінність 3 [T1, F1, F4].
+  - Джерело: research.md, відмінність 3 [Pillow #1, Flo #1, Flo #4].
 - **У месенджері важливе губиться між побутовими повідомленнями** — **гіпотеза**, [?]: у research.md про месенджери як канал даних немає, є лише бриф, розділ 1.
 
 **Тригери довіри.**
 - Заспокоює:
-  - можна почати соло, без партнера в застосунку — [L2], research.md, висновок 5;
-  - видно, що саме побачить партнер, а нотатка лишається приватною — research.md, відмінність 1 і висновок 6 [F3], скрін [04-flo-partners-help-shared-data.png](research/screens/04-flo-partners-help-shared-data.png);
-  - «Stop sharing» будь-коли — [F3].
+  - можна почати соло, без партнера в застосунку — [Lovewick #2], research.md, висновок 5;
+  - видно, що саме побачить партнер, а нотатка лишається приватною — research.md, відмінність 1 і висновок 6 [Flo #3], скрін [04-flo-partners-help-shared-data.png](research/screens/04-flo-partners-help-shared-data.png);
+  - «Stop sharing» будь-коли — [Flo #3].
 - Насторожує:
-  - обмін за принципом «все або нічого» — research.md, відмінність 1 [P2, H2];
+  - обмін за принципом «все або нічого» — research.md, відмінність 1 [Paired #2, HowFeel #2];
   - дозібрано: примус запрошувати сторонніх (Agapé, 31 відгук, тема Т2), недовіра до «спільної підписки» (R10, R54), пейвол після звички (тема Т1).
 
 **Цитата.**
-- У research.md — [?]. Єдиний відгук там [L2] — про інше, див. П4 Андрій.
+- У research.md — [?]. Єдиний відгук там [Lovewick #2] — про інше, див. П4 Андрій.
 - Дозібрано, відгук App Store, Paired, 3★, R15:
   > «My boyfriend surprised me with this app and initiated it… We're long distance so it's been nice. Then he stopped being consistent and not answering things in a meaningful way. I have a 115 day streak and he has a 4 day streak.»
 
@@ -84,11 +84,11 @@
 
 **Болі в теперішніх способах.**
 - **Синхронні формати не працюють при нерегулярному зв'язку.** Розмова поруч чи по відео — це PillowTalk і Lovewick.
-  - Джерело: [T1, L2]; research.md, відмінність 2 і розділ 3, причина 2.
+  - Джерело: [Pillow #1, Lovewick #2]; research.md, відмінність 2 і розділ 3, причина 2.
 - **Ринок тримає людей щоденною дією.** Пропущений день — провал.
-  - Джерело: research.md, патерн 1 [P2, T1, M1]; висновок 8.
+  - Джерело: research.md, патерн 1 [Paired #2, Pillow #1, Mobbin #1]; висновок 8.
 - **Статуси і місце, які звичні в робочих інструментах, для пар військових небезпечні.**
-  - Джерело: research.md, «Що не спрацює» [S2, MS1, G1].
+  - Джерело: research.md, «Що не спрацює» [Slack #2, Teams #1, GCal #1].
 - Як така людина сьогодні справляється з мовчанням — [?].
 
 **Тригери довіри.**
@@ -96,8 +96,8 @@
   - немає геолокації, статусів «онлайн» і «прочитано» — research.md, «Що не спрацює»; розділ 3, «Не підходить»;
   - запис чекає партнера за будь-якої паузи — research.md, розділ 3, причина 2.
 - Насторожує:
-  - будь-яка згадка місця: місце роботи на картці людини [MS1, G1];
-  - значок паузи, який бачать інші, — «Other people will see a snooze icon next to your name» [S2];
+  - будь-яка згадка місця: місце роботи на картці людини [Teams #1, GCal #1];
+  - значок паузи, який бачать інші, — «Other people will see a snooze icon next to your name» [Slack #2];
   - серія, що згорає, — research.md, висновок 8, «дані не підтверджені».
 
 **Цитата.** [?] — ні в research.md, ні в дозібраних відгуках немає жодного слова від пар військових.
@@ -111,28 +111,28 @@
 
 **Jobs.**
 1. Перш ніж написати, знати, чи партнер зараз не спить.
-   - Джерело: «Every clock shows whether it's day or night for the person on the other end. So you know before you text.» [W1] — сторінка світового годинника, не застосунку для пар.
+   - Джерело: «Every clock shows whether it's day or night for the person on the other end. So you know before you text.» [WClock #1] — сторінка світового годинника, не застосунку для пар.
 2. Не розбудити партнера сповіщенням.
-   - Джерело: «would wake somebody up» [W1]; «send the message later» [MS3]; research.md, механізм 2.
+   - Джерело: «would wake somebody up» [WClock #1]; «send the message later» [Teams #3]; research.md, механізм 2.
 3. Знайти реальне спільне вікно для ритуалу і не пропустити перехід на літній час.
-   - Джерело: «DST warnings appear a week before the change» [WTB1]; research.md, механізм 3.
+   - Джерело: «DST warnings appear a week before the change» [WTBuddy #1]; research.md, механізм 3.
 
 **Болі в теперішніх способах.**
 - **Застосунки для пар не показують ні час партнера, ні різницю в годинах.** Відстань для них — лише маркетинг: «Stay close, even when you're miles apart».
-  - Джерело: [P4], скрін [04-paired-long-distance.png](research/screens/04-paired-long-distance.png); research.md, вісь 3 [P1–P4, L1–L2, T1, H1–H2, F1–F4].
+  - Джерело: [Paired #4], скрін [04-paired-long-distance.png](research/screens/04-paired-long-distance.png); research.md, вісь 3 [Paired #1–4, Lovewick #1–2, Pillow #1, HowFeel #1–2, Flo #1–4].
 - **Часовий пояс у застосунку буває неактуальним.** У Lovewick довелося додати «refresh your timezone».
-  - Джерело: [L2], історія версій.
+  - Джерело: [Lovewick #2], історія версій.
 - **Інструменти, які це вміють, — робочі або світові годинники, а не для пари.**
-  - Джерело: research.md, бенчмарк [W1, WTB1, MS2, G1, S2].
+  - Джерело: research.md, бенчмарк [WClock #1, WTBuddy #1, Teams #2, GCal #1, Slack #2].
 - Як часто такі пари справді пишуть у незручний час — [?] (people.md, п. 21 — гіпотеза).
 
 **Тригери довіри.**
 - Заспокоює:
-  - час партнера з контекстом доби: «У Соломії 01:10 · спить · між вами 7 годин» — research.md, механізм 1 [W1, WTB1];
+  - час партнера з контекстом доби: «У Соломії 01:10 · спить · між вами 7 годин» — research.md, механізм 1 [WClock #1, WTBuddy #1];
   - місто необов'язкове, геолокації немає — research.md, механізм 1;
-  - доставка о 8:00 за часом отримувача — research.md, механізм 2 [MS3, S2].
+  - доставка о 8:00 за часом отримувача — research.md, механізм 2 [Teams #3, Slack #2].
 - Насторожує:
-  - статус доступності, який бачить партнер, — «у парі значок "вимкнув сповіщення" читається як "мене ігнорують"» (research.md, «Що не спрацює» [S2]).
+  - статус доступності, який бачить партнер, — «у парі значок "вимкнув сповіщення" читається як "мене ігнорують"» (research.md, «Що не спрацює» [Slack #2]).
 
 **Цитата.**
 - Про часові пояси — [?]: ні в research.md, ні в 307 дозібраних відгуках немає жодного.
@@ -145,38 +145,38 @@
 
 **Контекст.** Людина приєдналася, бо її покликав партнер. Вона не проти, але сама не ініціює і не планує. Вона скоріше «дивиться», ніж веде записи. Коли щоденна дія перестає вписуватися в життя, вона тихо випадає.
 - Джерела:
-  - С4: роль «той, хто дивиться» — «a view-only version of your cycle calendar» [F3], скрін [04-flo-partners-help-shared-data.png](research/screens/04-flo-partners-help-shared-data.png);
-  - С10: ритуал перестає вписуватися [L2];
+  - С4: роль «той, хто дивиться» — «a view-only version of your cycle calendar» [Flo #3], скрін [04-flo-partners-help-shared-data.png](research/screens/04-flo-partners-help-shared-data.png);
+  - С10: ритуал перестає вписуватися [Lovewick #2];
   - research.md, вісь 4.
 - Дозібрано: R15, R54.
 
 **Jobs.**
 1. Підтримати партнера без ще одного щоденного обов'язку.
-   - Джерело: research.md, розділ 3, причина 2; [L2].
+   - Джерело: research.md, розділ 3, причина 2; [Lovewick #2].
 2. Зрозуміти, чого від неї чекають і що видно партнеру.
-   - Джерело: help-центр Flo: «What data will be shared with my partner» [F3]; С12.
+   - Джерело: help-центр Flo: «What data will be shared with my partner» [Flo #3]; С12.
 3. Знати, як партнер почувається, не ведучи записів самостійно.
-   - Джерело: Flo — «tailored daily insights» для партнера [F3].
+   - Джерело: Flo — «tailored daily insights» для партнера [Flo #3].
 
 **Болі в теперішніх способах.**
 - **Ритуал стає обов'язком.**
-  - Джерело: «I no longer feel inclined to put them into our nightly routine» [L2]; research.md, вісь 4.
+  - Джерело: «I no longer feel inclined to put them into our nightly routine» [Lovewick #2]; research.md, вісь 4.
 - **Щоб побачити відповідь партнера, треба спершу відповісти самому**: «Answer it to unlock your partner's response.»
-  - Джерело: [P2, P3], скрін [04-paired-appstore.png](research/screens/04-paired-appstore.png).
+  - Джерело: [Paired #2, Paired #3], скрін [04-paired-appstore.png](research/screens/04-paired-appstore.png).
 - **Того, хто дивиться, продукт уявляє чоловіком** — «videos just for him», «pay attention to how she's feeling».
-  - Джерело: [F1, F4], скрини [04-flo-partners-tour.png](research/screens/04-flo-partners-tour.png), [04-flo-appstore.png](research/screens/04-flo-appstore.png).
-- Чому саме люди випадають — [?]. Відгук [L2] причини не називає.
+  - Джерело: [Flo #1, Flo #4], скрини [04-flo-partners-tour.png](research/screens/04-flo-partners-tour.png), [04-flo-appstore.png](research/screens/04-flo-appstore.png).
+- Чому саме люди випадають — [?]. Відгук [Lovewick #2] причини не називає.
 
 **Тригери довіри.**
 - Заспокоює:
-  - видно, що саме ділиться, і можна «Stop sharing» будь-коли — [F3];
+  - видно, що саме ділиться, і можна «Stop sharing» будь-коли — [Flo #3];
   - асинхронно і без серій — research.md, розділ 3, причина 2.
 - Насторожує:
-  - щоденна норма і ліміт — research.md, патерн 1 [L2, T1];
+  - щоденна норма і ліміт — research.md, патерн 1 [Lovewick #2, Pillow #1];
   - дозібрано: порівняння серій у парі, «115 day streak and he has a 4 day streak» (R15); рахунок за підписку, яку людина не обирала (R54); інтимний текст у сповіщенні на екрані блокування (R49).
 
 **Цитата.**
-- Відгук App Store, Lovewick, з research.md [L2], скрін [04-lovewick-appstore.png](research/screens/04-lovewick-appstore.png):
+- Відгук App Store, Lovewick, з research.md [Lovewick #2], скрін [04-lovewick-appstore.png](research/screens/04-lovewick-appstore.png):
   > «I no longer feel inclined to put them into our nightly routine»
 - Дозібрано, Paired, 1★, R54:
   > «So my fiancé found the app so I added it… I add it for her not myself!»
@@ -186,7 +186,7 @@
 ## Чому primary — П1 Катя
 
 1. **Без П1 пари в застосунку немає.** Ринок вимагає, щоб друга людина була в застосунку, і саме П1 встановлює і кличе.
-   - Джерело: research.md, патерн 2 [P4, F2, H2].
+   - Джерело: research.md, патерн 2 [Paired #4, Flo #2, HowFeel #2].
    - Решта персон з'являються в застосунку через Катю: Андрій (П4) — прямо на запрошення, партнер Оксани (П2) часто не має часу і зв'язку встановити першим (people.md, п. 6, гіпотеза).
 2. **Ядро MVP — чек-ін стану і потреб, і веде його автор.** «Людина сама, коли їй потрібно, позначає настрій і потребу» — це поведінка П1.
    - Джерело: research.md, розділ 3.
