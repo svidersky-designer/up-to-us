@@ -53,6 +53,15 @@ window.NAV_TREE = [
       { title: "Валідація", path: "jtbd.html#validation" },
       { title: "Матриця", path: "jtbd.html#matrix" },
       { title: "Перевірка формулювань", path: "jtbd.html#check" }
+    ] },
+    { title: "Критика персон і JTBD", path: "research/personas-review.html", children: [
+      { title: "Як читати", path: "research/personas-review.html#how-to-read" },
+      { title: "Таблиця статусів", path: "research/personas-review.html#table" },
+      { title: "Підсумок", path: "research/personas-review.html#summary" },
+      { title: "Найризикованіше", path: "research/personas-review.html#risky" },
+      { title: "3 питання", path: "research/personas-review.html#questions" },
+      { title: "Суперечності", path: "research/personas-review.html#contradictions" },
+      { title: "Що відкривали в інтернеті", path: "research/personas-review.html#web" }
     ] }
   ] }
 ];
