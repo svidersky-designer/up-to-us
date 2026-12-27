@@ -62,6 +62,14 @@ window.NAV_TREE = [
       { title: "3 питання", path: "research/personas-review.html#questions" },
       { title: "Суперечності", path: "research/personas-review.html#contradictions" },
       { title: "Що відкривали в інтернеті", path: "research/personas-review.html#web" }
+    ] },
+    { title: "Утримання пари", path: "research/retention.html", children: [
+      { title: "Як читати", path: "research/retention.html#how-to-read" },
+      { title: "Що знайшли", path: "research/retention.html#findings" },
+      { title: "Життєвий цикл пари", path: "research/retention.html#lifecycle" },
+      { title: "Гіпотези Г10–Г24", path: "research/retention.html#hypotheses" },
+      { title: "Конфлікти з брифом", path: "research/retention.html#conflicts" },
+      { title: "Відкриті питання", path: "research/retention.html#open" }
     ] }
   ] }
 ];

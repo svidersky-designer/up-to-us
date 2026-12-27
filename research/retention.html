@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Утримання пари: ідеї, гіпотези, перевірка · Up to Us</title>
+  <link rel="stylesheet" href="../_nav/nav.css?v=3">
+  <script src="../_nav/nav.js?v=3" data-root="../" defer></script>
+  <style>
+    :root {
+      --bg: #0e0f11;
+      --surface: #16171a;
+      --surface-2: #1d1e22;
+      --line: #2a2b30;
+      --text: #e8e8ea;
+      --muted: #9b9ba3;
+      --faint: #6d6d75;
+      --accent: #e6b27e;
+      --yes: #8fcf9f;
+      --part: #e6c46e;
+      --no: #e48a8a;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: 1120px; margin: 0 auto; padding: 56px 40px 96px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header.hero { margin-bottom: 40px; }
+    .eyebrow { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); margin: 0 0 12px; }
+    h1 { font-size: 40px; line-height: 1.15; letter-spacing: -.02em; margin: 0 0 16px; font-weight: 650; }
+    h2 { font-size: 26px; letter-spacing: -.01em; margin: 0 0 8px; font-weight: 650; }
+    h3 { font-size: 17px; margin: 32px 0 12px; font-weight: 600; }
+    p { margin: 0 0 12px; }
+    .lead { font-size: 18px; color: var(--muted); max-width: 760px; }
+    .muted { color: var(--muted); }
+    .small { font-size: 13px; }
+
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; padding: 0; list-style: none; }
+    .toc a { display: block; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); font-size: 14px; }
+    .toc a:hover { border-color: var(--accent); text-decoration: none; }
+
+    section { padding: 48px 0; border-top: 1px solid var(--line); }
+    .num { color: var(--accent); font-variant-numeric: tabular-nums; margin-right: 10px; }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+    .card h4 { margin: 0 0 8px; font-size: 15px; font-weight: 600; }
+    .card p, .card ul { margin: 0; color: var(--muted); font-size: 14px; }
+    .card ul { padding-left: 18px; }
+    .card.accent { border-color: #4a3a2a; background: linear-gradient(180deg, #1d1a16, var(--surface)); }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); margin: 16px 0; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; }
+    th, td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    tr:last-child td { border-bottom: 0; }
+    thead th { background: var(--surface-2); font-weight: 600; font-size: 13px; color: var(--muted); white-space: nowrap; }
+    tbody th { background: var(--surface); font-weight: 600; width: 180px; }
+    td { color: #cfcfd4; }
+    .matrix td { min-width: 180px; }
+
+    .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 6px; margin-right: 4px; }
+    .tag.no { background: #3a1f22; color: var(--no); }
+    .tag.part { background: #3a3220; color: var(--part); }
+    .tag.yes { background: #1e3326; color: var(--yes); }
+    .tag.src-public { background: #1f2630; color: #9fc0e6; }
+    .tag.src-mobbin { background: #2b2236; color: #c6a6e6; }
+    .tag.src-own { background: #2a2a2a; color: var(--faint); }
+    .unconfirmed { color: var(--part); font-style: italic; }
+
+    a.src { font-size: 11px; font-weight: 600; color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; margin-left: 2px; white-space: nowrap; }
+    a.src:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
+
+    .score { display: flex; align-items: center; gap: 10px; }
+    .bar { flex: 1; height: 6px; background: var(--surface-2); border-radius: 3px; overflow: hidden; min-width: 80px; }
+    .bar i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+    .score b { font-variant-numeric: tabular-nums; width: 46px; }
+
+    ol.steps { padding-left: 20px; margin: 0; }
+    ol.steps li { margin-bottom: 14px; }
+    ol.steps li strong { color: var(--text); }
+
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin-top: 16px; }
+    figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    figure a { display: block; }
+    figure img { display: block; width: 100%; aspect-ratio: 1280 / 900; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); }
+    figcaption { padding: 10px 12px; font-size: 13px; color: var(--muted); }
+    figcaption b { color: var(--text); font-weight: 600; }
+
+    .note { border-left: 3px solid var(--accent); padding: 4px 0 4px 16px; color: var(--muted); margin: 16px 0; }
+
+    footer { color: var(--faint); font-size: 13px; padding-top: 32px; border-top: 1px solid var(--line); }
+
+    @media (max-width: 720px) {
+      main { padding: 32px 18px 64px; }
+      h1 { font-size: 30px; }
+      tbody th { width: auto; }
+    }
+
+    .obs { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; margin: 12px 0; }
+    .obs h4 { margin: 0 0 12px; font-size: 16px; font-weight: 600; line-height: 1.4; }
+    .obs h4 .id { color: var(--accent); margin-right: 8px; font-variant-numeric: tabular-nums; }
+    .obs ul { margin: 0; padding-left: 0; list-style: none; }
+    .obs li { padding: 8px 0; border-top: 1px solid var(--line); color: #cfcfd4; font-size: 14px; }
+    .obs li:first-child { border-top: 0; padding-top: 0; }
+    .ev { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 5px; margin-left: 6px; white-space: nowrap; }
+    .ev.review { background: #1e3326; color: var(--yes); }
+    .ev.page { background: #1f2630; color: #9fc0e6; }
+    .ev.shot { background: #2b2236; color: #c6a6e6; }
+    .unk { display: inline-block; font-weight: 700; color: var(--part); background: #3a3220; border-radius: 5px; padding: 0 6px; font-size: 12px; }
+    li.q-unknown { color: var(--muted); }
+    h3.cat { margin-top: 36px; color: var(--muted); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+    .unknown-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-top: 16px; }
+    .unknown-grid .card ul { list-style: none; padding: 0; }
+    .unknown-grid .card li { padding: 6px 0; border-top: 1px solid var(--line); }
+    .unknown-grid .card li:first-child { border-top: 0; }
+    .stat { font-size: 32px; font-weight: 650; color: var(--text); line-height: 1; margin-bottom: 6px; }
+    .kind { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 5px; white-space: nowrap; }
+    .kind.decision { background: #1e3326; color: var(--yes); }
+    .kind.assume { background: #3a3220; color: var(--part); }
+    .kind.collect { background: #1f2630; color: #9fc0e6; }
+    .assume-table td:nth-child(2) { min-width: 180px; }
+    .assume-table td:nth-child(3) { min-width: 280px; }
+  
+    .persona { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 28px 12px; margin: 24px 0; }
+    .persona.primary { border-color: #4a3a2a; background: linear-gradient(180deg, #1d1a16, var(--surface) 240px); }
+    .persona h2 { font-size: 32px; margin-bottom: 2px; }
+    .persona .behav { color: var(--muted); font-size: 17px; margin-bottom: 8px; }
+    .role { font-weight: 700; }
+    .role.primary { color: var(--accent); }
+    h3.block { color: var(--muted); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; margin: 24px 0 8px; }
+    section ul, section ol { padding-left: 20px; margin: 0 0 12px; color: #cfcfd4; }
+    section li { margin: 4px 0; }
+    blockquote { margin: 8px 0; padding: 10px 16px; border-left: 3px solid var(--accent); background: var(--surface-2); border-radius: 0 8px 8px 0; color: var(--text); font-style: italic; }
+    .who { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 24px 0 0; }
+    .who a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; color: var(--text); }
+    .who a:hover { border-color: var(--accent); text-decoration: none; }
+    .who b { font-size: 22px; display: block; }
+    .who span { color: var(--muted); font-size: 14px; }
+
+    .job { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px 8px; margin: 16px 0; }
+    .job h3 { margin: 0 0 10px; }
+    .job li { margin: 6px 0; }
+    td:first-child { white-space: nowrap; color: var(--faint); }
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="eyebrow">Up to Us · персони і JTBD · утримання · 27 грудня 2026</p>
+    <h1>Утримання пари: ідеї, гіпотези, перевірка</h1>
+    <p class="lead">Етап: Персони і JTBD. Дата: 27.12.2026.</p><p class="lead">Що це: відповіді на <a href="personas-review.html#questions">3 питання з критики персон</a>, ідеї автора, записані як гіпотези Г10–Г24, і сценарії життя пари в застосунку. Бриф, personas.md і jtbd.md не змінено. Де ідея суперечить брифу, це сказано в розділі «Конфлікти з брифом».</p><p class="lead">Нове джерело: <a href="https://github.com/svidersky-designer/up-to-us/blob/main/research/notes/appstore-all-reviews.csv">appstore-all-reviews.csv</a> — 2 892 відгуки App Store, <b>1–5★</b>, 9 магазинів (us, gb, ca, au, ua, pl, de, ie, nz), 5 застосунків: Paired 1 170, How We Feel 999, Agapé 653, Lovewick 64, PillowTalk 6. Дати 04.02.2020–25.12.2026. Код <b>V…</b> — номер рядка в цьому CSV (V0 — перший рядок даних). Коди <b>R…</b> — як і раніше, рядки <a href="https://github.com/svidersky-designer/up-to-us/blob/main/research/notes/appstore-negative-reviews.csv">appstore-negative-reviews.csv</a>.</p>
+    <p class="small muted">Джерело сторінки — <a href="https://github.com/svidersky-designer/up-to-us/blob/main/research/notes/08-retention.md">research/notes/08-retention.md</a>.</p>
+    <ul class="toc"><li><a href="#how-to-read">Як читати</a></li><li><a href="#findings">Що знайшли</a></li><li><a href="#lifecycle">Життєвий цикл пари</a></li><li><a href="#hypotheses">Гіпотези Г10–Г24</a></li><li><a href="#conflicts">Конфлікти з брифом</a></li><li><a href="#open">Відкриті питання</a></li></ul>
+  </header>
+<section id="how-to-read"><h2>Як читати</h2>
+<p><b>Статуси:</b></p>
+<ul>
+<li><span class="tag yes">Підтверджено</span> — є слова людей (V…, R…).</li>
+<li><span class="tag part">Гіпотеза</span> — є логіка або сусідні дані, прямих слів немає.</li>
+<li><span class="tag part">Ідея автора</span> — пропозиція Андрія з обговорення 27.12.2026. Джерела ще немає, саме це треба перевірити.</li>
+</ul>
+<p><b>Обмеження нової вибірки:</b></p>
+<ul>
+<li>RSS App Store віддає лише до 500 найновіших відгуків на магазин, тому старі відгуки є лише там, де їх мало (Lovewick — до 2024 року);</li>
+<li>4–5★ тепер є (у Paired 579 з 1 170), але люди, яким застосунок не потрібен, відгуків зазвичай не пишуть;</li>
+<li>українських відгуків майже немає: UA — 26, з них про пари — 12;</li>
+<li>кількості нижче — збіги за ключовими словами, без ручної розмітки кожного відгуку. Цитати перевірено вручну.</li>
+</ul>
+<p><b>Чого не вдалося відкрити:</b></p>
+<ul>
+<li><b>Threads, відповіді в тредах — доступ обмежений.</b> Без логіну видно лише сам пост і лічильники («Чоловіка мобілізували…» — 461 коментар, 71,2 тис. переглядів; «є тут військові…» — 114; «як ви підтримуєте свого коханого?» — 30; «Як ви втримуєте стосунки на відстані з військовим?» — 26; «що вам допомагало не сваритися…» — 4). Розширення Chrome із залогіненим Threads у цій сесії не було підключене. Посилання — у <a href="social.html#threads">07-social-listening</a>.</li>
+<li><b>Reddit (r/LongDistance, r/milspouse) — наш інструмент сайт не відкриває.</b> Даних з Reddit немає.</li>
+</ul>
+</section>
+<section id="findings"><h2>Що знайшли</h2>
+<h3 id="q1">Питання 1. Хто знаходить, хто користується, хто платить, хто йде першим</h3>
+<p><b>Хто знаходить.</b> Будь-хто з пари. Знаходять через соцмережі, рекламу й друзів:</p>
+<ul>
+<li>TikTok, Instagram, реклама: V386, V559, V568, V2610, V2815;</li>
+<li>порада друзів: V37, V2434;</li>
+<li>партнер приніс сам: «My girlfriend found Paired» (V1863), «My fiancé suggested» (V2251), «My wife suggested that we try Paired» (V2823).</li>
+</ul>
+<p>Скільки серед ініціаторів жінок і чоловіків — <b>дані не підтверджені</b>: вибірка не дає це порахувати.</p>
+<p><b>Хто йде першим.</b> Буває і той, хто приєднався, і той, хто запросив:</p>
+<div class="table-wrap"><table><thead><tr><th>Хто пішов</th><th>Відгуки</th><th>Що сталося</th></tr></thead><tbody><tr><td>Той, хто приєднався</td><td>V366, V69</td><td>V366: партнерка запросила й заплатила, він «only give one word answers and eventually just stopped altogether» через 2 тижні після оплати. V69: «my partner never answered the questions»</td></tr><tr><td>Той, хто запросив</td><td>R15 = V2429</td><td>Він запросив і випав, вона лишилася: 115 днів проти 4</td></tr><tr><td>Обоє разом, через зміну в застосунку</td><td>V1851, V1739, V2177, V2860, V1755</td><td>Платною зробили щоденне питання або прибрали чат, і пара пішла разом</td></tr><tr><td>Обоє разом, бо звикли й набридло</td><td>V2026, V414, V1938</td><td>«we stopped using it because the questions didn't help us anymore» (V2026); «more of a chore» (V1938)</td></tr><tr><td>Другий так і не прийшов</td><td>V1894, V130</td><td>V1894 скасувала підписку, бо партнер «would have to download the app as well», а це «unlikely»</td></tr></tbody></table></div>
+<p><b>Висновок:</b> <span class="tag yes">Підтверджено</span>, що «П1 тримає пару в русі» — не правило. Той, хто приєднався, випадає часто, але ініціатор теж. Найчастіше пари йдуть <b>разом</b>, коли застосунок забирає те, заради чого вони прийшли.</p>
+<p><b>Хто платить.</b> Платить той, хто ініціює оплату, і це не завжди той, хто запросив:</p>
+<ul>
+<li>«He bought us a year of it!» (V2718): запросив і заплатив він;</li>
+<li>«My partner paid for a premium so we both can enjoy» (V2350);</li>
+<li>партнерка заплатила, він пішов (V366): гроші платить той, хто лишається;</li>
+<li>рахунок прийшов тому, хто приєднався (R54 = V2577), і він злиться, бо не обирав.</li>
+</ul>
+<p>Найбільше злить, коли платять <b>обоє</b>:</p>
+<ul>
+<li>«Pricing is per person not per couple» (V2301);</li>
+<li>«We wont be using this app if we both need to subscribe» (V2032);</li>
+<li>«it'd be fairer if the subscription was per couple» (V1789);</li>
+<li>«Charged me twice for one account and also my boyfriend» (R10 = V2413).</li>
+</ul>
+<p>Одна пара планує «go halfies» (V1869). Ділити 50/50 в гіпотези не беремо: див. <a href="#g11">Г11</a>.</p>
+<p>Ще одна велика тема — злість на автосписання після пробного періоду (V1820, V1961, V2275, V2779). Тобто ризик — не тільки ціна, а й <b>несподіване</b> списання.</p>
+<h3 id="q2">Питання 2. Чому кидають щоденний формат</h3>
+<p>Причини за кількістю відгуків, від більшої до меншої:</p>
+<ol>
+<li><b>Безкоштовне скоротили або закрили.</b></li>
+<ul>
+<li>Paired, 2025–2026: 19 відгуків на 1–2★ про те, що щоденне питання стало платним, а серія згоріла через це. Серед них V1739, V1851, V2177, V2860: «Me and my wife had a streak of almost two years and then they changed it to needing to pay for one daily question… Deleting the app» (V1851).</li>
+<li>Lovewick, червень–липень 2024: 16 негативних відгуків R… про скорочення з 10 до 1 (R65). До червня 2024 у Lovewick — 64 відгуки, з них 56 на 4–5★. Хвалять питання (22 згадки), спогади (8) і відлік (2). Тобто формат працював, поки його не обмежили.</li>
+</ul>
+<li><b>Повтори і питання закінчились:</b></li>
+<ul>
+<li>«asked the same one more than 25 times and would reset your streak» (V2432);</li>
+<li>«questions began to get repetitive… similar but just asked in a different way» (V74);</li>
+<li>«questions about what kitchen utensil is essential» (V436).</li>
+</ul>
+<li><b>Серія згоріла</b> через збій, часовий пояс або платне відновлення: V226, V2442, V405, V2058, V2652.</li>
+<li><b>Прибрали функцію, заради якої були:</b> чат (V1755), цілі (Lovewick, R88 = V1676).</li>
+<li><b>Відчуття обов'язку — рідше, але є:</b></li>
+<ul>
+<li>«more of a chore» (V1938);</li>
+<li>«Doing it daily wasn't sustainable… wish there was an option to choose frequency» (V8);</li>
+<li>«being bullied by an app about whether you've done your daily questions» (V2169).</li>
+</ul>
+</ol>
+<p><b>Висновок:</b></p>
+<ul>
+<li>«Ритуал стає обов'язком» — <b>не головна</b> причина. Вона є, але після скупого безкоштовного ядра і повторів.</li>
+<li>Щоденне питання люди <b>цінують</b>: «Even the free version of one question a day, has brought us closer than before» (V2488).</li>
+</ul>
+<p><b>Серії: допомагають і ранять одночасно.</b></p>
+<ul>
+<li>71 відгук пар про серії, з них 47 — на 4–5★. Люди пишаються днями: «1203 days» (V2562), «just passed a 300 day streak» (V2434).</li>
+<li>Втрата серії болить дуже: «devastated to lose it» (V420), «makes me feel so guilty» (V383), «demoralising enough to make the user not want to use the app anymore» (V143).</li>
+<li>Голос за <b>командну серію</b>: «you can't gift a streak freeze to your partner or that you don't have a shared pool… Why does it not allow you to work together in keeping your streaks?» (V2844).</li>
+<li>Голос за вибір частоти: V8.</li>
+<li>Серії ламаються через часові пояси: V2442, V405, V104.</li>
+</ul>
+<h3 id="q3">Питання 3. Військові і велика різниця в часі</h3>
+<p><b>Пари військових у відгуках (США, Велика Британія)</b> здебільшого задоволені:</p>
+<ul>
+<li>«I'm active duty military serving overseas… We use the app everyday» (V315);</li>
+<li>«My husband is currently deployed… look forward to sharing something new with each other everyday» (V568);</li>
+<li>«while my partner has been deployed, really helps us connect» (V2220);</li>
+<li>V594, V1706, V2601, V2651.</li>
+</ul>
+<p>Негативний випадок — V366: партнер пішов у армію, перестав відповідати. Застосунок тут ні до чого.</p>
+<p><b>Немає зв'язку кілька днів:</b></p>
+<ul>
+<li>«Went out of the country and had limited service… asked for an extended freeze» (V2759): людині потрібна пауза, а не згоріла серія;</li>
+<li><b>асинхронність допомагає:</b> «Even if one partner answers everyday the other can still have a chance to answer them later» (V2488), «go in when we feel like it and leave a message when we have the time» (V35).</li>
+</ul>
+<p><b>Різниця в часі — переважно технічний біль:</b></p>
+<ul>
+<li>«keep getting the question that they had the day before» (V104);</li>
+<li>серія скидається, хоча обоє відповіли (V2442);</li>
+<li>«time difference can be challenging sometimes» (V202, UA).</li>
+</ul>
+<p>Бажання «знати до дзвінка, чи партнер спить» у відгуках <b>не знайдено — дані не підтверджені</b>. Це підтримує думку Андрія, що досить показати час і різницю (<a href="#g20">Г20</a>).</p>
+<p><b>Українські пари військових: дані не підтверджені.</b> Відгуків майже немає, а відповіді в Threads — доступ обмежений. Це найбільша дірка ресерчу.</p>
+</section>
+<section id="lifecycle"><h2>Життєвий цикл пари</h2>
+<p>Кейси Андрія — 1–3, решта знайдена у відгуках. Для кожного: що може втримати і що допоможе, коли людина вже думає піти.</p>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Кейс</th><th>Джерело</th><th>Що може запобігти</th><th>Що допоможе повернутися</th></tr></thead><tbody><tr><td>1</td><td>Запросив, другий не прийшов</td><td>V1894, V130</td><td>Соло-режим, корисний одному. Запрошення без обов'язку встановити зараз</td><td>Нагадування автору раз, без тиску: «Запрошення ще чекає»</td></tr><tr><td>2</td><td>Обоє прийшли, першим пішов той, хто запросив</td><td>R15 = V2429</td><td>Командна серія (<a href="#g14">Г14</a>), жодного «хто скільки» (<a href="#g23">Г23</a>)</td><td>Відповідь партнера чекає (принцип 6)</td></tr><tr><td>3</td><td>Обоє прийшли, пішов той, хто приєднався</td><td>V366, V69</td><td>Перший тиждень легкий для другого: питання на 1 хвилину</td><td>М'яке повернення після паузи</td></tr><tr><td>4</td><td>Пішли разом, бо застосунок забрав головне</td><td>V1851, V1739, V1755</td><td>Не забирати безкоштовне ядро. Не обнуляти накопичене через оплату</td><td>Лічильники, що не згоряють</td></tr><tr><td>5</td><td>Набридли повтори</td><td>V2432, V74</td><td>Ніколи не повторювати питання. Пара додає свої питання</td><td>Нова тема після паузи</td></tr><tr><td>6</td><td>Зустрілися наживо, зникли обоє</td><td>ідея автора</td><td>Ритуал «ми разом» зупиняє все на час зустрічі</td><td>Після паузи: «Як минула зустріч?» (<a href="#g13">Г13</a>)</td></tr><tr><td>7</td><td>З'їхалися назовсім</td><td>V2501 лишилися, V2173 повернулися</td><td>Нічого: продукт виконав роль (бриф, розділ 4)</td><td>—</td></tr><tr><td>8</td><td>Змінили телефон — злетіла зв'язка</td><td>V2346, V574, V1968</td><td>Зв'язка через акаунт, а не через пристрій</td><td>—</td></tr><tr><td>9</td><td>Розійшлися</td><td>бриф, розділ 6</td><td>Розв'язка без драм, спільне завантажити собі</td><td>—</td></tr><tr><td>10</td><td>Партнер помер</td><td>V2718</td><td>Архів спільного не видаляти автоматично</td><td>«It is a huge blessing to see HIS words» (V2718) — питання для брифу: правило «видалити через 30 днів» тут жорстоке</td></tr><tr><td>11</td><td>Один на службі без зв'язку</td><td>V2759, V315</td><td>Пауза без втрат, листи «Відкрий, коли…»</td><td>«Чекаю на тебе» — лише як знак від партнера, не від застосунку (<a href="#g14">Г14</a>)</td></tr><tr><td>12</td><td>Злість на оплату (автосписання, платять обоє)</td><td>V2301, V1961</td><td>Одна підписка на пару, чітко «ти не платиш»</td><td>—</td></tr></tbody></table></div>
+</section>
+<section id="hypotheses"><h2>Гіпотези Г10–Г24</h2>
+<h3 id="g10">Г10. Пару можна втримати, якщо помічати, хто з двох затих</h3>
+<p><b>Статус: Підтверджено частково.</b> Випадають обидві ролі (питання 1). Отже, сигнал «партнер давно не заходив» потрібен <b>тому, хто лишився</b>. Але він не має звучати як контроль: «Андрій давно не заходив» — це вже стеження. Краще — підказка самому собі: «Давно не було спільного. Запропонувати ритуал?».</p>
+<h3 id="g11">Г11. Платить один партнер, і бере це на себе</h3>
+<p><b>Статус: Ідея автора, Підтверджено частково</b> (V2718, V2350).</p>
+<ul>
+<li>Платить або той, хто запросив, або той, хто приєднався. Ділити 50/50 у гіпотези не беремо.</li>
+<li>Будь-хто може взяти ініціативу: «Я оплачу наступний місяць». Другий отримує нагадування раніше за списання.</li>
+<li>Емоційний ефект: запропонувати заплатити — знак інтересу, тобто ще один привід для близькості.</li>
+<li><b>Перевірити:</b> чи не стане «хто платить» новим приводом для докору. Протилежні голоси: V366 — «wasted $20», бо він пішов після оплати.</li>
+</ul>
+<h3 id="g12">Г12. Тижнева рефлексія</h3>
+<p><b>Статус: Ідея автора.</b></p>
+<ul>
+<li>Раз на тиждень: що я зробив для стосунків, скільки часу дав, чи міг дати більше, чи відчуваю, що час дають мені, що відчуваю щодо вчинків, що не сподобалось.</li>
+<li><b>Відкрите питання:</b> як зіставити підсумок із партнерським. Варіант без ШІ — показати поруч лише ті відповіді, які кожен вирішив показати. Варіант із ШІ — збіги і розбіжності (платне).</li>
+<li>Сусідні дані: «I especially like being able to anticipate each week's needs and ask for…» (V2426, Paired); «daily reflections… for self reflection» (V2592). Тобто тижневий ритм і саморефлексія комусь потрібні.</li>
+<li>Ризик: «чи міг дати більше» легко стає самодокором. Формулювання — через ННС, без оцінок.</li>
+</ul>
+<h3 id="g13">Г13. Пауза, бо ми разом</h3>
+<p><b>Статус: Ідея автора.</b></p>
+<ul>
+<li>Пара зникла на кілька днів — можливо, вони зустрілися.</li>
+<li>Після паузи — питання «Що сталося?». Варіант «Ми були разом» = застосунок спрацював. Це і метрика, і привід порадіти.</li>
+<li>Якщо зустріч стоїть у відліку, застосунок знає, що пара разом, і мовчить сам.</li>
+</ul>
+<h3 id="g14">Г14. Командна серія</h3>
+<p><b>Статус: Ідея автора, Підтверджено частково</b> (V2844, V383, V143, V2759).</p>
+<ul>
+<li>Серія спільна: якщо один пропустив, а другий ні, серія тримається, бо партнери підтримують одне одного.</li>
+<li>Скидання — без докору: «Так збіглося, нічого страшного».</li>
+<li>Військовий партнер фізично може не мати доступу. Це не брак інтересу, тому серія лише командна.</li>
+<li>Через ~2 дні відсутності — «Чекаю на тебе». <b>Обмеження:</b> це має бути знак, який <b>партнер</b> надсилає сам (одна кнопка), а не автоматичний текст від застосунку від його імені. Інакше це тиск.</li>
+<li>Мета — підбадьорювати одне одного і краще знати одне одного.</li>
+<li><b>Конфлікт з брифом</b>, див. нижче.</li>
+</ul>
+<h3 id="g15">Г15. Сповіщення в час, коли людина зазвичай відкриває застосунок</h3>
+<p><b>Статус: Ідея автора.</b></p>
+<ul>
+<li>Доставляти тоді, коли людина зазвичай заходить, а не в момент події.</li>
+<li>Ризик: ранкове повідомлення, прочитане в обід, може читатися як ігнор. Тому відправник бачить «доставимо Каті, коли вона зазвичай заходить», а не «прочитано» (статусів «прочитано» ми не робимо).</li>
+<li>Сусідні дані: «it'd be great to be able to set the range for those times. So I could avoid being notified when I'm asleep» (V1023, How We Feel).</li>
+</ul>
+<h3 id="g16">Г16. Партнер, який лише дивиться</h3>
+<p><b>Статус: Ідея автора.</b></p>
+<p>Кейси:</p>
+<ul>
+<li>один лише дивиться, нічого не заповнює;</li>
+<li>один заповнює і дивиться;</li>
+<li>один заповнює і ніколи не дивиться.</li>
+</ul>
+<p>Ідеї:</p>
+<ul>
+<li>Віджет перегляду — в обидва боки: кожен бачить чек-ін партнера, якщо той його показав.</li>
+<li>Перемикач «Показати партнеру» вимкнено — тоді чек-ін стає саморефлексією. Сповіщення й нагадування працюють далі.</li>
+<li><b>Відкритий кейс:</b> сповіщення й нагадування не працюють (вимкнені або людина їх ігнорує). Що тоді лишається? Віджет і м'яке повернення після паузи.</li>
+</ul>
+<p>Сусідні дані: «Even if one partner answers everyday the other can still have a chance to answer them later» (V2488).</p>
+<h3 id="g17">Г17. Інтимний текст під захистом</h3>
+<p><b>Статус: Ідея автора.</b></p>
+<ul>
+<li>На екрані блокування текст сховано: «Катя залишила послання».</li>
+<li>Дослівно — лише після PIN / Face ID.</li>
+<li>Послання можна запланувати на наступний день і додати фото.</li>
+<li>Попередження: еротичні фото — не для цього застосунку.</li>
+<li>Варіант Андрія — ШІ переказує сповіщення («Залишено послання з пристрастю»). <b>Конфлікт з брифом</b>, див. нижче.</li>
+<li>Сусідні дані: R49 — про текст сповіщення на екрані блокування, який бачать сторонні.</li>
+</ul>
+<h3 id="g18">Г18. «Слушний момент» не потрібен — люди самі розберуться</h3>
+<p><b>Статус: Ідея автора.</b></p>
+<ul>
+<li>Те, що партнер спить чи працює, не означає, що дзвонити не можна. Показати обидва часи й різницю, і все.</li>
+<li>Зібрати власні принципи пари («ми дзвонимо будь-коли», «уночі — тільки якщо терміново») і будувати персональні підказки на них.</li>
+<li><b>Питання:</b> скільки коштує персоналізація з ШІ — <b>дані не підтверджені</b>. Без ШІ принципи можна зберегти як просту анкету-чипи.</li>
+<li>Дані: бажання знати «до дзвінка» не знайдено (питання 3).</li>
+</ul>
+<h3 id="g19">Г19. Питання дня — не обов'язок, а спільний щоденник</h3>
+<p><b>Статус: Ідея автора, Підтверджено</b> (V2488, R65, V1851).</p>
+<ul>
+<li>Необов'язкове, для загального контексту, як щоденник, яким можна поділитися.</li>
+<li>Приклад формату відповіді: «він десь на 10 з 10, але не дарує квіти раз на місяць».</li>
+<li>Ризик №5 із критики: питання злять <b>конкретним змістом</b> (повтори, «kitchen utensil» V436), а не форматом.</li>
+<li><b>Уточнити в Андрія:</b> яку гру він мав на увазі («Миндессис 10»).</li>
+</ul>
+<h3 id="g20">Г20. Лише різниця в часі, без міста</h3>
+<p><b>Статус: Ідея автора.</b></p>
+<ul>
+<li>Місто чи країну людина може не хотіти вказувати.</li>
+<li>Питаємо «Котра у вас зараз година?» і зіставляємо з партнером. Місто — необов'язкове.</li>
+<li>Приклад: дружина військового в Києві, чоловік у Донецькій області — один часовий пояс, різниця 0. Застосунок не знає нічого, крім цього.</li>
+<li><b>Бэклог:</b> чи збирати IP для безпеки (захист акаунта) — відкрите питання. IP теж розкриває місце, тож це конфлікт із принципом 5.</li>
+</ul>
+<h3 id="g21">Г21. Соло-режим для саморефлексії, голосові нотатки</h3>
+<p><b>Статус: Ідея автора.</b></p>
+<ul>
+<li>Соло-режим — для саморефлексії: щоденник, чек-ін для себе.</li>
+<li>Голосові нотатки через ШІ (розшифровка) — у платній підписці.</li>
+<li>Сусідні дані: «Answering the questions honestly everyday has been giving me insight to myself» (V329, Agapé); How We Feel — 999 відгуків, 913 з них 4–5★: людям потрібна саморефлексія навіть без пари.</li>
+</ul>
+<h3 id="g22">Г22. Альбом — коли показувати</h3>
+<p><b>Статус: Ідея автора, Підтверджено</b> (R88 = V1676, V2372, V1658, V2229).</p>
+<ul>
+<li>Альбом лишаємо: це не кандидат на видалення.</li>
+<li>Питання — <b>коли</b> його показувати. Наприклад, коли партнер недоступний кілька днів: текст або фото зі спогадів.</li>
+<li>Дані: «we love watching our timeline grow… reminds us to take photos» (V2372); «the timeline of photos feels like a shrine to the relationship» (V1658); «re-living some of our happiest memories» (V2229).</li>
+<li>Обережно: фото-<b>питання</b> злять (V1778, V2804: «too much time to search through thousands of photos»). Фото — за бажанням, не як умова відповіді.</li>
+</ul>
+<h3 id="g23">Г23. Без змагання «хто більше вклав»</h3>
+<p><b>Статус: Ідея автора — пропоную зробити принципом продукту.</b></p>
+<ul>
+<li>Жодних маніпуляцій тим, хто більше вклав або частіше заходив. Кожен рухається у своєму темпі.</li>
+<li>Мета — відчувати, що ми важливі одне для одного, а не змагатися.</li>
+<li>Дані за: R15 = V2429 «I have a 115 day streak and he has a 4 day streak… builds more complacency».</li>
+<li>Дані проти: частині пар змагання подобається — «a bit of a competition to see who can build the longest streak» (V534), «a little competition between us» (V2144). Тому — не забороняти гру, а не <b>показувати порівняння</b> за замовчуванням.</li>
+</ul>
+<h3 id="g24">Г24. Вік аудиторії — не лише 18–35</h3>
+<p><b>Статус: Ідея автора.</b></p>
+<ul>
+<li>Ймовірно, аудиторія ширша. У відгуках є пари з 20+ роками шлюбу: V2598 («married for 23 years… overseas for work for five weeks»), V2823 («After 27 years of marriage»), V2641.</li>
+<li>Андрій сумнівається, що старших буде більше, ніж до 30. <b>Дані не підтверджені.</b></li>
+<li>Як перевірити:</li>
+<ul>
+<li>вік в опитуванні аудиторії;</li>
+<li>вікові дані App Store Connect після релізу;</li>
+<li>у відгуках вік не пишуть — лише стаж стосунків.</li>
+</ul>
+<li>Сусіднє: перевірити, скільки пари були разом до відстані.</li>
+</ul>
+</section>
+<section id="conflicts"><h2>Конфлікти з брифом</h2>
+<p>Нічого в брифі не змінено. Рішення — за Андрієм.</p>
+<div class="table-wrap"><table><thead><tr><th>Ідея</th><th>Що каже бриф</th><th>Конфлікт</th><th>Пропозиція</th></tr></thead><tbody><tr><td>Командна серія (Г14)</td><td>Принцип 6: «Ніяких серій, що згорають»</td><td>Серія — це лічильник, що може обнулитися</td><td>Командний лічильник, що <b>ставиться на паузу</b>, а не згоряє. Або «тижні разом» замість днів — тоді пропуск дня нічого не ламає</td></tr><tr><td>«Чекаю на тебе» через 2 дні (Г14)</td><td>Принцип 6: без тиску; «М'яке повернення без "ви пропустили 5 днів"»</td><td>Автоматичне «чекаю» від застосунку — тиск і докір</td><td>Лише знак, який партнер сам надсилає однією кнопкою</td></tr><tr><td>ШІ переказує інтимне сповіщення (Г17)</td><td>«Свідомо НЕ робимо»: ШІ, який переформульовує повідомлення</td><td>ШІ переписує слова людини</td><td>Шаблонне сповіщення без ШІ: «Катя залишила послання» — дешевше і приватніше: текст нікуди не йде</td></tr><tr><td>Послання з фото на завтра (Г17)</td><td>«Свідомо НЕ робимо»: месенджер</td><td>Відкладене послання з фото схоже на чат</td><td>Як «Відкрий, коли…»: одне послання, без відповіді в застосунку</td></tr><tr><td>Сповіщення в звичний час (Г15)</td><td>Принцип 6: ≤3 на день, не вночі</td><td>Конфлікту немає, якщо ліміт той самий</td><td>—</td></tr><tr><td>Архів після смерті партнера (кейс 10)</td><td>Розділ 6: спільне видаляється через 30 днів</td><td>30 днів може бути жорстоко</td><td>Відкрите питання</td></tr><tr><td>IP для безпеки (Г20)</td><td>Принцип 5, «геолокації немає»</td><td>IP розкриває приблизне місце</td><td>Відкрите питання в бэклог</td></tr></tbody></table></div>
+</section>
+<section id="open"><h2>Відкриті питання</h2>
+<ul>
+<li>«Миндессис 10» — що це за гра?</li>
+<li>Як зіставити тижневу рефлексію з партнерською без ШІ (Г12)?</li>
+<li>Скільки коштує персоналізація з ШІ (Г18, Г12) — <b>дані не підтверджені</b>.</li>
+<li>Чи збирати IP для безпеки (Г20).</li>
+<li>Що робити зі спільним архівом, якщо партнер помер (кейс 10).</li>
+<li>Українські пари військових: прочитати відповіді в Threads, коли буде підключено Chrome із логіном.</li>
+</ul>
+</section>
+</main>
+</body>
+</html>
