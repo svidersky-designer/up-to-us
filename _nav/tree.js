@@ -68,6 +68,7 @@ window.NAV_TREE = [
       { title: "Що знайшли", path: "research/retention.html#findings" },
       { title: "Життєвий цикл пари", path: "research/retention.html#lifecycle" },
       { title: "Гіпотези Г10–Г24", path: "research/retention.html#hypotheses" },
+      { title: "Рішення 27.12", path: "research/retention.html#decisions" },
       { title: "Конфлікти з брифом", path: "research/retention.html#conflicts" },
       { title: "Відкриті питання", path: "research/retention.html#open" }
     ] }
