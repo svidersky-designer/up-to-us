@@ -88,6 +88,14 @@ window.NAV_TREE = [
       { title: "Навігація", path: "sitemap.html#navigation" },
       { title: "Чого не вистачає", path: "sitemap.html#gaps" },
       { title: "Архів", path: "sitemap.html#archive" }
+    ] },
+    { title: "User flows", path: "flows.html", children: [
+      { title: "Чому ці flows", path: "flows.html#why" },
+      { title: "Main job", path: "flows.html#main-job" },
+      { title: "Почати, не чекаючи партнера", path: "flows.html#start-solo" },
+      { title: "Сказати прямо, що мені потрібно", path: "flows.html#say-directly" },
+      { title: "Знайти спільний час і чекати зустрічі", path: "flows.html#meeting" },
+      { title: "Чого не вистачає", path: "flows.html#gaps" }
     ] }
   ] }
 ];

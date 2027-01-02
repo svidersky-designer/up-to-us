@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User flows · Up to Us</title>
+  <link rel="stylesheet" href="_nav/nav.css?v=3">
+  <script src="_nav/nav.js?v=3" data-root="./" defer></script>
+  <style>
+    :root {
+      --bg: #0e0f11;
+      --surface: #16171a;
+      --surface-2: #1d1e22;
+      --line: #2a2b30;
+      --text: #e8e8ea;
+      --muted: #9b9ba3;
+      --faint: #6d6d75;
+      --accent: #e6b27e;
+      --yes: #8fcf9f;
+      --part: #e6c46e;
+      --no: #e48a8a;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: 1120px; margin: 0 auto; padding: 56px 40px 96px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header.hero { margin-bottom: 40px; }
+    .eyebrow { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); margin: 0 0 12px; }
+    h1 { font-size: 40px; line-height: 1.15; letter-spacing: -.02em; margin: 0 0 16px; font-weight: 650; }
+    h2 { font-size: 26px; letter-spacing: -.01em; margin: 0 0 8px; font-weight: 650; }
+    h3 { font-size: 17px; margin: 32px 0 12px; font-weight: 600; }
+    p { margin: 0 0 12px; }
+    .lead { font-size: 18px; color: var(--muted); max-width: 760px; }
+    .muted { color: var(--muted); }
+    .small { font-size: 13px; }
+
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; padding: 0; list-style: none; }
+    .toc a { display: block; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); font-size: 14px; }
+    .toc a:hover { border-color: var(--accent); text-decoration: none; }
+
+    section { padding: 48px 0; border-top: 1px solid var(--line); }
+    .num { color: var(--accent); font-variant-numeric: tabular-nums; margin-right: 10px; }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+    .card h4 { margin: 0 0 8px; font-size: 15px; font-weight: 600; }
+    .card p, .card ul { margin: 0; color: var(--muted); font-size: 14px; }
+    .card ul { padding-left: 18px; }
+    .card.accent { border-color: #4a3a2a; background: linear-gradient(180deg, #1d1a16, var(--surface)); }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); margin: 16px 0; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; }
+    th, td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    tr:last-child td { border-bottom: 0; }
+    thead th { background: var(--surface-2); font-weight: 600; font-size: 13px; color: var(--muted); white-space: nowrap; }
+    tbody th { background: var(--surface); font-weight: 600; width: 180px; }
+    td { color: #cfcfd4; }
+    .matrix td { min-width: 180px; }
+
+    .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 6px; margin-right: 4px; }
+    .tag.no { background: #3a1f22; color: var(--no); }
+    .tag.part { background: #3a3220; color: var(--part); }
+    .tag.yes { background: #1e3326; color: var(--yes); }
+    .tag.src-public { background: #1f2630; color: #9fc0e6; }
+    .tag.src-mobbin { background: #2b2236; color: #c6a6e6; }
+    .tag.src-own { background: #2a2a2a; color: var(--faint); }
+    .unconfirmed { color: var(--part); font-style: italic; }
+
+    a.src { font-size: 11px; font-weight: 600; color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; margin-left: 2px; white-space: nowrap; }
+    a.src:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
+
+    .score { display: flex; align-items: center; gap: 10px; }
+    .bar { flex: 1; height: 6px; background: var(--surface-2); border-radius: 3px; overflow: hidden; min-width: 80px; }
+    .bar i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+    .score b { font-variant-numeric: tabular-nums; width: 46px; }
+
+    ol.steps { padding-left: 20px; margin: 0; }
+    ol.steps li { margin-bottom: 14px; }
+    ol.steps li strong { color: var(--text); }
+
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin-top: 16px; }
+    figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    figure a { display: block; }
+    figure img { display: block; width: 100%; aspect-ratio: 1280 / 900; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); }
+    figcaption { padding: 10px 12px; font-size: 13px; color: var(--muted); }
+    figcaption b { color: var(--text); font-weight: 600; }
+
+    .note { border-left: 3px solid var(--accent); padding: 4px 0 4px 16px; color: var(--muted); margin: 16px 0; }
+
+    footer { color: var(--faint); font-size: 13px; padding-top: 32px; border-top: 1px solid var(--line); }
+
+    @media (max-width: 720px) {
+      main { padding: 32px 18px 64px; }
+      h1 { font-size: 30px; }
+      tbody th { width: auto; }
+    }
+
+    .obs { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; margin: 12px 0; }
+    .obs h4 { margin: 0 0 12px; font-size: 16px; font-weight: 600; line-height: 1.4; }
+    .obs h4 .id { color: var(--accent); margin-right: 8px; font-variant-numeric: tabular-nums; }
+    .obs ul { margin: 0; padding-left: 0; list-style: none; }
+    .obs li { padding: 8px 0; border-top: 1px solid var(--line); color: #cfcfd4; font-size: 14px; }
+    .obs li:first-child { border-top: 0; padding-top: 0; }
+    .ev { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 5px; margin-left: 6px; white-space: nowrap; }
+    .ev.review { background: #1e3326; color: var(--yes); }
+    .ev.page { background: #1f2630; color: #9fc0e6; }
+    .ev.shot { background: #2b2236; color: #c6a6e6; }
+    .unk { display: inline-block; font-weight: 700; color: var(--part); background: #3a3220; border-radius: 5px; padding: 0 6px; font-size: 12px; }
+    li.q-unknown { color: var(--muted); }
+    h3.cat { margin-top: 36px; color: var(--muted); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+    .unknown-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-top: 16px; }
+    .unknown-grid .card ul { list-style: none; padding: 0; }
+    .unknown-grid .card li { padding: 6px 0; border-top: 1px solid var(--line); }
+    .unknown-grid .card li:first-child { border-top: 0; }
+    .stat { font-size: 32px; font-weight: 650; color: var(--text); line-height: 1; margin-bottom: 6px; }
+    .kind { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 5px; white-space: nowrap; }
+    .kind.decision { background: #1e3326; color: var(--yes); }
+    .kind.assume { background: #3a3220; color: var(--part); }
+    .kind.collect { background: #1f2630; color: #9fc0e6; }
+    .assume-table td:nth-child(2) { min-width: 180px; }
+    .assume-table td:nth-child(3) { min-width: 280px; }
+  
+    .persona { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 28px 12px; margin: 24px 0; }
+    .persona.primary { border-color: #4a3a2a; background: linear-gradient(180deg, #1d1a16, var(--surface) 240px); }
+    .persona h2 { font-size: 32px; margin-bottom: 2px; }
+    .persona .behav { color: var(--muted); font-size: 17px; margin-bottom: 8px; }
+    .role { font-weight: 700; }
+    .role.primary { color: var(--accent); }
+    h3.block { color: var(--muted); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; margin: 24px 0 8px; }
+    section ul, section ol { padding-left: 20px; margin: 0 0 12px; color: #cfcfd4; }
+    section li { margin: 4px 0; }
+    blockquote { margin: 8px 0; padding: 10px 16px; border-left: 3px solid var(--accent); background: var(--surface-2); border-radius: 0 8px 8px 0; color: var(--text); font-style: italic; }
+    .who { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 24px 0 0; }
+    .who a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; color: var(--text); }
+    .who a:hover { border-color: var(--accent); text-decoration: none; }
+    .who b { font-size: 22px; display: block; }
+    .who span { color: var(--muted); font-size: 14px; }
+
+    .job { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px 8px; margin: 16px 0; }
+    .job.main { border-color: #4a3a2a; background: linear-gradient(180deg, #1d1a16, var(--surface) 200px); }
+    .job h3 { margin: 0 0 10px; }
+    p.stmt { font-size: 18px; line-height: 1.5; color: var(--text); }
+    .job.main p.stmt { font-size: 21px; }
+
+    pre.mermaid { background: #fff; border: 1px solid #e4e4e7; border-radius: 12px; padding: 16px; overflow-x: auto; text-align: center; }
+    code { font-family: ui-monospace, monospace; font-size: 12.5px; }
+  </style>
+  <link rel="stylesheet" href="_nav/docs.css?v=1">
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'neutral', flowchart: { useMaxWidth: false } });
+  </script>
+</head>
+<body>
+<main>
+<header class="hero"><p class="eyebrow">Урок 3 · Інформаційна архітектура</p><h1>User flows</h1>
+<p class="lead">Чернетка 2.01.2027. Flows намальовано для <a href="personas.html#p1">П1 Каті</a> (primary) у її обставинах: Варшава, Андрій у Києві, між ними 1 година; перші дні чи тижні Андрія в застосунку ще немає; участь буває нерівною; Катя приходить з месенджера і відеодзвінків. Екрани — з реєстру <a href="sitemap.html#screen-list">sitemap.md</a>, jobs — з <a href="jtbd.html">jtbd.md</a>. Інтерв'ю не було: flows — <b>припущення</b>, дані не підтверджені на людях.</p>
+<ul class="toc"><li><a href="#how-to-read">Як читати</a></li><li><a href="#why">Чому ці flows</a></li><li><a href="#main-job">Main job</a></li><li><a href="#start-solo">Почати, не чекаючи партнера</a></li><li><a href="#say-directly">Сказати прямо, що мені потрібно</a></li><li><a href="#meeting">Знайти спільний час і чекати зустрічі</a></li><li><a href="#gaps">Чого не вистачає</a></li></ul></header>
+<section id="how-to-read"><h2>Як читати</h2>
+<ul><li><b><code>[файл · Екран]</code></b> — екран із реєстру sitemap.md. Нових екранів не з'явилося: усі вузли-екрани вже є в реєстрі.</li><li><b><code>{питання?}</code></b> — розвилка з гілками «так» / «ні». Вона стоїть там, де дані можуть не прийти, введення може бути хибним або дія може не пройти.</li><li><b><code>("стан: …")</code></b> — стан екрана, а не окремий екран: <b>empty</b> — даних ще немає, <b>error</b> — хибне введення або збій дії чи зовнішнього сервісу, <b>loading</b> — очікування розрахунку чи відповіді. Стани тут окремими вузлами, щоб було видно, куди людина потрапляє.</li><li><b><code>[/…/]</code></b> — системна поверхня iOS або інший застосунок: меню «Поділитися», месенджер, App Store. Це не екрани Up to Us.</li><li><b><code>(["✓ …"])</code></b> — успіх: job закрито. <b><code>(["✕ …"])</code></b> — тупик: людина може тут застрягти.</li><li>Після кожної схеми словами — список розвилок і станів.</li></ul>
+</section>
+<section id="why"><h2>Чому ці flows</h2>
+<p><b>Main job</b> — повністю, від today.html до моменту, коли Катя знає, як Андрій, і вчасно щось для нього зробила.</p>
+<p><b>Related jobs — три з шести.</b> Обрано найчастіший і два найризикованіші:</p>
+<ol><li><b><a href="#start-solo">Почати, не чекаючи партнера</a></b> — <b>найризикованіший</b>. Це перший досвід Каті: перші дні чи тижні вона сама. Застосунки для пар без другої людини майже порожні — research.md, патерн 2 [Paired #4, Flo #2, HowFeel #2]. Тут найбільше збоїв, на які Катя не впливає: посилання діє 7 днів, не більше 3 нових на день, Андрій може не прийти або не мати iPhone. Якщо цей flow зламається, до main job Катя не дійде.</li><li><b><a href="#say-directly">Сказати прямо, що мені потрібно</a></b> — <b>найчастіший</b>: чек-ін щодня. Висновок матриці в jtbd.md: чек-ін — ядро MVP, він виконує і «Як партнер сьогодні», і «Сказати прямо». Ризик — приватність: перемикач «Показати партнеру», приватна нотатка, платний інсайт з ШІ і зовнішній сервіс ШІ, який може не відповісти.</li><li><b><a href="#meeting">Знайти спільний час і чекати зустрічі</a></b> — <b>найкраще підтверджений</b>: 7 пар називають відому дату зустрічі головною опорою (jtbd.md, З1). Для П1 Каті оцінка 3 з 3. Тут найбільше хибного введення: дата, яка минула, час ритуалу, який у партнера припадає на ніч, лист-сюрприз, який ще не відкрили.</li></ol>
+<p><b>Чого не малюємо окремо.</b></p>
+<ul><li>«Зрозуміти, як партнер сьогодні» і «Звертатися в слушний момент» — це кроки main job на today.html, за 0 кліків (<a href="sitemap.html#depth">sitemap.md, «Глибина до main job»</a>). Окремі схеми повторили б main job.</li><li>«Пам'ятати, що партнерові приємно» має одне джерело, і це сторінка продукту [Lovewick #2]. Job посилено лише частково. Малюємо, коли з'являться дані.</li></ul>
+</section>
+<section id="main-job"><h2>Main job</h2>
+<p><b>Коли ми з партнером живемо в різних містах чи країнах, я хочу розуміти, як партнер насправді живе й почувається, і вчасно бути поруч, щоб фізична відстань не ставала відстанню між нами.</b> — <a href="jtbd.html#main">jtbd.md</a></p>
+<p>Катя між робочими дзвінками відкриває застосунок: хоче зрозуміти, як Андрій, і чи зручно йому зараз написати. Job закрито, коли Катя знає, як Андрій, і вчасно щось для нього зробила — написала в месенджері, коли йому зручно, або лишила лист, який прийде, коли він прокинеться.</p>
+<pre class="mermaid">
+flowchart TD
+  A0(["Катя відкриває Up to Us між дзвінками"]) --&gt; L1("loading: today.html збирає стан пари")
+  L1 --&gt; N1{"Дані з сервера прийшли?"}
+  N1 --&gt;|ні| E1("error: немає зв'язку. Час Андрія і відлік видно, бо рахуються на телефоні. Чек-ін — останній збережений, з часом оновлення")
+  E1 --&gt; R1{"Повторна спроба вдалася?"}
+  R1 --&gt;|ні| D1(["✕ Катя бачить лише час Андрія і вчорашній стан — по новини йде в месенджер"])
+  R1 --&gt;|так| P1
+  N1 --&gt;|так| P1{"Андрій уже в застосунку?"}
+  P1 --&gt;|ні| S1("empty, соло: Андрія ще немає — картка «Покликати Андрія»")
+  S1 --&gt; INV["invite.html · Покликати партнера"]
+  INV --&gt; F1(["далі — flow «Почати, не чекаючи партнера»"])
+  P1 --&gt;|так| T1["today.html · Сьогодні — шапка «Ми»: час Андрія, між вами 1 година, відлік до зустрічі, скільки разом"]
+  T1 --&gt; C1{"Андрій сьогодні зробив чек-ін і показав його?"}
+  C1 --&gt;|так| C2("стан: «Андрію сьогодні 4 з 10. Потрібно: тиша і підтримка»")
+  C1 --&gt;|ні, ще не зробив| C3("empty: «Андрій сьогодні ще не відмітився»")
+  C1 --&gt;|ні, не показав| C4("стан: чек-ін є, але Андрій його не показав — без змісту")
+  C3 --&gt; W1{"Андрій не відмічається вже кілька днів?"}
+  W1 --&gt;|так| D2(["✕ Стан Андрія видно лише з месенджера. Застосунок не тисне на Андрія і не пише від його імені"])
+  W1 --&gt;|ні| G1
+  C2 --&gt; G1{"Є м'який сигнал або підказка уваги?"}
+  C4 --&gt; G1
+  G1 --&gt;|так| G2("стан: «Андрію сьогодні непросто — знайди час поговорити» або «Надішли Андрію пачку паличок»")
+  G1 --&gt;|ні| G3("empty: карток сигналу і підказки немає — порожнє не показуємо")
+  G2 --&gt; K1
+  G3 --&gt; K1{"За часом Андрія зараз зручно звернутися?"}
+  K1 --&gt;|так| M1[/"Месенджер: Катя пише або дзвонить"/]
+  M1 --&gt; OK1(["✓ Катя звернулася вчасно і знаючи, як Андрій"])
+  K1 --&gt;|ні, у нього ніч або робота| LN["letter-new.html · Написати лист «Відкрий, коли…»"]
+  LN --&gt; V1{"У листі є зміст і час доставки?"}
+  V1 --&gt;|ні| EV("error: «Напиши хоч кілька слів» або «Обери, коли лист прийде»")
+  EV --&gt; LN
+  V1 --&gt;|так| LS("loading: надсилаємо лист")
+  LS --&gt; V2{"Лист надіслано?"}
+  V2 --&gt;|ні| EL("error: не вдалося надіслати — лист збережено чернеткою")
+  EL --&gt; R2{"Повторна спроба вдалася?"}
+  R2 --&gt;|так| OK2
+  R2 --&gt;|ні| D3(["✕ Лист лежить чернеткою і до Андрія не дійшов"])
+  V2 --&gt;|так| OK2(["✓ «Надіслано»: лист прийде о 8:00 за київським часом, коли Андрій прокинеться"])
+</pre>
+<p><b>Розвилки.</b></p>
+<ul><li><b>Дані з сервера прийшли?</b> — стан пари приходить із сервера, і його може не бути.</li><li><b>Повторна спроба вдалася?</b> (двічі: стан пари і лист) — повторна спроба після збою.</li><li><b>Андрій уже в застосунку?</b> — у перші дні чи тижні Андрія ще немає (personas.md, П1).</li><li><b>Андрій сьогодні зробив чек-ін і показав його?</b> — три гілки: показав, ще не зробив, вирішив не показувати.</li><li><b>Андрій не відмічається вже кілька днів?</b> — участь буває нерівною (R15).</li><li><b>Є м'який сигнал або підказка уваги?</b> — сигнал залежить від згоди Андрія і підписки, підказка — від того, що Катя заповнила в likes.html.</li><li><b>За часом Андрія зараз зручно звернутися?</b> — між ними 1 година. Час рахуємо з часового поясу, а не з геолокації.</li><li><b>У листі є зміст і час доставки?</b> — перевірка введення.</li><li><b>Лист надіслано?</b> — дія може не пройти.</li></ul>
+<p><b>Стани.</b></p>
+<ul><li><b>loading:</b> today.html збирає стан пари; лист надсилається.</li><li><b>empty:</b> соло, Андрія ще немає; Андрій ще не відмітився; карток сигналу і підказки немає.</li><li><b>error:</b> немає зв'язку, тоді показуємо останній збережений стан; лист без змісту чи часу; лист не надіслано, тоді він лишається чернеткою.</li><li><b>Інші стани today.html:</b> чек-ін Андрія показано; чек-ін є, але Андрій його не показав; м'який сигнал або підказка уваги.</li><li><b>Успіх:</b> Катя звернулася в месенджері вчасно; лист прийде, коли Андрій прокинеться.</li><li><b>Тупики:</b><ul><li>немає зв'язку — лишається лише час Андрія;</li><li>Андрій кілька днів не відмічається — застосунок на нього не тисне, це принцип 6 брифу;</li><li>лист не надіслано.</li></ul></li></ul>
+</section>
+<section id="start-solo"><h2>Почати, не чекаючи партнера</h2>
+<p><b>Коли партнер ще не готовий долучитися, я хочу вже почати дбати про нас самостійно, щоб наше спільне не стояло на паузі через те, що інша людина не встигає.</b> — <a href="jtbd.html#r5">jtbd.md</a></p>
+<p>Катя знайшла застосунок першою. Андрій поки не встановив його: зайнятий або не впевнений. Job закрито, коли Катя вже щось робить для пари, навіть сама, а Андрій, коли захоче, приєднується за посиланням.</p>
+<pre class="mermaid">
+flowchart TD
+  A0(["Катя вперше відкриває Up to Us"]) --&gt; OB["onboarding.html · Знайомство: псевдонім, часовий пояс, зручний час для сповіщень"]
+  OB --&gt; V1{"Псевдонім заповнено?"}
+  V1 --&gt;|ні| E1("error: «Як тебе звати в застосунку? Можна будь-яке ім'я»")
+  E1 --&gt; OB
+  V1 --&gt;|так| TZ{"Часовий пояс узявся з налаштувань телефона?"}
+  TZ --&gt;|ні| TZM("empty: «Обери свій часовий пояс» — вручну")
+  TZM --&gt; NP
+  TZ --&gt;|так| NP{"Катя дозволила сповіщення?"}
+  NP --&gt;|ні| NPN("стан: без сповіщень — нагадування лише всередині застосунку")
+  NPN --&gt; T1
+  NP --&gt;|так| T1["today.html · Сьогодні — стан «соло»"]
+  T1 --&gt; S1("empty, соло: «Андрія ще немає. Можна почати самій: чек-ін, щоденник, що любить Андрій»")
+  S1 --&gt; Q1{"Катя кличе Андрія зараз?"}
+  Q1 --&gt;|ні| LK["likes.html · Що любить партнер"]
+  LK --&gt; OK1(["✓ Катя вже дбає про вас сама: підказки уваги приходять і в соло"])
+  Q1 --&gt;|так| INV["invite.html · Покликати партнера"]
+  INV --&gt; L1("loading: створюємо одноразове посилання")
+  L1 --&gt; G1{"Посилання створено?"}
+  G1 --&gt;|ні| E2("error: немає зв'язку — «Спробуй ще раз»")
+  E2 --&gt; INV
+  G1 --&gt;|так| TX("стан: готовий текст запрошення, його можна змінити")
+  TX --&gt; SH[/"iOS: меню «Поділитися» → месенджер"/]
+  SH --&gt; G2{"Катя надіслала запрошення?"}
+  G2 --&gt;|ні| INV
+  G2 --&gt;|так| WT("стан: «Надіслано». Посилання діє 7 днів")
+  WT --&gt; J1{"Андрій відкрив посилання за 7 днів?"}
+  J1 --&gt;|ні| EX("error: «Запрошення вже не діє — надіслати нове?»")
+  EX --&gt; Q2{"Катя надсилає нове?"}
+  Q2 --&gt;|ні| D1(["✕ Андрій не приходить — Катя лишається в соло. Застосунок не нагадує Андрію і не тисне"])
+  Q2 --&gt;|так| LM{"Сьогодні вже створено 3 нові посилання?"}
+  LM --&gt;|так| E3("error: «Нове посилання можна створити завтра»")
+  E3 --&gt; S1
+  LM --&gt;|ні| L1
+  J1 --&gt;|так| IP{"У Андрія iPhone?"}
+  IP --&gt;|ні| D2(["✕ Андрій не на iPhone — застосунок йому поки недоступний"])
+  IP --&gt;|так| AS[/"App Store: Андрій встановлює Up to Us"/]
+  AS --&gt; JN["join.html · Прийняти запрошення — бік Андрія"]
+  JN --&gt; J2{"Посилання ще діє і не використане?"}
+  J2 --&gt;|ні| E4("error в Андрія: «Запрошення вже не діє — попроси Катю надіслати нове»")
+  E4 --&gt; EX
+  J2 --&gt;|так| L2("loading: зв'язуємо пару")
+  L2 --&gt; J3{"Зв'язка пройшла?"}
+  J3 --&gt;|ні| E5("error: збій — «Спробуй ще раз». Посилання через збій не згоряє")
+  E5 --&gt; L2
+  J3 --&gt;|так| OK2(["✓ Пару зв'язано: на today.html Каті з'являються Андрій, його час і «між вами 1 година»"])
+</pre>
+<p><b>Розвилки.</b></p>
+<ul><li><b>Псевдонім заповнено?</b> — перевірка введення. Справжнє ім'я не потрібне.</li><li><b>Часовий пояс узявся з налаштувань телефона?</b> — автоматичне значення може не прийти.</li><li><b>Катя дозволила сповіщення?</b> — це рішення iOS, і людина може відмовити.</li><li><b>Катя кличе Андрія зараз?</b> — соло-режим має працювати і без запрошення.</li><li><b>Посилання створено?</b> — дія може не пройти.</li><li><b>Катя надіслала запрошення?</b> — людина може закрити меню «Поділитися».</li><li><b>Андрій відкрив посилання за 7 днів?</b> — посилання одноразове і діє 7 днів.</li><li><b>Катя надсилає нове?</b> — після того як посилання перестало діяти.</li><li><b>Сьогодні вже створено 3 нові посилання?</b> — ліміт брифу.</li><li><b>У Андрія iPhone?</b> — у MVP обидва партнери на iPhone.</li><li><b>Посилання ще діє і не використане?</b> — перевірка з боку Андрія.</li><li><b>Зв'язка пройшла?</b> — збій на сервері.</li></ul>
+<p><b>Стани.</b></p>
+<ul><li><b>loading:</b> створюємо посилання; зв'язуємо пару.</li><li><b>empty:</b> соло — Андрія ще немає; часовий пояс не визначився.</li><li><b>error:</b><ul><li>немає псевдоніма;</li><li>посилання не створено;</li><li>«Запрошення вже не діє» — і в Каті, і в Андрія;</li><li>ліміт 3 нових посилання на день;</li><li>збій зв'язки.</li></ul></li><li><b>Інші стани:</b> без сповіщень; готовий текст запрошення, його можна змінити; «Надіслано, діє 7 днів».</li><li><b>Успіх:</b> Катя вже дбає про пару сама, через likes.html; пару зв'язано.</li><li><b>Тупики:</b><ul><li>Андрій не приходить — застосунок не тисне, Катя лишається в соло, і це робочий стан;</li><li>Андрій не на iPhone.</li></ul></li></ul>
+</section>
+<section id="say-directly"><h2>Сказати прямо, що мені потрібно</h2>
+<p><b>Коли мені непросто, я хочу прямо сказати, що мені зараз потрібно, щоб партнер не мусив здогадуватися.</b> — <a href="jtbd.html#r6">jtbd.md</a></p>
+<p>Вечір у Варшаві, у Каті був важкий день. Писати Андрію довге повідомлення не хочеться, але й мовчати, чекаючи, що він здогадається, — теж. Job закрито, коли Андрій бачить, що Каті зараз потрібно, і йому не треба здогадуватися.</p>
+<pre class="mermaid">
+flowchart TD
+  A0(["Вечір, Каті непросто — сповіщення чек-іну у зручний час або картка на today.html"]) --&gt; T1["today.html · Сьогодні"]
+  T1 --&gt; CI["checkin.html · Чек-ін"]
+  CI --&gt; SC("стан: шкала самопочуття 0–10")
+  SC --&gt; SV{"Оцінка 4 або нижче?"}
+  SV --&gt;|так| LO("стан: наступне питання — «Що тебе турбує?»")
+  SV --&gt;|ні| HI("стан: наступне питання — «Що сьогодні вдалося?» або «Чим поділишся з Андрієм?»")
+  LO --&gt; ND("стан: «Мені зараз потрібно…» — чипи або свої слова")
+  HI --&gt; ND
+  ND --&gt; NV{"Катя обрала потребу або написала свою?"}
+  NV --&gt;|ні| NE("empty: «Можна пропустити — збережемо лише настрій»")
+  NE --&gt; SW
+  NV --&gt;|так| SW{"Перемикач «Показати Андрію» лишається увімкненим?"}
+  SW --&gt;|так| SV1("loading: зберігаємо чек-ін")
+  SW --&gt;|ні| PR("стан: чек-ін лише для Каті, Андрій його не бачить. Нотатка приватна завжди")
+  PR --&gt; SV1
+  SV1 --&gt; OKS{"Чек-ін збережено?"}
+  OKS --&gt;|ні| ES("error: немає зв'язку — чек-ін лежить на телефоні і піде, коли з'явиться зв'язок")
+  ES --&gt; SY{"Зв'язок з'явився?"}
+  SY --&gt;|ні| D1(["✕ Андрій поки не бачить чек-ін — сказати можна в месенджері"])
+  SY --&gt;|так| DN
+  OKS --&gt;|так| DN("стан: «Збережено» на цьому ж екрані — видно, що саме побачить Андрій")
+  DN --&gt; SH{"Чек-ін показано Андрію?"}
+  SH --&gt;|так| OK1(["✓ Андрій бачить на своєму today.html, що Каті зараз потрібно — без здогадок"])
+  SH --&gt;|ні| PD{"Є підписка з ШІ?"}
+  PD --&gt;|ні| END1(["Кінець без передачі: Катя записала для себе і скаже, коли буде готова"])
+  PD --&gt;|так| AL("loading: ШІ розбирає записи")
+  AL --&gt; AI{"Сервіс ШІ відповів?"}
+  AI --&gt;|ні| EA("error: сервіс ШІ зараз недоступний — «Спробуємо пізніше». Записи нікуди не пішли")
+  EA --&gt; END1
+  AI --&gt;|так| INS["insight.html · Інсайт: «Схоже, тобі бракує уваги. Сказати про це Андрію?»"]
+  INS --&gt; AS{"Катя відповідає «так»?"}
+  AS --&gt;|ні| NS("стан: м'який сигнал щодо цього приводу не йде")
+  NS --&gt; END1
+  AS --&gt;|так| ED("стан: текст можна змінити, ШІ його не переписує")
+  ED --&gt; TV{"Текст не порожній?"}
+  TV --&gt;|ні| ET("error: «Напиши хоч кілька слів»")
+  ET --&gt; ED
+  TV --&gt;|так| SL("loading: надсилаємо лист без приводу")
+  SL --&gt; SN{"Лист надіслано?"}
+  SN --&gt;|ні| EN("error: не вдалося надіслати — текст збережено. «Спробувати ще раз»")
+  EN --&gt; SL
+  SN --&gt;|так| OK2(["✓ Андрій отримав лист без приводу — одне послання, без відповіді в застосунку"])
+</pre>
+<p><b>Розвилки.</b></p>
+<ul><li><b>Оцінка 4 або нижче?</b> — наступне питання залежить від відповіді (бриф, рішення 2.01.2027). Межа «4» — припущення, дані не підтверджені.</li><li><b>Катя обрала потребу або написала свою?</b> — відповідь можна пропустити.</li><li><b>Перемикач «Показати Андрію» лишається увімкненим?</b> — за замовчуванням увімкнений, його можна вимкнути.</li><li><b>Чек-ін збережено?</b> і <b>Зв'язок з'явився?</b> — дія може не пройти.</li><li><b>Чек-ін показано Андрію?</b> — розвилка після збереження.</li><li><b>Є підписка з ШІ?</b> — інсайт платний. Пейвол у цей момент не показуємо: людині непросто, і продавати зараз — тиск. Це припущення, дані не підтверджені.</li><li><b>Сервіс ШІ відповів?</b> — зовнішній сервіс може не відповісти.</li><li><b>Катя відповідає «так»?</b> — «ні» скасовує м'який сигнал щодо цього приводу (бриф, рішення 2.01.2027).</li><li><b>Текст не порожній?</b> — перевірка введення.</li><li><b>Лист надіслано?</b> — дія може не пройти.</li></ul>
+<p><b>Стани.</b></p>
+<ul><li><b>loading:</b> зберігаємо чек-ін; ШІ розбирає записи; надсилаємо лист.</li><li><b>empty:</b> потребу пропущено — зберігаємо лише настрій.</li><li><b>error:</b> немає зв'язку, тоді чек-ін чекає на телефоні; сервіс ШІ недоступний; порожній текст; лист не надіслано.</li><li><b>Інші стани checkin.html:</b> шкала; наступне питання за оцінкою; «Мені зараз потрібно…»; «Показати партнеру» вимкнено; «Збережено».</li><li><b>Інші стани insight.html:</b> текст можна змінити; м'який сигнал не йде.</li><li><b>Успіх:</b> Андрій бачить чек-ін; Андрій отримав лист без приводу.</li><li><b>Кінець без передачі:</b> Катя вирішила не показувати. Це її вибір, а не збій (принцип 3 брифу).</li><li><b>Тупики:</b> зв'язку немає довго — чек-ін не дійшов.</li></ul>
+</section>
+<section id="meeting"><h2>Знайти спільний час і чекати зустрічі</h2>
+<p><b>Коли ми хочемо побути разом на відстані, я хочу знайти час, який справді підходить обом, і бачити, скільки лишилося до зустрічі, щоб спільне не відкладалося і було чого чекати.</b> — <a href="jtbd.html#r3">jtbd.md</a></p>
+<p>Катя купила квитки до Києва на 14 лютого. До того часу хоче щотижневе кіно разом. Job закрито, коли в обох є відлік до зустрічі, а ритуал стоїть у часі, зручному обом.</p>
+<pre class="mermaid">
+flowchart TD
+  A0(["Катя купила квитки до Києва"]) --&gt; T1["today.html · Сьогодні"]
+  T1 --&gt; MQ{"Зустріч уже стоїть у відліку?"}
+  MQ --&gt;|так| CD("стан: «До зустрічі 43 дні» в шапці «Ми»")
+  CD --&gt; RQ
+  MQ --&gt;|ні| ME("empty: «Коли побачитеся? Додай дату»")
+  ME --&gt; MT["meeting.html · Зустріч"]
+  MT --&gt; DK{"Катя знає точну дату?"}
+  DK --&gt;|ні| D1(["✕ Без точної дати відліку немає — «приблизно» не робимо. Чекати допоможуть ритуали"])
+  D1 --&gt; RN
+  DK --&gt;|так| DV{"Дата ще не минула?"}
+  DV --&gt;|ні| ED("error: «Обери дату, яка ще не минула»")
+  ED --&gt; MT
+  DV --&gt;|так| SU{"Зробити зустріч сюрпризом?"}
+  SU --&gt;|ні| SV("loading: зберігаємо зустріч")
+  SU --&gt;|так| LN["letter-new.html · Лист «Скоро приїду»"]
+  LN --&gt; SV
+  SV --&gt; SO{"Зустріч збережено?"}
+  SO --&gt;|ні| ES("error: немає зв'язку — «Спробуй ще раз»")
+  ES --&gt; MT
+  SO --&gt;|так| SP{"Зустріч — сюрприз?"}
+  SP --&gt;|ні| OK1(["✓ Відлік і «скільки ви разом» — в обох на today.html і у віджеті"])
+  SP --&gt;|так| LO{"Андрій відкрив лист «Скоро приїду»?"}
+  LO --&gt;|ні| WS("стан: у Каті відлік з позначкою «сюрприз», у Андрія відліку ще немає")
+  WS --&gt; D2(["✕ Андрій не відкрив лист до дня зустрічі — сюрприз станеться наживо"])
+  LO --&gt;|так| OK2(["✓ У Андрія з'являються відлік і віджет «до зустрічі»"])
+  OK1 --&gt; RQ
+  OK2 --&gt; RQ{"Додати ритуал до зустрічі?"}
+  RQ --&gt;|ні| OK3(["✓ Є чого чекати"])
+  RQ --&gt;|так| RN["ritual-new.html · Новий ритуал: що, коли — у поясах обох, розклад"]
+  RN --&gt; RT{"Час ритуалу в Андрія — не ніч?"}
+  RT --&gt;|ні| ET("error: «У Андрія буде 01:00 — обрати інший час?»")
+  ET --&gt; RN
+  RT --&gt;|так| RS("loading: зберігаємо ритуал")
+  RS --&gt; RO{"Ритуал збережено?"}
+  RO --&gt;|ні| ER("error: немає зв'язку — «Спробуй ще раз»")
+  ER --&gt; RN
+  RO --&gt;|так| RL["rituals.html · Ритуали — «Кіно разом», щочетверга о 20:00 у Варшаві, 21:00 у Києві"]
+  RL --&gt; RH{"Наступного дня: ритуал відбувся?"}
+  RH --&gt;|так| RY("стан: «Як минуло? Що було складно? Додамо ще ритуал?»")
+  RY --&gt; OK4(["✓ Спільний час стоїть у розкладі, зручному обом"])
+  RH --&gt;|ні| RNO("стан: без докору — можна записати щось у спогади або нічого")
+  RNO --&gt; OK4
+</pre>
+<p><b>Розвилки.</b></p>
+<ul><li><b>Зустріч уже стоїть у відліку?</b> — зустріч додає будь-хто з двох.</li><li><b>Катя знає точну дату?</b> — відлік лише до точної дати (рішення 2.01.2027). Для П2 Оксани це тупик — див. гіпотезу Г8 в jtbd.md.</li><li><b>Дата ще не минула?</b> — перевірка введення.</li><li><b>Зробити зустріч сюрпризом?</b> — лист «Скоро приїду».</li><li><b>Зустріч збережено?</b> і <b>Ритуал збережено?</b> — дія може не пройти.</li><li><b>Зустріч — сюрприз?</b> і <b>Андрій відкрив лист «Скоро приїду»?</b> — у партнера відлік з'являється лише після листа.</li><li><b>Додати ритуал до зустрічі?</b> — ритуал створює будь-хто, без погодження.</li><li><b>Час ритуалу в Андрія — не ніч?</b> — вночі за часовим поясом отримувача не надсилаємо (принцип 6). Попередження при створенні — припущення, дані не підтверджені.</li><li><b>Наступного дня: ритуал відбувся?</b> — бриф, рішення 2.01.2027.</li></ul>
+<p><b>Стани.</b></p>
+<ul><li><b>loading:</b> зберігаємо зустріч; зберігаємо ритуал.</li><li><b>empty:</b> зустрічі ще немає — «Додай дату».</li><li><b>error:</b> дата минула; немає зв'язку, двічі — для зустрічі і для ритуалу; час ритуалу в Андрія припадає на ніч.</li><li><b>Інші стани:</b> «До зустрічі 43 дні»; відлік з позначкою «сюрприз»; «Як минуло?»; «не відбувся» без докору.</li><li><b>Успіх:</b> відлік в обох; відлік з'являється в Андрія після листа; є чого чекати; ритуал у зручному обом часі.</li><li><b>Тупики:</b><ul><li>точної дати немає — відліку не буде, але flow веде до ритуалу;</li><li>Андрій не відкрив лист-сюрприз до зустрічі.</li></ul></li></ul>
+</section>
+<section id="gaps"><h2>Чого не вистачає</h2>
+<ul><li><b>Даних від людей.</b> Flows — припущення на основі jtbd.md і брифу, без інтерв'ю. Перевірити на тесті прототипу: чи доходить Катя від today.html до дії без підказок.</li><li><b>Бік Андрія.</b> Тут лише те, що бачить Катя, і join.html. Як виглядає для Андрія м'який сигнал, лист і відлік-сюрприз — окремі flows для П4.</li><li><b>Таб-бар ще обговорюємо</b> (CLAUDE.md, «Структура головного і таб-бару»). Flows від нього не залежать: усі вони починаються з today.html і йдуть через картки.</li></ul>
+</section>
+<footer>Джерело — <a href="https://github.com/svidersky-designer/up-to-us/blob/main/flows.md">flows.md</a>. Чернетка уроку 3, 2 січня 2027.</footer>
+</main>
+</body>
+</html>
