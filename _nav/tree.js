@@ -52,6 +52,7 @@ window.NAV_TREE = [
       { title: "Emotional jobs", path: "jtbd.html#emotional" },
       { title: "Social jobs", path: "jtbd.html#social" },
       { title: "Гіпотези", path: "jtbd.html#hypotheses" },
+      { title: "Jobs для кожної функції", path: "jtbd.html#features" },
       { title: "Валідація", path: "jtbd.html#validation" },
       { title: "Матриця", path: "jtbd.html#matrix" },
       { title: "Перевірка формулювань", path: "jtbd.html#check" }
