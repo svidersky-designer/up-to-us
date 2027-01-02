@@ -86,6 +86,7 @@ window.NAV_TREE = [
       { title: "Під питанням", path: "sitemap.html#questionable" },
       { title: "Екрани", path: "sitemap.html#screens" },
       { title: "Навігація", path: "sitemap.html#navigation" },
+      { title: "Трасування", path: "sitemap.html#tracing" },
       { title: "Чого не вистачає", path: "sitemap.html#gaps" },
       { title: "Архів", path: "sitemap.html#archive" }
     ] },
