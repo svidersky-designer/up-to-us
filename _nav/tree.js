@@ -16,6 +16,7 @@ window.NAV_TREE = [
       { title: "Конкуренти", path: "research/research.html#competitors" },
       { title: "Нові конкуренти", path: "research/research.html#competitors-new" },
       { title: "Malvi: розбір", path: "research/research.html#malvi" },
+      { title: "Malvi у Threads", path: "research/research.html#malvi-threads" },
       { title: "Бенчмарк", path: "research/research.html#benchmark" },
       { title: "Патерни", path: "research/research.html#patterns" },
       { title: "Висновки", path: "research/research.html#conclusions" },
