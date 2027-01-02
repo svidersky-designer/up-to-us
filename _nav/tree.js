@@ -66,9 +66,11 @@ window.NAV_TREE = [
     { title: "Утримання пари", path: "research/retention.html", children: [
       { title: "Як читати", path: "research/retention.html#how-to-read" },
       { title: "Що знайшли", path: "research/retention.html#findings" },
+      { title: "Threads українською", path: "research/retention.html#threads" },
       { title: "Життєвий цикл пари", path: "research/retention.html#lifecycle" },
       { title: "Гіпотези Г10–Г24", path: "research/retention.html#hypotheses" },
       { title: "Рішення 27.12", path: "research/retention.html#decisions" },
+      { title: "Рішення 2.01", path: "research/retention.html#decisions-0201" },
       { title: "Конфлікти з брифом", path: "research/retention.html#conflicts" },
       { title: "Відкриті питання", path: "research/retention.html#open" }
     ] }
