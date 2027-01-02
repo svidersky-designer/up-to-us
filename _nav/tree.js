@@ -83,7 +83,8 @@ window.NAV_TREE = [
       { title: "Основний список", path: "sitemap.html#main-list" },
       { title: "Що не стало сутністю", path: "sitemap.html#not-entities" },
       { title: "Під питанням", path: "sitemap.html#questionable" },
-      { title: "Чого не вистачає", path: "sitemap.html#gaps" }
+      { title: "Чого не вистачає", path: "sitemap.html#gaps" },
+      { title: "Архів", path: "sitemap.html#archive" }
     ] }
   ] }
 ];
