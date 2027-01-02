@@ -76,5 +76,13 @@ window.NAV_TREE = [
       { title: "Конфлікти з брифом", path: "research/retention.html#conflicts" },
       { title: "Відкриті питання", path: "research/retention.html#open" }
     ] }
+  ] },
+  { branch: "Інформаційна архітектура", pages: [
+    { title: "Сутності", path: "sitemap.html", children: [
+      { title: "Основний список", path: "sitemap.html#main-list" },
+      { title: "Що не стало сутністю", path: "sitemap.html#not-entities" },
+      { title: "Під питанням", path: "sitemap.html#questionable" },
+      { title: "Чого не вистачає", path: "sitemap.html#gaps" }
+    ] }
   ] }
 ];
