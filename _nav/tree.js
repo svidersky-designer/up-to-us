@@ -80,10 +80,11 @@ window.NAV_TREE = [
     ] }
   ] },
   { branch: "Інформаційна архітектура", pages: [
-    { title: "Сутності", path: "sitemap.html", children: [
+    { title: "Сутності й екрани", path: "sitemap.html", children: [
       { title: "Основний список", path: "sitemap.html#main-list" },
       { title: "Що не стало сутністю", path: "sitemap.html#not-entities" },
       { title: "Під питанням", path: "sitemap.html#questionable" },
+      { title: "Екрани", path: "sitemap.html#screens" },
       { title: "Чого не вистачає", path: "sitemap.html#gaps" },
       { title: "Архів", path: "sitemap.html#archive" }
     ] }
